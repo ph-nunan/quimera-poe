@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:" />
+  <title>Quimera</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- cores da garra: ficam fora do botão para valer também no ícone pequeno -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <radialGradient id="fundo" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#2a1a12" />
+          <stop offset="100%" stop-color="#0b0807" />
+        </radialGradient>
+        <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f3d58a" />
+          <stop offset="55%" stop-color="#c3923f" />
+          <stop offset="100%" stop-color="#6e4a1c" />
+        </linearGradient>
+      </defs>
+  </svg>
+  <!-- Recolhido: só a garra. Clique abre o painel. -->
+  <button id="garra" class="garra" title="Abrir o Quimera (Shift+Espaço esconde)">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+
+      <circle cx="50" cy="50" r="46" fill="url(#fundo)" stroke="url(#ouro)" stroke-width="3" />
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#5a3b17" stroke-width="1" stroke-dasharray="2 4" />
+      <!-- três garras curvas -->
+      <path d="M30 24 C 22 44, 28 62, 40 76 C 34 58, 34 42, 38 28 Z" fill="url(#ouro)" />
+      <path d="M50 18 C 42 40, 46 60, 54 80 C 52 60, 54 40, 58 22 Z" fill="url(#ouro)" />
+      <path d="M70 24 C 64 42, 66 60, 70 74 C 74 58, 78 42, 76 28 Z" fill="url(#ouro)" />
+      <!-- olho -->
+      <circle cx="50" cy="50" r="4" fill="#d1342b" />
+      <circle cx="50" cy="50" r="1.6" fill="#ffd0a0" />
+    </svg>
+  </button>
+
+  <main id="painel" class="painel oculto">
+    <header class="topo">
+      <button id="recolher" class="mini-garra" title="Recolher para a garra"></button>
+      <div class="marca">
+        <span class="nome">QUIMERA</span>
+        <span class="sub">companheiro de Wraeclast</span>
+      </div>
+      <button id="fechar" class="fechar" title="Esconder (Shift+Espaço)">✕</button>
+    </header>
+
+    <nav class="abas">
+      <button class="aba ativa" data-aba="campanha">⚔ Campanha</button>
+      <button class="aba" data-aba="build">📊 Build</button>
+      <button class="aba" data-aba="mercado">💰 Mercado</button>
+      <button class="aba" data-aba="aovivo">👁 Ao vivo</button>
+    </nav>
+
+    <section id="aba-campanha" class="conteudo">
+      <div id="aqui" class="aqui"></div>
+      <div id="atos" class="atos"></div>
+      <div class="filtros">
+        <label><input type="checkbox" id="f-pular" checked /> mostrar o que dá para pular</label>
+        <label><input type="checkbox" id="f-feitos" checked /> mostrar os já feitos</label>
+      </div>
+      <div class="legenda">
+        <span class="tag t-obrigatorio">OBRIGATÓRIO</span>
+        <span class="tag t-buff">BUFF PERMANENTE</span>
+        <span class="tag t-equipar">EQUIPAR</span>
+        <span class="tag t-chefe">CHEFE</span>
+        <span class="tag t-ascendencia">ASCENDÊNCIA</span>
+        <span class="tag t-pular">PODE PULAR</span>
+      </div>
+      <div id="resumo-ato" class="resumo-ato"></div>
+      <ol id="passos" class="passos"></ol>
+    </section>
+
+    <section id="aba-build" class="conteudo oculto">
+      <div class="embreve">
+        <h2>Build · em breve (Fase 2)</h2>
+        <p>Botão <b>Sync</b> puxa o personagem para o PoB e mostra o dano de cada habilidade, vida,
+          resistências e Spirit, com a seta de quanto subiu ou caiu desde o último sync.</p>
+      </div>
+    </section>
+    <section id="aba-mercado" class="conteudo oculto">
+      <div class="embreve">
+        <h2>Mercado · em breve (Fase 3)</h2>
+        <p><b>Ctrl+D</b> em cima do item: preço no mercado. <b>Ctrl+F</b>: simula no PoB e diz se vale
+          para a sua build e o guia do Fubgun.</p>
+      </div>
+    </section>
+    <section id="aba-aovivo" class="conteudo oculto">
+      <div class="embreve">
+        <h2>Ao vivo · em breve (Fase 4)</h2>
+        <p>Um botão tira print da tela e a IA lê árvore, inventário e baú e diz o que fazer.</p>
+      </div>
+    </section>
+
+    <footer class="rodape" id="rodape"></footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

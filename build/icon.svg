@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512"><defs>
+        <radialGradient id="fundo" cx="50%" cy="45%" r="60%">
+          <stop offset="0%" stop-color="#2a1a12" />
+          <stop offset="100%" stop-color="#0b0807" />
+        </radialGradient>
+        <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f3d58a" />
+          <stop offset="55%" stop-color="#c3923f" />
+          <stop offset="100%" stop-color="#6e4a1c" />
+        </linearGradient>
+      </defs>
+
+      <circle cx="50" cy="50" r="46" fill="url(#fundo)" stroke="url(#ouro)" stroke-width="3" />
+      <circle cx="50" cy="50" r="40" fill="none" stroke="#5a3b17" stroke-width="1" stroke-dasharray="2 4" />
+      <!-- três garras curvas -->
+      <path d="M30 24 C 22 44, 28 62, 40 76 C 34 58, 34 42, 38 28 Z" fill="url(#ouro)" />
+      <path d="M50 18 C 42 40, 46 60, 54 80 C 52 60, 54 40, 58 22 Z" fill="url(#ouro)" />
+      <path d="M70 24 C 64 42, 66 60, 70 74 C 74 58, 78 42, 76 28 Z" fill="url(#ouro)" />
+      <!-- olho -->
+      <circle cx="50" cy="50" r="4" fill="#d1342b" />
+      <circle cx="50" cy="50" r="1.6" fill="#ffd0a0" />
+    </svg>

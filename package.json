@@ -1,0 +1,35 @@
+{
+  "name": "quimera",
+  "version": "0.1.0",
+  "description": "Overlay para Path of Exile 2: campanha, build (PoB) e mercado num lugar só",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "ph-nunan",
+  "build": {
+    "appId": "com.phnunan.quimera",
+    "productName": "Quimera",
+    "icon": "build/icon.png",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**",
+      "dados-campanha/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "out"
+    },
+    "win": {
+      "target": "portable",
+      "artifactName": "Quimera-${version}.exe"
+    }
+  }
+}
