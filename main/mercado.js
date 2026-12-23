@@ -503,6 +503,14 @@ async function melhorItem({ slot, base, mods }, progresso = () => {}) {
     req_filters: { filters: { lvl: { max: sync.nivel } } },
     type_filters: { filters: { rarity: { option: "nonunique" } } },
   } }, sort: { price: "asc" } };
+  // a carteira (sacolinha 💰) limita o preço: não recomendo o que você não pode pagar
+  const carteira = ((config.ler() || {}).carteira || []).filter((m) => Number(m.qtd) > 0);
+  let orcamentoEx = 0;
+  if (carteira.length) {
+    const cot = await cotacoes();
+    orcamentoEx = Math.floor(carteira.reduce((t, m) => t + emExaltados(cot, m.qtd, m.id), 0));
+    if (orcamentoEx >= 1) q.query.filters.trade_filters = { filters: { price: { max: orcamentoEx } } };
+  }
   const cat = CATEGORIA_DO_SLOT[slot];
   if (cat) q.query.filters.type_filters.filters.category = { option: cat };
   if (stats.length) {
@@ -537,7 +545,7 @@ async function melhorItem({ slot, base, mods }, progresso = () => {}) {
   }
   const bruto = r.lista[melhor.indice];
   const { bruto: _x, ...listagem } = resumoListagem(bruto);
-  return { encontrado: true, simulados: sim.resultados.length, total: r.total, item: { ...melhor, ...listagem }, linkLista: linkDaConsulta(q) };
+  return { encontrado: true, simulados: sim.resultados.length, total: r.total, orcamentoEx, item: { ...melhor, ...listagem }, linkLista: linkDaConsulta(q) };
 }
 
 // link de trade para o navegador (lá a pessoa está logada, então pode usar filtro "count")

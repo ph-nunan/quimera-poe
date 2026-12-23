@@ -63,9 +63,9 @@
         <svg viewBox="0 0 24 24"><path d="M3 18h12v3H3v-3Zm10.2-14.8 6.6 6.6-2.1 2.1-1.4-1.4-6 6-2.8-2.8 6-6-1.4-1.4 1.1-3.1Z"/></svg>
         <span>Rebuild</span><i class="ponto oculto"></i>
       </button>
-      <button class="aba" data-aba="mercado" title="Mercado: Ctrl+D preço, Ctrl+F vale para mim?, compra por orçamento">
+      <button class="aba" data-aba="mercado" title="Wiki: Ctrl+D em um item conta tudo sobre ele (o que é, missão, se vale para a sua build e o preço)">
         <svg viewBox="0 0 24 24"><path d="M12 3c4.4 0 8 1.6 8 3.5S16.4 10 12 10 4 8.4 4 6.5 7.6 3 12 3Zm-8 6.2C5.6 10.9 8.6 12 12 12s6.4-1.1 8-2.8V12c0 1.9-3.6 3.5-8 3.5S4 13.9 4 12V9.2Zm0 5.5C5.6 16.4 8.6 17.5 12 17.5s6.4-1.1 8-2.8v2.8c0 1.9-3.6 3.5-8 3.5s-8-1.6-8-3.5v-2.8Z"/></svg>
-        <span>Mercado</span><i class="ponto oculto"></i>
+        <span>Wiki</span><i class="ponto oculto"></i>
       </button>
       <button class="aba" data-aba="aovivo" title="Ao vivo: a IA lê a sua tela">
         <svg viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/></svg>
@@ -124,14 +124,8 @@
       <div class="cartao">
         <h3>Compra por orçamento</h3>
         <p class="apagado">Procura os melhores upgrades para o seu dinheiro, simula cada um no PoB e monta a melhor combinação.</p>
-        <div class="apagado">Sua carteira (as moedas que você quer gastar):</div>
-        <div id="carteira" class="carteira"></div>
         <div class="linha-form">
-          <button id="btn-moeda-mais" class="botao secundario pequeno" title="Adicionar outra moeda">＋ moeda</button>
-          <span id="total-carteira" class="total-carteira"></span>
-        </div>
-        <div class="linha-form">
-          <label>Gold para taxas <input id="c-gold" type="number" min="0" value="20000" step="1000" /></label>
+          <span id="carteira-resumo" class="apagado">carteira vazia — clique na 💰 no canto para dizer quanto você tem</span>
           <button id="btn-pesquisar" class="botao">Pesquisar</button>
         </div>
         <div id="compra-progresso" class="progresso oculto"><div class="barra-prog"><span></span></div><div class="etapa"></div></div>
@@ -171,6 +165,19 @@
       <span id="rodape" class="rodape-texto"></span>
     </footer>
     <div id="toast" class="toast oculto"></div>
+
+    <button id="bolsa" class="bolsa" title="Sua carteira: diga quanto você tem e todas as recomendações passam a respeitar o seu bolso">💰</button>
+    <div id="bolsa-pop" class="bolsa-pop oculto">
+      <div class="apagado">Quanto você tem agora (as moedas que topa gastar):</div>
+      <div id="carteira" class="carteira"></div>
+      <div class="linha-form">
+        <button id="btn-moeda-mais" class="botao secundario pequeno" title="Adicionar outra moeda">＋ moeda</button>
+        <span id="total-carteira" class="total-carteira"></span>
+      </div>
+      <div class="linha-form">
+        <label>Gold para taxas <input id="c-gold" type="number" min="0" value="20000" step="1000" /></label>
+      </div>
+    </div>
   </main>
 
   <script src="comum.js"></script>

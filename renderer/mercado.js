@@ -272,6 +272,8 @@ const Mercado = {
     const total = Mercado.carteira.reduce((t, m) => t + Mercado.valorEx(m), 0);
     const velho = Mercado.cot && Mercado.cot.velho ? " (cotação antiga)" : "";
     $("#total-carteira").textContent = Mercado.cot ? `≈ ${num(total, 1)} exaltados no total${velho} · cotação poe.ninja` : "carregando cotações…";
+    const resumo = $("#carteira-resumo");
+    if (resumo) resumo.textContent = total >= 1 ? `💰 carteira: ≈ ${num(total, 1)} exaltados (edite na sacolinha do canto)` : "carteira vazia — clique na 💰 no canto para dizer quanto você tem";
     clearTimeout(Mercado._salvar);
     Mercado._salvar = setTimeout(async () => {
       Q.config = await window.quimera.gravarConfig({ carteira: Mercado.carteira });
@@ -341,6 +343,7 @@ const Mercado = {
 
   iniciar() {
     $("#btn-pesquisar").onclick = () => Mercado.pesquisar();
+    $("#bolsa").onclick = () => $("#bolsa-pop").classList.toggle("oculto");
     $("#btn-moeda-mais").onclick = () => {
       const usadas = new Set(Mercado.carteira.map((m) => m.id));
       const prox = ((Mercado.cot && Mercado.cot.lista) || []).find((c) => !usadas.has(c.id));

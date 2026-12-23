@@ -318,3 +318,31 @@ li.info { color: #bfb3a1; }
 .metricas .m span:first-child { color: var(--apagado); }
 .metricas .m[title] { cursor: help; }
 .fontes a, .fontes li { font-size: 11px; color: #9fb7d6; }
+
+/* sacolinha de moedas: canto inferior esquerdo do painel */
+.bolsa {
+  position: absolute; left: 10px; bottom: 10px; z-index: 40;
+  width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 17px;
+  background: #1c1209; border: 1px solid var(--ouro); box-shadow: 0 0 10px rgba(201, 161, 90, 0.35);
+}
+.bolsa:hover { box-shadow: 0 0 14px rgba(201, 161, 90, 0.7); }
+.bolsa-pop {
+  position: absolute; left: 10px; bottom: 52px; z-index: 40; width: 300px; max-width: calc(100% - 20px);
+  background: var(--fundo); border: 1px solid var(--ouro); border-radius: 6px; padding: 10px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.8);
+}
+
+/* subtópicos do Rebuild que fecham */
+.rb-sec { margin: 8px 0 2px; }
+.rb-sec > summary {
+  cursor: pointer; color: var(--ouro); font-size: 12.5px;
+  border-bottom: 1px solid #2a1d12; padding-bottom: 2px; list-style: revert;
+}
+.rb-sec > summary:hover { color: var(--ouro-claro); }
+
+/* evidência do item recomendado */
+.evidencia li { color: var(--apagado); font-size: 11.5px; }
+.rb-sec > summary { list-style: none; }
+.rb-sec > summary::-webkit-details-marker { display: none; }
+.rb-sec > summary::before { content: "▸ "; color: var(--apagado); }
+.rb-sec[open] > summary::before { content: "▾ "; }

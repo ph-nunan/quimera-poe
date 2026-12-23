@@ -186,9 +186,13 @@ const Build = {
       res.innerHTML = "";
       if (!p) return;
       res.append(el("div", "apagado", `Pesquisa de ${new Date(p.quando).toLocaleString("pt-BR")} (você no nível ${p.nivel || "?"})${p.foco ? " · foco: " + p.foco : ""}`));
-      res.append(textoIA(p.texto));
+      const det = el("details");
+      det.append(el("summary", null, "Ver a análise completa (evidências e fontes)"));
+      det.append(textoIA(p.texto));
+      res.append(det);
       if (p.compras && p.compras.length) {
-        res.append(el("h4", null, "Comprar"));
+        res.append(el("h4", null, "O que comprar primeiro"));
+        res.append(el("div", "apagado", "A lista é a ideia da IA. O 🎯 valida de verdade: busca no trade e simula no PoB contra o que você usa, resistências incluídas."));
         for (const x of p.compras) res.append(Build.cartaoCompraPesquisa(x));
       }
     };
@@ -227,12 +231,26 @@ const Build = {
     for (const m of x.mods || []) ul.append(el("li", null, m));
     c.append(ul);
     const acoes = el("div", "linha-form");
-    const comprar = el("button", "botao", "Comprar");
-    comprar.title = "Abre no navegador o trade com esses mods, no seu nível, do mais barato para o mais caro. Quem compra é você.";
+    const comprar = el("button", "botao pequeno", "🎯 Melhor opção no mercado");
+    comprar.title = "Busco no trade, simulo cada um no PoB contra o que você usa (resistências e tudo) e mostro SÓ o melhor. Quem compra é você.";
+    const resBox = el("div");
     comprar.onclick = async () => {
-      const r = await window.quimera.buscarReferencia({ slot: x.slot, base: x.nome, mods: x.mods || [] });
-      if (!r.ok) toast(r.erro, "erro");
-      else toast(r.usados ? `Abri a busca no navegador (${r.usados} mods no filtro).` : "Não reconheci os mods: abri a busca só pelo tipo.");
+      comprar.disabled = true;
+      resBox.innerHTML = "";
+      const etapa = el("div", "apagado", "Procurando no trade…");
+      resBox.append(etapa);
+      Rebuild.progresso[x.slot] = (t) => (etapa.textContent = t);
+      const r = await window.quimera.melhorItem({ slot: x.slot, base: "", mods: x.mods || [] });
+      delete Rebuild.progresso[x.slot];
+      comprar.disabled = false;
+      resBox.innerHTML = "";
+      if (!r.ok) {
+        resBox.append(el("div", "aviso", r.erro));
+        if (r.detalhe) resBox.append(el("div", "apagado", r.detalhe.slice(-300)));
+        return;
+      }
+      if (!r.encontrado) return resBox.append(el("div", "aviso", r.motivo));
+      resBox.append(Rebuild.cartaoMelhor(r));
     };
     const chave = `${x.slot}|${x.nome}`;
     const feito = Mercado.comprados.has(chave);
@@ -245,7 +263,7 @@ const Build = {
       setTimeout(() => window.quimera.syncAgora(), 1500);
     };
     acoes.append(comprar, comprei);
-    c.append(acoes);
+    c.append(acoes, resBox);
     return c;
   },
 

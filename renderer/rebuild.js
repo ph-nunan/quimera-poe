@@ -129,6 +129,14 @@ const Rebuild = {
     return el("div", "rb-porque", texto);
   },
 
+  // subtópico que fecha: aberto só quando tem pendência
+  secao(titulo, aberta) {
+    const d = el("details", "rb-sec");
+    d.open = !!aberta;
+    d.append(el("summary", null, titulo));
+    return d;
+  },
+
   // fase que não é a sua: só o cabeçalho, sem abrir (passada = concluída, futura = trancada)
   fechada(f, estadoF) {
     const box = el("div", "cartao fase travada " + estadoF);
@@ -161,7 +169,8 @@ const Rebuild = {
     // ---- habilidades: uma linha cada; detalhe no mouse
     const pendS = r.skills.filter((x) => x.estado !== "bom");
     const okS = r.skills.filter((x) => x.estado === "bom");
-    box.append(el("h4", null, `Habilidades · ${okS.length} de ${r.skills.length} ok`));
+    const secS = Rebuild.secao(`Habilidades · ${okS.length} de ${r.skills.length} ok`, pendS.length > 0);
+    box.append(secS);
     const ordem = [...pendS, ...okS].sort((a, b) => (a.estado === "bom") - (b.estado === "bom"));
     for (const x of ordem) {
       const tit = el("span");
@@ -178,12 +187,13 @@ const Rebuild = {
         chips.append(c);
       }
       corpo.append(chips);
-      box.append(l);
+      secS.append(l);
     }
 
     // ---- equipamento: uma linha + botão "melhor opção" (busca e simula, mostra UM item)
     const pendI = r.itens.filter((x) => x.estado !== "bom");
-    box.append(el("h4", null, `Equipamento · ${r.itens.length - pendI.length} de ${r.itens.length} ok`));
+    const secI = Rebuild.secao(`Equipamento · ${r.itens.length - pendI.length} de ${r.itens.length} ok`, pendI.length > 0);
+    box.append(secI);
     for (const x of [...pendI, ...r.itens.filter((i) => i.estado === "bom")]) {
       const tit = el("span");
       tit.append(el("b", null, NOME_SLOT[x.it.slot] || x.it.slot), ` · ${x.it.base}`);
@@ -217,12 +227,14 @@ const Rebuild = {
         acoes.append(btn);
         corpo.append(acoes, resBox);
       }
-      box.append(l);
+      secI.append(l);
     }
 
     // ---- árvore: chips com o efeito no mouse
     const a = r.arvore;
-    box.append(el("h4", null, `Árvore · ${a.tem} de ${a.total} pontos`));
+    const pendA = a.notaveis.length + a.ascendencia.length + (a.comuns || 0);
+    const secA = Rebuild.secao(`Árvore · ${a.tem} de ${a.total} pontos`, pendA > 0);
+    box.append(secA);
     const grupoNos = (lista, estado, rotulo) => {
       const { l, corpo } = Rebuild.linha(estado, el("span", null, rotulo));
       const chips = el("div", "chips");
@@ -232,12 +244,12 @@ const Rebuild = {
         chips.append(c);
       }
       corpo.append(chips);
-      box.append(l);
+      secA.append(l);
     };
     if (a.notaveis.length) grupoNos(a.notaveis, "ruim", "Notáveis que faltam:");
     if (a.ascendencia.length) grupoNos(a.ascendencia, "parcial", "Ascendência que falta:");
-    if (a.comuns) box.append(el("div", "apagado", `+ ${a.comuns} ponto(s) pequeno(s) no caminho.`));
-    if (!a.notaveis.length && !a.ascendencia.length && !a.comuns) box.append(Rebuild.linha("bom", el("span", null, "Árvore igual à da referência.")).l);
+    if (a.comuns) secA.append(el("div", "apagado", `+ ${a.comuns} ponto(s) pequeno(s) no caminho.`));
+    if (!a.notaveis.length && !a.ascendencia.length && !a.comuns) secA.append(Rebuild.linha("bom", el("span", null, "Árvore igual à da referência.")).l);
     return { box, atrasado, pend, estadoF };
   },
 
@@ -245,7 +257,12 @@ const Rebuild = {
   cartaoMelhor(res) {
     const x = res.item;
     const c = el("div", "cartao compra");
-    c.append(el("div", "slot-compra", `O melhor dos ${res.simulados} que simulei (de ${res.total} à venda)`));
+    c.append(el("div", "slot-compra", "O único que vale: validado no PoB contra o seu item"));
+    const ev = el("ul", "mods evidencia");
+    ev.append(el("li", null, `${res.total} à venda no trade com os filtros do guia; simulei os ${res.simulados} mais baratos no PoB, um a um, contra o que você usa agora.`));
+    ev.append(el("li", null, "Conta TUDO que entra e sai: só mostro o que melhora sem derrubar resistência abaixo de 75%."));
+    if (res.orcamentoEx) ev.append(el("li", null, `Só itens até ${res.orcamentoEx} exaltados — o que está na sua sacolinha 💰.`));
+    c.append(ev);
     c.append(Mercado.cartaoListagem(x));
     c.append(Mercado.deltas(x));
     const acoes = el("div", "linha-form");
@@ -259,6 +276,7 @@ const Rebuild = {
       setTimeout(() => window.quimera.syncAgora(), 1500);
     };
     acoes.append(comprar, comprei);
+    if (res.linkLista) acoes.append(botaoLink("Ver todos no site", res.linkLista, "botao secundario pequeno"));
     c.append(acoes);
     return c;
   },
