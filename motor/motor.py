@@ -219,23 +219,43 @@ def cmd_listar(args):
 def cmd_sync(args):
     nome = valor(args, "--nome")
     ato = int(valor(args, "--ato") or 0)
-    tok = token()
-    chars = json.loads(api_get("/character/poe2", tok))["characters"]
-    alvo = escolher(chars, nome)
-    time.sleep(1)
-    char_json = api_get("/character/poe2/" + urllib.parse.quote(alvo["name"]), tok)
-    nivel = json.loads(char_json)["character"].get("level", 1)
-    if not ato:
-        ato = next((a for lim, a in ((15, 1), (31, 2), (45, 3), (53, 4), (60, 5), (64, 6)) if nivel <= lim), 7)
+    # Servidor da GGG fora do ar (manutenção)? Cai para o último personagem salvo no PoB,
+    # avisando que os dados são os do último Sync que funcionou.
+    offline = None
+    alvo_nome = nome
+    char_json = None
+    try:
+        tok = token()
+        chars = json.loads(api_get("/character/poe2", tok))["characters"]
+        alvo = escolher(chars, nome)
+        alvo_nome = alvo["name"]
+        time.sleep(1)
+        char_json = api_get("/character/poe2/" + urllib.parse.quote(alvo_nome), tok)
+        nivel = json.loads(char_json)["character"].get("level", 1)
+        liga_alvo = alvo.get("league")
+    except (urllib.error.HTTPError, urllib.error.URLError, Erro) as e:
+        if isinstance(e, Erro) and e.codigo in ("POB_NAO_ACHADO", "LOGIN_PERDIDO", "PERSONAGEM"):
+            raise
+        if not alvo_nome or not os.path.exists(os.path.join(POB, "Builds", alvo_nome + ".xml")):
+            raise
+        cod = getattr(e, "code", None)
+        offline = "em manutenção" if cod == 503 else f"fora do ar ({cod or e})"
+        nivel = None
+        liga_alvo = None
 
-    destino = os.path.join(POB, "Builds", alvo["name"] + ".xml")
+    destino = os.path.join(POB, "Builds", alvo_nome + ".xml")
     p = PoB()
     if os.path.exists(destino):
         shutil.copy2(destino, destino + ".bak")
-        p.carregar_xml(open(destino, encoding="utf-8").read(), alvo["name"])
+        p.carregar_xml(open(destino, encoding="utf-8").read(), alvo_nome)
     else:
         p.lua_eval("newBuild()")
-    p.importar_json(char_json)
+    if char_json:
+        p.importar_json(char_json)
+    if nivel is None:
+        nivel = int(p.lua_eval("return build.characterLevel") or 1)
+    if not ato:
+        ato = next((a for lim, a in ((15, 1), (31, 2), (45, 3), (53, 4), (60, 5), (64, 6)) if nivel <= lim), 7)
     p.lua_eval(f"build.configTab.input.resistancePenalty = {PENALIDADE[ato]}; build.configTab:BuildModList()")
     p.recalcular()
     skills = ranking_skills(p)
@@ -249,12 +269,15 @@ def cmd_sync(args):
     with open(destino, "w", encoding="utf-8") as f:
         f.write(p.salvar_xml())
     b = ler_build(p)
+    avs = avisos(stats, ato)
+    if offline:
+        avs.insert(0, {"tipo": "offline", "texto": f"Servidor da GGG {offline}: mostrando o último Sync salvo. Vou atualizar sozinho quando voltar."})
     return {
-        "ok": True, "quando": int(time.time()), "personagem": alvo["name"], "liga": alvo.get("league"),
+        "ok": True, "quando": int(time.time()), "offline": bool(offline), "personagem": alvo_nome, "liga": liga_alvo,
         "nivel": nivel, "classe": b.get("classe"), "ascendencia": b.get("ascendencia"),
         "ato": ato, "penalidade": PENALIDADE[ato], "skills": skills, "stats": stats,
         "gemaNivelMax": nivel_max_gema(p, nivel), "gemas": b["gemas"], "itens": b["itens"],
-        "arvore": b["arvore"], "avisos": avisos(stats, ato), "arquivoPob": destino,
+        "arvore": b["arvore"], "avisos": avs, "arquivoPob": destino,
     }
 
 

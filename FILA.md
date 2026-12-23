@@ -1,6 +1,6 @@
 # Fila do Quimera
 
-## Feito na 0.3.0 (falta testar no jogo)
+## Feito na 0.3.x (falta testar no jogo)
 | # | O quê | Como testar |
 |---|---|---|
 | 1 | **Correção grave da 0.2.0:** Ctrl+D, Ctrl+F e Compra recebiam o dado errado e falhavam | Ctrl+D / Ctrl+F num item |
@@ -12,14 +12,13 @@
 | 7 | **Arrastar** garra e painel; a posição fica salva | Arrastar e reabrir |
 | 8 | **Ctrl+D = diagnóstico completo:** o que é, o que faz, missão (onde entregar, qual recompensa), sua build (PoB), preço e o que fazer | Ctrl+D em qualquer item |
 | 9 | **Pesquisa "melhor opção para mim"** com evidências da internet × o guia, e Comprar/Comprei | Build → Pesquisar |
-| 10 | **Métricas:** DPS, DPS com ailments, dano por golpe, ataques/s, crítico, acerto, eHP, maior golpe físico/elemental/caos, regeneração, evasão, sobra de resistência | Build |
+| 10 | **Sync offline (0.3.1):** se o servidor da GGG cair, usa o último personagem salvo e avisa | Build durante manutenção |
+| 11 | **Métricas:** DPS, DPS com ailments, dano por golpe, ataques/s, crítico, acerto, eHP, maior golpe físico/elemental/caos, regeneração, evasão, sobra de resistência | Build |
 
 ## Ainda na fila
 - Desligar o **Exiled Exchange** depois de confirmar que o Ctrl+D do Quimera funciona (os dois usam Ctrl+D).
 - Tipos de dano confirmados para os chefes perigosos que ainda não têm (hoje: chefes finais de cada ato + Viper).
 - Compra: buscar também por Spirit e dano quando faltar (hoje busca resistência e vida).
-- Sync sem a API da GGG (quando ela cai, medir o último arquivo do PoB).
-
 ## Regras que valem para tudo
 - Só lê tela, log do jogo e texto copiado do item. **Não automatiza ações** nem lê a memória do
   jogo (regra da GGG). Uma tecla = uma ação.

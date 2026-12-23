@@ -123,7 +123,12 @@ async function sincronizar(motivo) {
   syncRodando = false;
   if (r.ok) {
     const antes = config.lerJson("sync-ultimo.json", null);
-    if (antes) config.gravarJson("sync-anterior.json", antes);
+    if (r.offline && antes) {
+      // servidor fora do ar: o motor mediu o último personagem salvo; a liga vem do Sync anterior
+      r.liga = r.liga || antes.liga;
+      if (antes.offline) r.quando = antes.quando; // não "rejuvenesce" o dado a cada tentativa
+    }
+    if (antes && !antes.offline) config.gravarJson("sync-anterior.json", antes);
     config.gravarJson("sync-ultimo.json", r);
   }
   enviar("sync-estado", { status: r.ok ? "ok" : "erro", motivo, resultado: r, anterior: config.lerJson("sync-anterior.json", null) });
