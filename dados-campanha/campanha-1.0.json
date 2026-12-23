@@ -1,1767 +1,1767 @@
 {
-  "versao": "1.0",
-  "geradoEm": "2026-12-23",
-  "observacoes": [
-    "1.0 tem 6 atos e nenhum interlúdio (os interlúdios do Early Access foram removidos; o conteúdo deles virou os Atos 5 e 6).",
-    "'penalidadeRes' é a penalidade de resistência elemental (fogo, frio e raio) que vale DURANTE o ato; 'penalidadeResAoSair' é a que passa a valer depois de terminar o ato. O endgame fica em -60%. Fonte 1.0: conquestcapped e domistae (tabela de terceiros, não é nota oficial).",
-    "PTS: em todas as recompensas de pontos, o log do jogo mostra duas mensagens juntas: '2 Passive Skill Points' e '2 Weapon Set Passive Skill Points'. Alguns guias citam só os pontos de Weapon Set.",
-    "Dano dos chefes finais dos Atos 1 a 4 vem dos guias de chefe do Maxroll, escritos no Early Access (0.2/0.3). Por isso a confiança é média.",
-    "Ascendência: 1ª no Trial of the Sekhemas (Ato 2, Balbala) e 2ª no Trial of Chaos (Ato 3, Xyclucian). A 3ª (pontos 5-6) exige Djinn Barya ou Inscribed Ultimatum de nível 60+, e a 4ª (pontos 7-8) exige nível 75+. As duas são feitas no endgame com o Trialmaster. Não há trial de ascendência nos Atos 4, 5 e 6."
-  ],
-  "fontes": [
+ "versao": "1.0",
+ "geradoEm": "2026-12-23",
+ "observacoes": [
+  "1.0 tem 6 atos e nenhum interlúdio (os interlúdios do Early Access foram removidos; o conteúdo deles virou os Atos 5 e 6).",
+  "'penalidadeRes' é a penalidade de resistência elemental (fogo, frio e raio) que vale DURANTE o ato; 'penalidadeResAoSair' é a que passa a valer depois de terminar o ato. O endgame fica em -60%. Fonte 1.0: conquestcapped e domistae (tabela de terceiros, não é nota oficial).",
+  "PTS: em todas as recompensas de pontos, o log do jogo mostra duas mensagens juntas: '2 Passive Skill Points' e '2 Weapon Set Passive Skill Points'. Alguns guias citam só os pontos de Weapon Set.",
+  "Dano dos chefes finais dos Atos 1 a 4 vem dos guias de chefe do Maxroll, escritos no Early Access (0.2/0.3). Por isso a confiança é média.",
+  "Ascendência: 1ª no Trial of the Sekhemas (Ato 2, Balbala) e 2ª no Trial of Chaos (Ato 3, Xyclucian). A 3ª (pontos 5-6) exige Djinn Barya ou Inscribed Ultimatum de nível 60+, e a 4ª (pontos 7-8) exige nível 75+. As duas são feitas no endgame com o Trialmaster. Não há trial de ascendência nos Atos 4, 5 e 6."
+ ],
+ "fontes": [
+  {
+   "nome": "Maxroll — PoE2 Campaign Guide (1.0, atualizado 12/12/2026)",
+   "url": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide"
+  },
+  {
+   "nome": "Maxroll — Act 1-4 Boss Guides (Early Access, usado só para tipos de dano)",
+   "url": "https://maxroll.gg/poe2/getting-started/act-4-boss-guide"
+  },
+  {
+   "nome": "pathofexile.gg — Campaign (1.0)",
+   "url": "https://pathofexile.gg/campaign/"
+  },
+  {
+   "nome": "pathofexile.gg — Act 4 Walkthrough (1.0)",
+   "url": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/"
+  },
+  {
+   "nome": "pathofexile.gg — Act 5 Walkthrough (1.0)",
+   "url": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/"
+  },
+  {
+   "nome": "pathofexile.gg — Act 6 Walkthrough (1.0)",
+   "url": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/"
+  },
+  {
+   "nome": "domistae — PoE2 leveling Act 4 (1.0)",
+   "url": "https://domistae.github.io/poe2-leveling/poe2_act4_guide.html"
+  },
+  {
+   "nome": "domistae — PoE2 leveling Act 5 (1.0)",
+   "url": "https://domistae.github.io/poe2-leveling/poe2_act5_guide.html"
+  },
+  {
+   "nome": "poe2db — Act 4 (áreas, níveis, missões)",
+   "url": "https://poe2db.tw/us/Act_4"
+  },
+  {
+   "nome": "conquestcapped — Gearing Guide 1.0 (penalidade de resistência)",
+   "url": "https://conquestcapped.com/guides/path-of-exile-2/poe-2-gearing-guide/"
+  },
+  {
+   "nome": "Client.txt local do jogo (IDs de área e nomes reais, recompensas de pontos, ordem jogada na 1.0)",
+   "url": "file:///C:/Program%20Files%20(x86)/Steam/steamapps/common/Path%20of%20Exile%202/logs/Client.txt"
+  }
+ ],
+ "ascendencia": [
+  {
+   "ordem": 1,
+   "nome": "Trial of the Sekhemas",
+   "areaId": "G2_13",
+   "onde": "Ato 2 — chave: Djinn Barya da Balbala (Traitor's Passage)",
+   "confianca": "alta"
+  },
+  {
+   "ordem": 2,
+   "nome": "Trial of Chaos",
+   "areaId": "G3_10",
+   "onde": "Ato 3 — Temple of Chaos (G3_10_Airlock), entrada pelo Chimeral Wetlands; chave: Chimeral Inscribed Ultimatum do Xyclucian",
+   "confianca": "alta"
+  },
+  {
+   "ordem": 3,
+   "nome": "Sekhemas ou Chaos (nível 60+)",
+   "areaId": null,
+   "onde": "Endgame — Djinn Barya ou Inscribed Ultimatum de nível 60+",
+   "confianca": "media"
+  },
+  {
+   "ordem": 4,
+   "nome": "Sekhemas ou Chaos (nível 75+)",
+   "areaId": null,
+   "onde": "Endgame — chave de nível 75+ com o Trialmaster",
+   "confianca": "media"
+  }
+ ],
+ "atos": [
+  {
+   "id": "ato1",
+   "nome": "Ato 1",
+   "niveis": "1-15",
+   "penalidadeRes": 0,
+   "penalidadeResAoSair": -10,
+   "chefeFinal": {
+    "nome": "Count Geonor",
+    "dano": [
+     "Physical",
+     "Cold"
+    ],
+    "confianca": "media",
+    "fonte": "https://maxroll.gg/poe2/getting-started/act-1-boss-guide"
+   },
+   "passos": [
     {
-      "nome": "Maxroll — PoE2 Campaign Guide (1.0, atualizado 12/12/2026)",
-      "url": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide"
+     "id": "a1-01",
+     "zona": "The Riverbank",
+     "areaId": "G1_1",
+     "titulo": "Começo: matar o Bloated Miller",
+     "detalhe": "Pegue a arma inicial, abra o baú grande (primeira gema) e mate o Bloated Miller no fim da área.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": "Uncut Skill Gem (nível 1)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "nome": "Maxroll — Act 1-4 Boss Guides (Early Access, usado só para tipos de dano)",
-      "url": "https://maxroll.gg/poe2/getting-started/act-4-boss-guide"
+     "id": "a1-02",
+     "zona": "Clearfell Encampment",
+     "areaId": "G1_town",
+     "titulo": "Cidade do Ato 1",
+     "detalhe": "Cidade. Fale com os NPCs. Varric (liga Conquerors) aparece no Ato 1 com missões militares opcionais.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "nome": "pathofexile.gg — Campaign (1.0)",
-      "url": "https://pathofexile.gg/campaign/"
+     "id": "a1-03",
+     "zona": "Clearfell",
+     "areaId": "G1_2",
+     "titulo": "Clearfell: Beira (+10% frio)",
+     "detalhe": "Atravesse a área. Mate a Beira of the Rotten Pack e pegue a Head of the Winter Wolf: resistência a frio permanente. Vale muito no Hardcore.",
+     "tags": [
+      "obrigatorio",
+      "buff",
+      "chefe"
+     ],
+     "recompensa": "+10% Cold Resistance",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a1-03a",
+       "zona": "Clearfell (Abandoned Stash)",
+       "areaId": null,
+       "titulo": "Baú escondido",
+       "detalhe": "Baú no lado oposto à entrada do Mud Burrow.",
+       "tags": [
+        "equipar"
+       ],
+       "recompensa": "Uncut Skill Gem (nível 1)",
+       "confianca": "media",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      },
+      {
+       "id": "a1-03b",
+       "zona": "Mud Burrow",
+       "areaId": "G1_3",
+       "titulo": "Mud Burrow: The Devourer (opcional)",
+       "detalhe": "Área lateral sem saída. Só dá gema de suporte e ouro. Pode pular se estiver com pressa.",
+       "tags": [
+        "pular",
+        "chefe"
+       ],
+       "recompensa": "Uncut Support Gem (nível 1) + ouro",
+       "confianca": "media",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
     },
     {
-      "nome": "pathofexile.gg — Act 4 Walkthrough (1.0)",
-      "url": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/"
+     "id": "a1-04",
+     "zona": "The Grelwood",
+     "areaId": "G1_4",
+     "titulo": "Grelwood: caminho para o Red Vale",
+     "detalhe": "Atravesse. A cabana da Areagne é opcional: matar dá gema de suporte; abrir o caldeirão sem matá-la dá frasco. Depois volte aqui com as Runed Spikes para as 3 Runic Seals.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a1-04a",
+       "zona": "The Grelwood (cabana da Areagne)",
+       "areaId": null,
+       "titulo": "Areagne (opcional)",
+       "detalhe": "Matar a Areagne dá gema de suporte; abrir o caldeirão sem matar dá um frasco médio de vida e mana.",
+       "tags": [
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "Uncut Support Gem (nível 1) OU Medium Life & Mana Flask",
+       "confianca": "media",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
     },
     {
-      "nome": "pathofexile.gg — Act 5 Walkthrough (1.0)",
-      "url": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/"
+     "id": "a1-05",
+     "zona": "The Red Vale",
+     "areaId": "G1_5",
+     "titulo": "Red Vale: 3 obeliscos e Rust King",
+     "detalhe": "Ative os 3 Obelisks of Rust e mate The Rust King. Volte à cidade e fale com o Renly (Runed Spikes).",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "nome": "pathofexile.gg — Act 6 Walkthrough (1.0)",
-      "url": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/"
+     "id": "a1-06",
+     "zona": "The Grim Tangle",
+     "areaId": "G1_6",
+     "titulo": "Grim Tangle: passagem para o cemitério",
+     "detalhe": "Zona de passagem até o Cemetery of the Eternals. O chefe Ervig é opcional (gema de suporte).",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "media",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "nome": "domistae — PoE2 leveling Act 4 (1.0)",
-      "url": "https://domistae.github.io/poe2-leveling/poe2_act4_guide.html"
+     "id": "a1-07",
+     "zona": "Cemetery of the Eternals",
+     "areaId": "G1_7",
+     "titulo": "Cemitério: as duas chaves",
+     "detalhe": "Daqui você entra na Tomb of the Consort e no Mausoleum. Com as 2 peças de chave, abra o Memorial Gate e mate Lachlann.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": "Count Lachlann's Ring (libera Hunting Grounds)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a1-07a",
+       "zona": "Tomb of the Consort",
+       "areaId": "G1_9",
+       "titulo": "Tumba: Asinia",
+       "detalhe": "Mate Asinia, Praetor Consort. Dá uma peça da chave.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": "Asinia's Memorial Key Piece",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      },
+      {
+       "id": "a1-07b",
+       "zona": "Mausoleum of the Praetor",
+       "areaId": "G1_8",
+       "titulo": "Mausoléu: Draven",
+       "detalhe": "Mate Draven, Eternal Praetor. Dá a outra peça da chave.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": "Draven's Memorial Key Piece",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
     },
     {
-      "nome": "domistae — PoE2 leveling Act 5 (1.0)",
-      "url": "https://domistae.github.io/poe2-leveling/poe2_act5_guide.html"
+     "id": "a1-08",
+     "zona": "Hunting Grounds",
+     "areaId": "G1_11",
+     "titulo": "Hunting Grounds: Crowbell (+2 pontos)",
+     "detalhe": "Mate The Crowbell (opcional, mas dá pontos). Daqui sai o Freythorn e a Ogham Farmlands.",
+     "tags": [
+      "obrigatorio",
+      "buff",
+      "chefe"
+     ],
+     "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (Maxroll lista só '2 Weapon Set Passive Points')",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": [
+      {
+       "id": "a1-08a",
+       "zona": "Freythorn",
+       "areaId": "G1_12",
+       "titulo": "Freythorn: King in the Mists (+30 Spirit)",
+       "detalhe": "Limpe os 3 altares e depois o altar grande. Mate The King in the Mists e pegue o Gembloom Skull. Spirit é o recurso das auras: não pule.",
+       "tags": [
+        "buff",
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "+30 Spirit (Gembloom Skull) + Uncut Spirit Gem (nível 4)",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      },
+      {
+       "id": "a1-08b",
+       "zona": "Freythorn (Ominous Altars)",
+       "areaId": null,
+       "titulo": "Altares para o Finn",
+       "detalhe": "Missão opcional; o Finn dá um charm.",
+       "tags": [
+        "equipar"
+       ],
+       "recompensa": "Ruby, Sapphire ou Topaz Charm (normal)",
+       "confianca": "media",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
     },
     {
-      "nome": "poe2db — Act 4 (áreas, níveis, missões)",
-      "url": "https://poe2db.tw/us/Act_4"
+     "id": "a1-09",
+     "zona": "Ogham Farmlands",
+     "areaId": "G1_13_1",
+     "titulo": "Farmlands: alaúde da Una (+2 pontos)",
+     "detalhe": "Passagem obrigatória para a vila. Ache o alaúde da Una (The Lost Lute) e entregue.",
+     "tags": [
+      "obrigatorio",
+      "buff"
+     ],
+     "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (entregue à Una)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": []
     },
     {
-      "nome": "conquestcapped — Gearing Guide 1.0 (penalidade de resistência)",
-      "url": "https://conquestcapped.com/guides/path-of-exile-2/poe-2-gearing-guide/"
+     "id": "a1-10",
+     "zona": "Ogham Village",
+     "areaId": "G1_13_2",
+     "titulo": "Vila: The Executioner",
+     "detalhe": "Mate The Executioner. Opcional: pegue as ferramentas do ferreiro e DEVOLVA AO RENLY em CLEARFELL ENCAMPMENT (a cidade do Ato 1; use o waypoint) — libera a bancada de Salvage. Abra também o baú do ferreiro.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": "Uncut Skill Gem (nível 5) da Leitis",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "nome": "Client.txt local do jogo (IDs de área e nomes reais, recompensas de pontos, ordem jogada na 1.0)",
-      "url": "file:///C:/Program%20Files%20(x86)/Steam/steamapps/common/Path%20of%20Exile%202/logs/Client.txt"
+     "id": "a1-11",
+     "zona": "The Manor Ramparts",
+     "areaId": "G1_14",
+     "titulo": "Muralhas: passagem",
+     "detalhe": "Zona de passagem até a mansão.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a1-12",
+     "zona": "Ogham Manor",
+     "areaId": "G1_15",
+     "titulo": "Mansão: Candlemass e Count Geonor",
+     "detalhe": "No primeiro andar mate Candlemass (+20 de vida). No último andar mate Count Geonor e fale com o Hooded One para ir ao Ato 2.",
+     "tags": [
+      "obrigatorio",
+      "buff",
+      "chefe"
+     ],
+     "recompensa": "+20 Maximum Life (Candlemass' Essence)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     }
-  ],
-  "ascendencia": [
+   ]
+  },
+  {
+   "id": "ato2",
+   "nome": "Ato 2",
+   "niveis": "16-31",
+   "penalidadeRes": -10,
+   "penalidadeResAoSair": -20,
+   "chefeFinal": {
+    "nome": "Jamanra, the Abomination",
+    "dano": [
+     "Physical",
+     "Lightning",
+     "Fire"
+    ],
+    "confianca": "media",
+    "fonte": "https://maxroll.gg/poe2/getting-started/act-2-boss-guide"
+   },
+   "passos": [
     {
-      "ordem": 1,
-      "nome": "Trial of the Sekhemas",
-      "areaId": "G2_13",
-      "onde": "Ato 2 — chave: Djinn Barya da Balbala (Traitor's Passage)",
-      "confianca": "alta"
+     "id": "a2-01",
+     "zona": "Vastiri Outskirts",
+     "areaId": "G2_1",
+     "titulo": "Deserto: Rathbreaker",
+     "detalhe": "Mate o Rathbreaker para ganhar passagem na caravana.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": "Uncut Skill Gem (nível 5) do Zarka",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "ordem": 2,
-      "nome": "Trial of Chaos",
-      "areaId": "G3_10",
-      "onde": "Ato 3 — Temple of Chaos (G3_10_Airlock), entrada pelo Chimeral Wetlands; chave: Chimeral Inscribed Ultimatum do Xyclucian",
-      "confianca": "alta"
+     "id": "a2-02",
+     "zona": "The Ardura Caravan",
+     "areaId": "G2_town",
+     "titulo": "Caravana (cidade móvel)",
+     "detalhe": "Cidade. O mapa do deserto se abre a partir daqui.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "ordem": 3,
-      "nome": "Sekhemas ou Chaos (nível 60+)",
-      "areaId": null,
-      "onde": "Endgame — Djinn Barya ou Inscribed Ultimatum de nível 60+",
-      "confianca": "media"
+     "id": "a2-03",
+     "zona": "Mawdun Quarry",
+     "areaId": "G2_10_1",
+     "titulo": "Pedreira: passagem",
+     "detalhe": "Atravesse até a mina. Opcional: War Cache depois da ponte (Artificer's Orb).",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "ordem": 4,
-      "nome": "Sekhemas ou Chaos (nível 75+)",
-      "areaId": null,
-      "onde": "Endgame — chave de nível 75+ com o Trialmaster",
-      "confianca": "media"
+     "id": "a2-04",
+     "zona": "Mawdun Mine",
+     "areaId": "G2_10_2",
+     "titulo": "Mina: Rudja",
+     "detalhe": "Mate Rudja, the Dread Engineer e liberte o Risu.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a2-05",
+     "zona": "Traitor's Passage",
+     "areaId": "G2_2",
+     "titulo": "Traitor's Passage: Balbala (ascendência!)",
+     "detalhe": "Mate Balbala, the Traitor: ela dá a Djinn Barya, que abre o Trial of the Sekhemas (1ª ascendência). A área leva ao Halani Gates.",
+     "tags": [
+      "obrigatorio",
+      "chefe",
+      "ascendencia"
+     ],
+     "recompensa": "Djinn Barya (abre o Trial of the Sekhemas)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/campaign/",
+     "sub": []
+    },
+    {
+     "id": "a2-06",
+     "zona": "The Halani Gates",
+     "areaId": "G2_3",
+     "titulo": "Halani Gates: Jamanra, the Risen King",
+     "detalhe": "Mate Jamanra, the Risen King no caminho principal. L'im the Impaler é opcional.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": "Uncut Skill Gem (nível 7) do Zarka",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a2-07",
+     "zona": "Trial of the Sekhemas",
+     "areaId": "G2_13",
+     "titulo": "1ª ascendência: Trial of the Sekhemas",
+     "detalhe": "Use a Djinn Barya da Balbala. Completar dá os 2 primeiros pontos de ascendência. Atenção no Hardcore: a trial tem 'honra' e morrer lá dentro mata o personagem.",
+     "tags": [
+      "ascendencia"
+     ],
+     "recompensa": "2 pontos de ascendência",
+     "confianca": "media",
+     "fonte": "https://pathofexile.gg/campaign/",
+     "sub": []
+    },
+    {
+     "id": "a2-08",
+     "zona": "Mastodon Badlands",
+     "areaId": "G2_5_1",
+     "titulo": "Badlands: marfim e relíquia",
+     "detalhe": "Missão A Theft of Ivory. Pegue também a Sun Clan Relic (para o altar do Valley of the Titans).",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a2-08a",
+       "zona": "The Bone Pits",
+       "areaId": "G2_5_2",
+       "titulo": "Bone Pits: Iktab e Ekbab",
+       "detalhe": "Mate Iktab, the Deathlord e Ekbab. A entrega é com o ZARKA, na CARAVANA (a cidade andante do Ato 2; volte pelo waypoint).",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": "Uncut Support Gem (nível 2)",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a2-09",
+     "zona": "Keth",
+     "areaId": "G2_4_1",
+     "titulo": "Keth: Kabala (+2 pontos)",
+     "detalhe": "Ache a entrada da Lost City. Mate Kabala, Constrictor Queen (opcional) — dá pontos e a relíquia de Kabala para o altar.",
+     "tags": [
+      "obrigatorio",
+      "buff",
+      "chefe"
+     ],
+     "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": [
+      {
+       "id": "a2-09a",
+       "zona": "The Lost City",
+       "areaId": "G2_4_2",
+       "titulo": "Lost City: passagem",
+       "detalhe": "Passagem até os Buried Shrines. Golden Tomb (segredo) dá Uncut Spirit Gem (nível 6).",
+       "tags": [
+        "obrigatorio"
+       ],
+       "recompensa": null,
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      },
+      {
+       "id": "a2-09b",
+       "zona": "Buried Shrines",
+       "areaId": "G2_4_3",
+       "titulo": "Buried Shrines: Azarian + santuário",
+       "detalhe": "Mate Azarian, the Forsaken Son. No Elemental Shrine escolha 1 oferta: anel + runa (fogo, gelo ou raio).",
+       "tags": [
+        "obrigatorio",
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "Escolha: Ruby Ring + Lesser Desert Rune / Sapphire Ring + Lesser Glacial Rune / Topaz Ring + Lesser Storm Rune",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a2-10",
+     "zona": "Valley of the Titans",
+     "areaId": "G2_6",
+     "titulo": "Valley: altar das relíquias (charm)",
+     "detalhe": "Coloque as relíquias Sun Clan e Kabala no Relic Altar.",
+     "tags": [
+      "obrigatorio",
+      "buff"
+     ],
+     "recompensa": "+1 Charm Slot e escolha: 30% Charm Charges OU 30% Charm Effect Duration",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a2-10a",
+       "zona": "The Titan Grotto",
+       "areaId": "G2_7",
+       "titulo": "Grotto: Zalmarath",
+       "detalhe": "Mate Zalmarath, the Colossus.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": "Uncut Support Gem (nível 2)",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a2-11",
+     "zona": "Deshar",
+     "areaId": "G2_8",
+     "titulo": "Deshar: carta do Dekhara (+2 pontos)",
+     "detalhe": "Missão Tradition's Toll: ache o Fallen Dekhara e entregue a carta na caravana.",
+     "tags": [
+      "obrigatorio",
+      "buff"
+     ],
+     "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": [
+      {
+       "id": "a2-11a",
+       "zona": "Path of Mourning",
+       "areaId": "G2_9_1",
+       "titulo": "Path of Mourning: passagem",
+       "detalhe": "Passagem até as Spires.",
+       "tags": [
+        "obrigatorio"
+       ],
+       "recompensa": null,
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      },
+      {
+       "id": "a2-11b",
+       "zona": "The Spires of Deshar",
+       "areaId": "G2_9_2",
+       "titulo": "Spires: Tor Gul + Sisters of Garukhan (+10% raio)",
+       "detalhe": "Mate Tor Gul, the Defiler. Interaja com o santuário das Sisters of Garukhan.",
+       "tags": [
+        "obrigatorio",
+        "buff",
+        "chefe"
+       ],
+       "recompensa": "+10% Lightning Resistance",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a2-12",
+     "zona": "Dreadnought",
+     "areaId": "G2_12",
+     "titulo": "Final do Ato 2: Jamanra, the Abomination",
+     "detalhe": "Luta final do ato.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     }
-  ],
-  "atos": [
+   ]
+  },
+  {
+   "id": "ato3",
+   "nome": "Ato 3",
+   "niveis": "33-45",
+   "penalidadeRes": -20,
+   "penalidadeResAoSair": -30,
+   "chefeFinal": {
+    "nome": "Doryani, Royal Thaumaturge (e Doryani's Triumph)",
+    "dano": [
+     "Physical",
+     "Lightning",
+     "Cold",
+     "Fire"
+    ],
+    "confianca": "media",
+    "fonte": "https://maxroll.gg/poe2/getting-started/act-3-boss-guide"
+   },
+   "passos": [
     {
-      "id": "ato1",
-      "nome": "Ato 1",
-      "niveis": "1-15",
-      "penalidadeRes": 0,
-      "penalidadeResAoSair": -10,
-      "chefeFinal": {
-        "nome": "Count Geonor",
-        "dano": [
-          "Physical",
-          "Cold"
-        ],
-        "confianca": "media",
-        "fonte": "https://maxroll.gg/poe2/getting-started/act-1-boss-guide"
-      },
-      "passos": [
-        {
-          "id": "a1-01",
-          "zona": "The Riverbank",
-          "areaId": "G1_1",
-          "titulo": "Começo: matar o Bloated Miller",
-          "detalhe": "Pegue a arma inicial, abra o baú grande (primeira gema) e mate o Bloated Miller no fim da área.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": "Uncut Skill Gem (nível 1)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a1-02",
-          "zona": "Clearfell Encampment",
-          "areaId": "G1_town",
-          "titulo": "Cidade do Ato 1",
-          "detalhe": "Cidade. Fale com os NPCs. Varric (liga Conquerors) aparece no Ato 1 com missões militares opcionais.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a1-03",
-          "zona": "Clearfell",
-          "areaId": "G1_2",
-          "titulo": "Clearfell: Beira (+10% frio)",
-          "detalhe": "Atravesse a área. Mate a Beira of the Rotten Pack e pegue a Head of the Winter Wolf: resistência a frio permanente. Vale muito no Hardcore.",
-          "tags": [
-            "obrigatorio",
-            "buff",
-            "chefe"
-          ],
-          "recompensa": "+10% Cold Resistance",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a1-03a",
-              "zona": "Clearfell (Abandoned Stash)",
-              "areaId": null,
-              "titulo": "Baú escondido",
-              "detalhe": "Baú no lado oposto à entrada do Mud Burrow.",
-              "tags": [
-                "equipar"
-              ],
-              "recompensa": "Uncut Skill Gem (nível 1)",
-              "confianca": "media",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            },
-            {
-              "id": "a1-03b",
-              "zona": "Mud Burrow",
-              "areaId": "G1_3",
-              "titulo": "Mud Burrow: The Devourer (opcional)",
-              "detalhe": "Área lateral sem saída. Só dá gema de suporte e ouro. Pode pular se estiver com pressa.",
-              "tags": [
-                "pular",
-                "chefe"
-              ],
-              "recompensa": "Uncut Support Gem (nível 1) + ouro",
-              "confianca": "media",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a1-04",
-          "zona": "The Grelwood",
-          "areaId": "G1_4",
-          "titulo": "Grelwood: caminho para o Red Vale",
-          "detalhe": "Atravesse. A cabana da Areagne é opcional: matar dá gema de suporte; abrir o caldeirão sem matá-la dá frasco. Depois volte aqui com as Runed Spikes para as 3 Runic Seals.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a1-04a",
-              "zona": "The Grelwood (cabana da Areagne)",
-              "areaId": null,
-              "titulo": "Areagne (opcional)",
-              "detalhe": "Matar a Areagne dá gema de suporte; abrir o caldeirão sem matar dá um frasco médio de vida e mana.",
-              "tags": [
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "Uncut Support Gem (nível 1) OU Medium Life & Mana Flask",
-              "confianca": "media",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a1-05",
-          "zona": "The Red Vale",
-          "areaId": "G1_5",
-          "titulo": "Red Vale: 3 obeliscos e Rust King",
-          "detalhe": "Ative os 3 Obelisks of Rust e mate The Rust King. Volte à cidade e fale com o Renly (Runed Spikes).",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a1-06",
-          "zona": "The Grim Tangle",
-          "areaId": "G1_6",
-          "titulo": "Grim Tangle: passagem para o cemitério",
-          "detalhe": "Zona de passagem até o Cemetery of the Eternals. O chefe Ervig é opcional (gema de suporte).",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "media",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a1-07",
-          "zona": "Cemetery of the Eternals",
-          "areaId": "G1_7",
-          "titulo": "Cemitério: as duas chaves",
-          "detalhe": "Daqui você entra na Tomb of the Consort e no Mausoleum. Com as 2 peças de chave, abra o Memorial Gate e mate Lachlann.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": "Count Lachlann's Ring (libera Hunting Grounds)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a1-07a",
-              "zona": "Tomb of the Consort",
-              "areaId": "G1_9",
-              "titulo": "Tumba: Asinia",
-              "detalhe": "Mate Asinia, Praetor Consort. Dá uma peça da chave.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": "Asinia's Memorial Key Piece",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            },
-            {
-              "id": "a1-07b",
-              "zona": "Mausoleum of the Praetor",
-              "areaId": "G1_8",
-              "titulo": "Mausoléu: Draven",
-              "detalhe": "Mate Draven, Eternal Praetor. Dá a outra peça da chave.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": "Draven's Memorial Key Piece",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a1-08",
-          "zona": "Hunting Grounds",
-          "areaId": "G1_11",
-          "titulo": "Hunting Grounds: Crowbell (+2 pontos)",
-          "detalhe": "Mate The Crowbell (opcional, mas dá pontos). Daqui sai o Freythorn e a Ogham Farmlands.",
-          "tags": [
-            "obrigatorio",
-            "buff",
-            "chefe"
-          ],
-          "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (Maxroll lista só '2 Weapon Set Passive Points')",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": [
-            {
-              "id": "a1-08a",
-              "zona": "Freythorn",
-              "areaId": "G1_12",
-              "titulo": "Freythorn: King in the Mists (+30 Spirit)",
-              "detalhe": "Limpe os 3 altares e depois o altar grande. Mate The King in the Mists e pegue o Gembloom Skull. Spirit é o recurso das auras: não pule.",
-              "tags": [
-                "buff",
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "+30 Spirit (Gembloom Skull) + Uncut Spirit Gem (nível 4)",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            },
-            {
-              "id": "a1-08b",
-              "zona": "Freythorn (Ominous Altars)",
-              "areaId": null,
-              "titulo": "Altares para o Finn",
-              "detalhe": "Missão opcional; o Finn dá um charm.",
-              "tags": [
-                "equipar"
-              ],
-              "recompensa": "Ruby, Sapphire ou Topaz Charm (normal)",
-              "confianca": "media",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a1-09",
-          "zona": "Ogham Farmlands",
-          "areaId": "G1_13_1",
-          "titulo": "Farmlands: alaúde da Una (+2 pontos)",
-          "detalhe": "Passagem obrigatória para a vila. Ache o alaúde da Una (The Lost Lute) e entregue.",
-          "tags": [
-            "obrigatorio",
-            "buff"
-          ],
-          "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (entregue à Una)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": []
-        },
-        {
-          "id": "a1-10",
-          "zona": "Ogham Village",
-          "areaId": "G1_13_2",
-          "titulo": "Vila: The Executioner",
-          "detalhe": "Mate The Executioner. Opcional: devolva as ferramentas ao Renly (libera a bancada de Salvage) e abra o baú do ferreiro.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": "Uncut Skill Gem (nível 5) da Leitis",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a1-11",
-          "zona": "The Manor Ramparts",
-          "areaId": "G1_14",
-          "titulo": "Muralhas: passagem",
-          "detalhe": "Zona de passagem até a mansão.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a1-12",
-          "zona": "Ogham Manor",
-          "areaId": "G1_15",
-          "titulo": "Mansão: Candlemass e Count Geonor",
-          "detalhe": "No primeiro andar mate Candlemass (+20 de vida). No último andar mate Count Geonor e fale com o Hooded One para ir ao Ato 2.",
-          "tags": [
-            "obrigatorio",
-            "buff",
-            "chefe"
-          ],
-          "recompensa": "+20 Maximum Life (Candlemass' Essence)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        }
-      ]
+     "id": "a3-01",
+     "zona": "Sandswept Marsh",
+     "areaId": "G3_1",
+     "titulo": "Pântano: chegada",
+     "detalhe": "Atravesse até o acampamento. Rootdredge é opcional (Uncut Skill Gem nível 9).",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "id": "ato2",
-      "nome": "Ato 2",
-      "niveis": "16-31",
-      "penalidadeRes": -10,
-      "penalidadeResAoSair": -20,
-      "chefeFinal": {
-        "nome": "Jamanra, the Abomination",
-        "dano": [
-          "Physical",
-          "Lightning",
-          "Fire"
-        ],
-        "confianca": "media",
-        "fonte": "https://maxroll.gg/poe2/getting-started/act-2-boss-guide"
-      },
-      "passos": [
-        {
-          "id": "a2-01",
-          "zona": "Vastiri Outskirts",
-          "areaId": "G2_1",
-          "titulo": "Deserto: Rathbreaker",
-          "detalhe": "Mate o Rathbreaker para ganhar passagem na caravana.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": "Uncut Skill Gem (nível 5) do Zarka",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a2-02",
-          "zona": "The Ardura Caravan",
-          "areaId": "G2_town",
-          "titulo": "Caravana (cidade móvel)",
-          "detalhe": "Cidade. O mapa do deserto se abre a partir daqui.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a2-03",
-          "zona": "Mawdun Quarry",
-          "areaId": "G2_10_1",
-          "titulo": "Pedreira: passagem",
-          "detalhe": "Atravesse até a mina. Opcional: War Cache depois da ponte (Artificer's Orb).",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a2-04",
-          "zona": "Mawdun Mine",
-          "areaId": "G2_10_2",
-          "titulo": "Mina: Rudja",
-          "detalhe": "Mate Rudja, the Dread Engineer e liberte o Risu.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a2-05",
-          "zona": "Traitor's Passage",
-          "areaId": "G2_2",
-          "titulo": "Traitor's Passage: Balbala (ascendência!)",
-          "detalhe": "Mate Balbala, the Traitor: ela dá a Djinn Barya, que abre o Trial of the Sekhemas (1ª ascendência). A área leva ao Halani Gates.",
-          "tags": [
-            "obrigatorio",
-            "chefe",
-            "ascendencia"
-          ],
-          "recompensa": "Djinn Barya (abre o Trial of the Sekhemas)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/campaign/",
-          "sub": []
-        },
-        {
-          "id": "a2-06",
-          "zona": "The Halani Gates",
-          "areaId": "G2_3",
-          "titulo": "Halani Gates: Jamanra, the Risen King",
-          "detalhe": "Mate Jamanra, the Risen King no caminho principal. L'im the Impaler é opcional.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": "Uncut Skill Gem (nível 7) do Zarka",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a2-07",
-          "zona": "Trial of the Sekhemas",
-          "areaId": "G2_13",
-          "titulo": "1ª ascendência: Trial of the Sekhemas",
-          "detalhe": "Use a Djinn Barya da Balbala. Completar dá os 2 primeiros pontos de ascendência. Atenção no Hardcore: a trial tem 'honra' e morrer lá dentro mata o personagem.",
-          "tags": [
-            "ascendencia"
-          ],
-          "recompensa": "2 pontos de ascendência",
-          "confianca": "media",
-          "fonte": "https://pathofexile.gg/campaign/",
-          "sub": []
-        },
-        {
-          "id": "a2-08",
-          "zona": "Mastodon Badlands",
-          "areaId": "G2_5_1",
-          "titulo": "Badlands: marfim e relíquia",
-          "detalhe": "Missão A Theft of Ivory. Pegue também a Sun Clan Relic (para o altar do Valley of the Titans).",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a2-08a",
-              "zona": "The Bone Pits",
-              "areaId": "G2_5_2",
-              "titulo": "Bone Pits: Iktab e Ekbab",
-              "detalhe": "Mate Iktab, the Deathlord e Ekbab. Leve as presas ao Zarka.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": "Uncut Support Gem (nível 2)",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a2-09",
-          "zona": "Keth",
-          "areaId": "G2_4_1",
-          "titulo": "Keth: Kabala (+2 pontos)",
-          "detalhe": "Ache a entrada da Lost City. Mate Kabala, Constrictor Queen (opcional) — dá pontos e a relíquia de Kabala para o altar.",
-          "tags": [
-            "obrigatorio",
-            "buff",
-            "chefe"
-          ],
-          "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": [
-            {
-              "id": "a2-09a",
-              "zona": "The Lost City",
-              "areaId": "G2_4_2",
-              "titulo": "Lost City: passagem",
-              "detalhe": "Passagem até os Buried Shrines. Golden Tomb (segredo) dá Uncut Spirit Gem (nível 6).",
-              "tags": [
-                "obrigatorio"
-              ],
-              "recompensa": null,
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            },
-            {
-              "id": "a2-09b",
-              "zona": "Buried Shrines",
-              "areaId": "G2_4_3",
-              "titulo": "Buried Shrines: Azarian + santuário",
-              "detalhe": "Mate Azarian, the Forsaken Son. No Elemental Shrine escolha 1 oferta: anel + runa (fogo, gelo ou raio).",
-              "tags": [
-                "obrigatorio",
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "Escolha: Ruby Ring + Lesser Desert Rune / Sapphire Ring + Lesser Glacial Rune / Topaz Ring + Lesser Storm Rune",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a2-10",
-          "zona": "Valley of the Titans",
-          "areaId": "G2_6",
-          "titulo": "Valley: altar das relíquias (charm)",
-          "detalhe": "Coloque as relíquias Sun Clan e Kabala no Relic Altar.",
-          "tags": [
-            "obrigatorio",
-            "buff"
-          ],
-          "recompensa": "+1 Charm Slot e escolha: 30% Charm Charges OU 30% Charm Effect Duration",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a2-10a",
-              "zona": "The Titan Grotto",
-              "areaId": "G2_7",
-              "titulo": "Grotto: Zalmarath",
-              "detalhe": "Mate Zalmarath, the Colossus.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": "Uncut Support Gem (nível 2)",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a2-11",
-          "zona": "Deshar",
-          "areaId": "G2_8",
-          "titulo": "Deshar: carta do Dekhara (+2 pontos)",
-          "detalhe": "Missão Tradition's Toll: ache o Fallen Dekhara e entregue a carta na caravana.",
-          "tags": [
-            "obrigatorio",
-            "buff"
-          ],
-          "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": [
-            {
-              "id": "a2-11a",
-              "zona": "Path of Mourning",
-              "areaId": "G2_9_1",
-              "titulo": "Path of Mourning: passagem",
-              "detalhe": "Passagem até as Spires.",
-              "tags": [
-                "obrigatorio"
-              ],
-              "recompensa": null,
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            },
-            {
-              "id": "a2-11b",
-              "zona": "The Spires of Deshar",
-              "areaId": "G2_9_2",
-              "titulo": "Spires: Tor Gul + Sisters of Garukhan (+10% raio)",
-              "detalhe": "Mate Tor Gul, the Defiler. Interaja com o santuário das Sisters of Garukhan.",
-              "tags": [
-                "obrigatorio",
-                "buff",
-                "chefe"
-              ],
-              "recompensa": "+10% Lightning Resistance",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a2-12",
-          "zona": "Dreadnought",
-          "areaId": "G2_12",
-          "titulo": "Final do Ato 2: Jamanra, the Abomination",
-          "detalhe": "Luta final do ato.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        }
-      ]
+     "id": "a3-02",
+     "zona": "Ziggurat Encampment",
+     "areaId": "G3_town",
+     "titulo": "Cidade do Ato 3",
+     "detalhe": "Cidade. O Servi entrega as escolhas de recompensa do ato.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "id": "ato3",
-      "nome": "Ato 3",
-      "niveis": "33-45",
-      "penalidadeRes": -20,
-      "penalidadeResAoSair": -30,
-      "chefeFinal": {
-        "nome": "Doryani, Royal Thaumaturge (e Doryani's Triumph)",
-        "dano": [
-          "Physical",
-          "Lightning",
-          "Cold",
-          "Fire"
-        ],
-        "confianca": "media",
-        "fonte": "https://maxroll.gg/poe2/getting-started/act-3-boss-guide"
-      },
-      "passos": [
-        {
-          "id": "a3-01",
-          "zona": "Sandswept Marsh",
-          "areaId": "G3_1",
-          "titulo": "Pântano: chegada",
-          "detalhe": "Atravesse até o acampamento. Rootdredge é opcional (Uncut Skill Gem nível 9).",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-02",
-          "zona": "Ziggurat Encampment",
-          "areaId": "G3_town",
-          "titulo": "Cidade do Ato 3",
-          "detalhe": "Cidade. O Servi entrega as escolhas de recompensa do ato.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-03",
-          "zona": "Jungle Ruins",
-          "areaId": "G3_3",
-          "titulo": "Ruínas: Mighty Silverfist (+2 pontos)",
-          "detalhe": "Mate o Mighty Silverfist (opcional). Você volta aqui depois com o Large Soul Core.",
-          "tags": [
-            "obrigatorio",
-            "buff",
-            "chefe"
-          ],
-          "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (Maxroll: +2 Weapon Set points)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": [
-            {
-              "id": "a3-03a",
-              "zona": "The Venom Crypts",
-              "areaId": "G3_4",
-              "titulo": "Venom Crypts: escolha permanente",
-              "detalhe": "Área lateral. Missão The Slithering Dead: entregue ao Servi e escolha um bônus permanente.",
-              "tags": [
-                "buff"
-              ],
-              "recompensa": "Escolha: 25% increased Stun Threshold / 30% increased Elemental Ailment Threshold / 25% increased Mana Regeneration Rate (+ Artificer's Orb)",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a3-04",
-          "zona": "Infested Barrens",
-          "areaId": "G3_2_1",
-          "titulo": "Barrens: passagem",
-          "detalhe": "Passagem até o Chimeral Wetlands.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-05",
-          "zona": "Chimeral Wetlands",
-          "areaId": "G3_5",
-          "titulo": "Wetlands: Xyclucian",
-          "detalhe": "Mate Xyclucian, the Chimera: dá o Chimeral Inscribed Ultimatum (abre o Trial of Chaos). Daqui se entra no Jiquani's Machinarium.",
-          "tags": [
-            "obrigatorio",
-            "chefe",
-            "ascendencia"
-          ],
-          "recompensa": "Chimeral Inscribed Ultimatum",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a3-05a",
-              "zona": "The Temple of Chaos / The Trial of Chaos",
-              "areaId": "G3_10_Airlock / G3_10",
-              "titulo": "2ª ascendência: Trial of Chaos",
-              "detalhe": "Entrada pelo Chimeral Wetlands. Use o Ultimatum com o Trialmaster. Completar dá mais 2 pontos de ascendência.",
-              "tags": [
-                "ascendencia"
-              ],
-              "recompensa": "2 pontos de ascendência",
-              "confianca": "alta",
-              "fonte": "https://pathofexile.gg/campaign/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a3-06",
-          "zona": "Jiquani's Machinarium",
-          "areaId": "G3_6_1",
-          "titulo": "Machinarium: Small Soul Cores",
-          "detalhe": "Use os Small Soul Cores para abrir as portas. Blackjaw é opcional e dá o Flame Core.",
-          "tags": [
-            "obrigatorio",
-            "buff"
-          ],
-          "recompensa": "+10% Fire Resistance (Flame Core, do Blackjaw)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a3-06a",
-              "zona": "Jiquani's Sanctum",
-              "areaId": "G3_6_2",
-              "titulo": "Sanctum: Zicoatl",
-              "detalhe": "Coloque 2 Medium Soul Cores nos geradores e mate Zicoatl. Ele dá o Large Soul Core.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": "Large Soul Core",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a3-07",
-          "zona": "Jungle Ruins (volta)",
-          "areaId": "G3_3",
-          "titulo": "Voltar às ruínas: abrir Matlan",
-          "detalhe": "Coloque o Large Soul Core no Stone Altar para abrir The Matlan Waterways.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-08",
-          "zona": "The Matlan Waterways",
-          "areaId": "G3_2_2",
-          "titulo": "Matlan: drenar a água",
-          "detalhe": "Pise nas placas de pressão para drenar, puxe a alavanca grande e fale com a Alva. Recompensa de escolha com o Servi.",
-          "tags": [
-            "obrigatorio",
-            "equipar"
-          ],
-          "recompensa": "Escolha de recompensa com o Servi",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a3-08a",
-              "zona": "The Azak Bog",
-              "areaId": "G3_7",
-              "titulo": "Azak Bog: Ignagduk (+30 Spirit)",
-              "detalhe": "Mate Ignagduk, the Bog Witch e pegue o Gemrot Skull. Leve a lança dela ao Servi para escolher um charm.",
-              "tags": [
-                "buff",
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "+30 Spirit (Gemrot Skull) + Uncut Spirit Gem (nível 10); charm mágico à escolha",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a3-09",
-          "zona": "The Drowned City",
-          "areaId": "G3_8",
-          "titulo": "Drowned City",
-          "detalhe": "Atravesse até o Apex of Filth.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": [
-            {
-              "id": "a3-09a",
-              "zona": "The Molten Vault",
-              "areaId": "G3_9",
-              "titulo": "Molten Vault: Mektul (opcional)",
-              "detalhe": "Mate Mektul, the Forgemaster: dá gema, bancada e Artificer's Orb. Sem bônus permanente.",
-              "tags": [
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "Uncut Skill Gem (nível 10) + Artificer's Orb",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a3-10",
-          "zona": "Apex of Filth",
-          "areaId": "G3_11",
-          "titulo": "Apex: Queen of Filth",
-          "detalhe": "Mate a Queen of Filth (dá o ídolo da porta do templo).",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-11",
-          "zona": "Temple of Kopec",
-          "areaId": "G3_12",
-          "titulo": "Templo: Ketzuli",
-          "detalhe": "Mate Ketzuli, High Priest of the Sun. Abre o portal para o passado.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-12",
-          "zona": "Utzaal",
-          "areaId": "G3_14",
-          "titulo": "Utzaal (passado): Viper Napuatzi",
-          "detalhe": "Mate Viper Napuatzi.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-13",
-          "zona": "Aggorat",
-          "areaId": "G3_16",
-          "titulo": "Aggorat: sacrifício de sangue (+2 pontos)",
-          "detalhe": "Opcional: use o Sacrificial Heart no altar de sangue.",
-          "tags": [
-            "obrigatorio",
-            "buff"
-          ],
-          "recompensa": "+2 Weapon Set Passive Skill Points",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        },
-        {
-          "id": "a3-14",
-          "zona": "The Black Chambers",
-          "areaId": "G3_17",
-          "titulo": "Final do Ato 3: Doryani",
-          "detalhe": "Mate Doryani, Royal Thaumaturge. Leva para Kingsmarch.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-          "sub": []
-        }
-      ]
+     "id": "a3-03",
+     "zona": "Jungle Ruins",
+     "areaId": "G3_3",
+     "titulo": "Ruínas: Mighty Silverfist (+2 pontos)",
+     "detalhe": "Mate o Mighty Silverfist (opcional). Você volta aqui depois com o Large Soul Core.",
+     "tags": [
+      "obrigatorio",
+      "buff",
+      "chefe"
+     ],
+     "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (Maxroll: +2 Weapon Set points)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": [
+      {
+       "id": "a3-03a",
+       "zona": "The Venom Crypts",
+       "areaId": "G3_4",
+       "titulo": "Venom Crypts: escolha permanente",
+       "detalhe": "Área lateral. Missão The Slithering Dead: a entrega é com o SERVI, em ZIGGURAT ENCAMPMENT (a cidade do Ato 3). Escolha um bônus permanente.",
+       "tags": [
+        "buff"
+       ],
+       "recompensa": "Escolha: 25% increased Stun Threshold / 30% increased Elemental Ailment Threshold / 25% increased Mana Regeneration Rate (+ Artificer's Orb)",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
     },
     {
-      "id": "ato4",
-      "nome": "Ato 4",
-      "niveis": "46-53",
-      "penalidadeRes": -30,
-      "penalidadeResAoSair": -40,
-      "ordemLivre": true,
-      "notaOrdem": "Ilhas em qualquer ordem. O Hooded One pede peças de Diamora (Singing Caverns), Scourge of the Skies (Shrike Island) e The Prisoner (Solitary Confinement). Isle of Kin, Eye of Hinekora e Journey's End dão buffs. No Hardcore vale a pena fazer todos. O log mostra o ato terminado sem visitar o Plunder's Point.",
-      "chefeFinal": {
-        "nome": "Tavakai, the Chieftain",
-        "dano": [
-          "Physical",
-          "Fire",
-          "Cold",
-          "Lightning"
-        ],
-        "confianca": "media",
-        "fonte": "https://maxroll.gg/poe2/getting-started/act-4-boss-guide"
-      },
-      "passos": [
-        {
-          "id": "a4-01",
-          "zona": "Kingsmarch",
-          "areaId": "G4_town",
-          "titulo": "Cidade do Ato 4: barco e NPCs",
-          "detalhe": "Pegue a Boat Charter (missão The Search) e fale com o Makoru para navegar. Fale com o Farrow (missão The Runeseeker) e com a Ange (hideout e trocas). O Ato 4 não é linear: você escolhe a ordem das ilhas. Cada ilha terminada sobe em 1 o nível das ilhas que faltam.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": "Boat Charter",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html | https://poe2db.tw/us/Act_4",
-          "sub": []
-        },
-        {
-          "id": "a4-02",
-          "zona": "Whakapanu Island",
-          "areaId": "G4_3_1",
-          "titulo": "Whakapanu: ilha + Shark Fin",
-          "detalhe": "Ilha obrigatória. Pegue o pedaço de mapa no Petrified Pirate. No Shark Pit mate o Great White One (opcional) para a Shark Fin.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html",
-          "sub": [
-            {
-              "id": "a4-02a",
-              "zona": "Whakapanu Island (Shark Pit)",
-              "areaId": null,
-              "titulo": "Great White One → Shark Fin (Lesson)",
-              "detalhe": "Mate o Great White One e leve a Shark Fin ao Kaimana (missão Tribal Medicine). Escolha uma 'Lesson' permanente. O pathofexile.gg diz que o Kaimana fica em Ngakanu.",
-              "tags": [
-                "buff",
-                "chefe"
-              ],
-              "recompensa": "Escolha: Kaom's Lesson 'Grants 30% increased Armour, Evasion and Energy Shield' OU Rakiata's Lesson 'Grants 15% of Armour also applies to Elemental Damage' (+ bônus de Deflection e recarga de Energy Shield)",
-              "confianca": "media",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://poe2db.tw/us/Act_4",
-              "sub": []
-            },
-            {
-              "id": "a4-02b",
-              "zona": "Crabshell Cavern",
-              "areaId": null,
-              "titulo": "Caranguejo raro (opcional)",
-              "detalhe": "O caranguejo raro dá gema de suporte. Pode pular.",
-              "tags": [
-                "pular",
-                "equipar"
-              ],
-              "recompensa": "Uncut Support Gem (nível 4)",
-              "confianca": "media",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
-              "sub": []
-            },
-            {
-              "id": "a4-02c",
-              "zona": "Singing Caverns",
-              "areaId": "G4_3_2",
-              "titulo": "Singing Caverns: Diamora",
-              "detalhe": "Mate Diamora, the Song of Death no fim. É uma das peças que o Hooded One pede. Opcional: Beckoning Clam dá a Humming Pearl (Rog troca por amuleto raro). Cuidado: o canto dela petrifica.",
-              "tags": [
-                "obrigatorio",
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "Humming Pearl → Rare Pearlescent Amulet (Rog), se abrir o Beckoning Clam",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a4-03",
-          "zona": "Shrike Island",
-          "areaId": "G4_7",
-          "titulo": "Shrike Island: Scourge of the Skies",
-          "detalhe": "Ilha obrigatória. Mate o Scourge of the Skies. No Corpse Nest (perto do fim) fica um pedaço de mapa.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": "Ruby Ring + Uncut Skill Gem (nível 12) (recompensa da missão, poe2db)",
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://poe2db.tw/us/Act_4 | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": []
-        },
-        {
-          "id": "a4-04",
-          "zona": "Isle of Kin",
-          "areaId": "G4_1_1",
-          "titulo": "Isle of Kin: Blind Beast (+10% raio)",
-          "detalhe": "Pegue o pedaço de mapa do Flayed Sailor na costa. Mate a Blind Beast (opcional, Primal Arena) e beba a Sulphite Potion. A ilha leva às Volcanic Warrens, onde está o Matiki (necessário para o Eye of Hinekora).",
-          "tags": [
-            "buff",
-            "chefe"
-          ],
-          "recompensa": "+10% Lightning Resistance (Sulphite Potion da Blind Beast) — segundo pathofexile.gg; o Maxroll diz que ela dá um Blank Greater Rune",
-          "confianca": "media",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://poe2db.tw/us/Act_4",
-          "sub": [
-            {
-              "id": "a4-04a",
-              "zona": "Isle of Kin (Beast Pen)",
-              "areaId": null,
-              "titulo": "Mimok (opcional)",
-              "detalhe": "A besta rara no Beast Pen dá gema de suporte.",
-              "tags": [
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "Uncut Support Gem (nível 4)",
-              "confianca": "media",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html",
-              "sub": []
-            },
-            {
-              "id": "a4-04b",
-              "zona": "Volcanic Warrens",
-              "areaId": "G4_1_2",
-              "titulo": "Volcanic Warrens: Krutog e Matiki",
-              "detalhe": "Mate Krutog, Lord of Kin e abra a jaula do Matiki. Os Magma Twins (Volcanic Nest) são opcionais e dão anel.",
-              "tags": [
-                "chefe"
-              ],
-              "recompensa": null,
-              "confianca": "media",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a4-05",
-          "zona": "Eye of Hinekora",
-          "areaId": "G4_4_1",
-          "titulo": "Eye of Hinekora: +5% mana",
-          "detalhe": "Precisa do Matiki libertado. Fale com ele no poço, faça os 3 Tests of Mettle (Kaom, Maata, Rakiata) e preste respeito no Silent Hall.",
-          "tags": [
-            "buff"
-          ],
-          "recompensa": "+5% to Maximum Mana (Silent Hall)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": [
-            {
-              "id": "a4-05a",
-              "zona": "Halls of the Dead",
-              "areaId": "G4_4_2",
-              "titulo": "Halls of the Dead: 3 tatuagens + Yama",
-              "detalhe": "Faça os testes de Tawhoa, Tasalio e Ngamahu. Cada um dá uma Blank Tattoo: no Hardcore escolha a resistência. Depois mate Yama the White: ele dá a Silver Coin.",
-              "tags": [
-                "buff",
-                "chefe"
-              ],
-              "recompensa": "Tawhoa: +5 Dexterity OU +5% Lightning Resistance; Tasalio: +5 Intelligence OU +5% Cold Resistance; Ngamahu: +5 Strength OU +5% Fire Resistance",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
-              "sub": []
-            },
-            {
-              "id": "a4-05b",
-              "zona": "Trial of the Ancestors",
-              "areaId": "G4_4_3",
-              "titulo": "Trial of the Ancestors: +2 pontos",
-              "detalhe": "Use a Silver Coin do Yama e fale com a Navali: ela dá a Tattoo of Hinekora. (Maxroll conta o Yama e a Navali como duas recompensas de +2; o log do jogo mostra uma só.)",
-              "tags": [
-                "buff"
-              ],
-              "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (Tattoo of Hinekora)",
-              "confianca": "alta",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a4-06",
-          "zona": "Abandoned Prison",
-          "areaId": "G4_5_1",
-          "titulo": "Prisão: Chapel (frasco)",
-          "detalhe": "Ilha obrigatória. Ache a Chapel Key e mate o Forael na Chapel; a Goddess of Justice oferece uma escolha (pode trocar depois). A Armoury é um segredo opcional.",
-          "tags": [
-            "obrigatorio",
-            "buff"
-          ],
-          "recompensa": "Escolha: 30% increased Life Recovery from Flasks OU 30% increased Mana Recovery from Flasks",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
-          "sub": [
-            {
-              "id": "a4-06a",
-              "zona": "Solitary Confinement",
-              "areaId": "G4_5_2",
-              "titulo": "Solitary Confinement: The Prisoner",
-              "detalhe": "Mate The Prisoner (dano físico e de gelo; aos 25% aplica sangue corrompido). No log, foi aqui que o Hooded One disse 'This is the final piece'.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": null,
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://maxroll.gg/poe2/getting-started/act-4-boss-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a4-07",
-          "zona": "Kedge Bay",
-          "areaId": "G4_2_1",
-          "titulo": "Kedge Bay: pedaço de mapa",
-          "detalhe": "Ilha de passagem para o Journey's End. Pegue o pedaço de mapa no Dead Man's Chest. O navio abandonado (Abandoned Ship) é opcional.",
-          "tags": [
-            "buff"
-          ],
-          "recompensa": null,
-          "confianca": "media",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
-          "sub": [
-            {
-              "id": "a4-07a",
-              "zona": "Journey's End",
-              "areaId": "G4_2_2",
-              "titulo": "Journey's End: Omniphobia (+2 pontos)",
-              "detalhe": "Chame o Tujen e mate o Captain Hartlin (dá Verisium). O Dannig, em Kingsmarch, transforma em Verisium Spikes. Volte, fale com a Freya, ative os totens e mate Omniphobia, Fear Manifest (a Freya é ele). Entregue ao Tujen. Exige duas idas.",
-              "tags": [
-                "buff",
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' + Uncut Skill Gem (nível 13) do Tujen",
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a4-08",
-          "zona": "Arastas",
-          "areaId": "G4_8b",
-          "titulo": "Arastas: Torvian",
-          "detalhe": "Siga o Missionary Lorandis e mate Torvian, Hand of the Saviour (dano físico e fogo; feixe giratório de fogo). Os sinos são opcionais: Morning Bell e Evening Bell.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": "Sinos: 3 Regal Orbs (Morning Bell) / 3 Exalted Orbs (Evening Bell)",
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": []
-        },
-        {
-          "id": "a4-09",
-          "zona": "The Excavation",
-          "areaId": "G4_10",
-          "titulo": "Excavation: Benedictus",
-          "detalhe": "Mate Benedictus, First Herald of Utopia (físico, fogo e raio; para-raios explodem se chegar perto).",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": []
-        },
-        {
-          "id": "a4-10",
-          "zona": "Ngakanu",
-          "areaId": "G4_11_1b",
-          "titulo": "Ngakanu: luta na vila",
-          "detalhe": "Luta na vila contra a tribo Tukohama, depois entre no Heart of the Tribe. Abyssal Depths aqui é conteúdo opcional da liga (Abyss).",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": [
-            {
-              "id": "a4-10a",
-              "zona": "Abyssal Depths",
-              "areaId": null,
-              "titulo": "Abyssal Depths (opcional)",
-              "detalhe": "Conteúdo opcional (Abyss), não é necessário para a missão.",
-              "tags": [
-                "pular"
-              ],
-              "recompensa": null,
-              "confianca": "media",
-              "fonte": "log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            },
-            {
-              "id": "a4-10b",
-              "zona": "Heart of the Tribe",
-              "areaId": "G4_11_2",
-              "titulo": "Final do Ato 4: Tavakai",
-              "detalhe": "Mate Tavakai, the Chieftain. Meeting House (segredo) tem baús. Depois volte a Kingsmarch e siga para Oriath.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": null,
-              "confianca": "alta",
-              "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a4-11",
-          "zona": "Plunder's Point",
-          "areaId": null,
-          "titulo": "Plunder's Point (pular para fechar o ato)",
-          "detalhe": "Abre quando você entrega os 4 pedaços de mapa ao Makoru. Fecha a missão The Runeseeker e libera o Runeforging (Verisium Anvil). O pathofexile.gg diz que é obrigatório, mas o log mostra o Ato 4 terminado sem visitar essa área. Dá para pular e voltar depois.",
-          "tags": [
-            "pular"
-          ],
-          "recompensa": null,
-          "confianca": "media",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": []
-        }
-      ]
+     "id": "a3-04",
+     "zona": "Infested Barrens",
+     "areaId": "G3_2_1",
+     "titulo": "Barrens: passagem",
+     "detalhe": "Passagem até o Chimeral Wetlands.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     },
     {
-      "id": "ato5",
-      "nome": "Ato 5",
-      "niveis": "54-60",
-      "penalidadeRes": -40,
-      "penalidadeResAoSair": -50,
-      "chefeFinal": {
-        "nome": "Lumerius, the Saviour",
-        "dano": [
-          "Physical",
-          "Lightning",
-          "Fire"
-        ],
-        "confianca": "alta",
-        "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html"
-      },
-      "passos": [
-        {
-          "id": "a5-01",
-          "zona": "Oriath Harbour",
-          "areaId": "G5_1",
-          "titulo": "Porto: Odyg",
-          "detalhe": "Liberte o Cedrus e mate Odyg, the Watch Sergeant (fogo e físico). Admiral Korvan (Naval Boatshed) é opcional.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-02",
-          "zona": "The Hideaway",
-          "areaId": "G5_town",
-          "titulo": "Cidade do Ato 5",
-          "detalhe": "Fale com o Cedrus, o Hooded One e o Elwynian (missão Restoring the Supply). Termine as missões do Varric neste ato: não há missões dele no Ato 6.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-03",
-          "zona": "Slums of Theopolis",
-          "areaId": "G5_2",
-          "titulo": "Slums: passagem (sem waypoint)",
-          "detalhe": "Ache a entrada das Cisterns. Ursea (Orphanage) é opcional.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-04",
-          "zona": "The Cisterns",
-          "areaId": "G5_3_1",
-          "titulo": "Cisterns: Vermin Lord + ninhos (+5% vida)",
-          "detalhe": "Mate The Vermin Lord. Destrua os Roach Nests para o Elwynian e pegue o Mysterious Vial na Hideaway.",
-          "tags": [
-            "obrigatorio",
-            "buff",
-            "chefe"
-          ],
-          "recompensa": "+5% Maximum Life (Mysterious Vial)",
-          "confianca": "media",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-05",
-          "zona": "Plaza of Patrons",
-          "areaId": "G5_5",
-          "titulo": "Plaza: caminho para a arena",
-          "detalhe": "Atravesse e chame o Cedrus no portão da Grand Arena.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "media",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": [
-            {
-              "id": "a5-05a",
-              "zona": "The Grand Arena",
-              "areaId": "G5_6",
-              "titulo": "Grand Arena: Thrax (+2 pontos)",
-              "detalhe": "Mate Thrax, Cyclops of Trarthus e leve a Veronica à Hideaway (Book of Specialisation). Uma fonte diz que é obrigatório, outra diz que é opcional.",
-              "tags": [
-                "buff",
-                "chefe"
-              ],
-              "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
-              "confianca": "media",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a5-06",
-          "zona": "Eternal Pantheon",
-          "areaId": "G5_7",
-          "titulo": "Pantheon: Temple of Innocence",
-          "detalhe": "Fale com o Innocence no Temple of Innocence. Phanos é chefe opcional.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "media",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-07",
-          "zona": "The Hallowed Tombs",
-          "areaId": "G5_8_1",
-          "titulo": "Hallowed Tombs",
-          "detalhe": "Siga até os Gardens of Cecilia.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "media",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": [
-            {
-              "id": "a5-07a",
-              "zona": "Blighted Crypt",
-              "areaId": "G5_8_2",
-              "titulo": "Blighted Crypt: Gemcrust Skull (+40 Spirit)",
-              "detalhe": "Área lateral. Destrua o Heart of the Blight, quebre o Gemcrust Skull e fale com o Elwynian. Não pule.",
-              "tags": [
-                "buff",
-                "chefe",
-                "equipar"
-              ],
-              "recompensa": "+40 Spirit (Gemcrust Skull) + Uncut Skill Gem (nível 14)",
-              "confianca": "alta",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a5-08",
-          "zona": "Gardens of Cecilia",
-          "areaId": "G5_9",
-          "titulo": "Jardins: passagem",
-          "detalhe": "Siga até as Fallen Estates. Hedge Maze e Anatolia são opcionais.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/",
-          "sub": []
-        },
-        {
-          "id": "a5-09",
-          "zona": "Fallen Estates",
-          "areaId": "G5_10",
-          "titulo": "Fallen Estates",
-          "detalhe": "Chegue ao portão e chame o Cedrus e o Elwynian. O Valora's Diary libera o Den of Pleasure.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": [
-            {
-              "id": "a5-09a",
-              "zona": "Den of Pleasure",
-              "areaId": null,
-              "titulo": "Den of Pleasure: Armando (+2 pontos)",
-              "detalhe": "Mate Armando, the Showman (fogo) no Theater of Flesh.",
-              "tags": [
-                "buff",
-                "chefe"
-              ],
-              "recompensa": "+2 Weapon Set Passive Skill Points + 5 Rogue's Markers",
-              "confianca": "media",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a5-10",
-          "zona": "Estate of the High Templar",
-          "areaId": "G5_11",
-          "titulo": "Estate: 4 bustos + Siro",
-          "detalhe": "Ache 4 bustos, coloque nos pedestais da Dining Hall e mate Siro, the Tortured Beast.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-11",
-          "zona": "The Undercroft",
-          "areaId": "G5_12",
-          "titulo": "Undercroft: passagem",
-          "detalhe": "Ache a saída para o Cradle. O Rafe está na Makeshift Prison (opcional).",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/",
-          "sub": []
-        },
-        {
-          "id": "a5-12",
-          "zona": "Cradle of the Nine",
-          "areaId": "G5_13",
-          "titulo": "Cradle: Paulius",
-          "detalhe": "Veja a cerimônia, fale com a Essie e mate Paulius, Protector of the Nine.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-13",
-          "zona": "The Procession Hall",
-          "areaId": "G5_14",
-          "titulo": "Procession Hall: Nero",
-          "detalhe": "Mate Nero, Pontifex of Utopia.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-14",
-          "zona": "Noble Terraces",
-          "areaId": "G5_15",
-          "titulo": "Noble Terraces: Magnus",
-          "detalhe": "Mate Magnus, Gavel of the Saviour e abra o Sea Gate.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        },
-        {
-          "id": "a5-15",
-          "zona": "Square of the Saviour",
-          "areaId": "G5_16",
-          "titulo": "Final do Ato 5: Lumerius",
-          "detalhe": "Fale com o Hooded One e mate Lumerius, the Saviour. Na fase 2 o dano mais forte é de raio.",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
-          "sub": []
-        }
-      ]
+     "id": "a3-05",
+     "zona": "Chimeral Wetlands",
+     "areaId": "G3_5",
+     "titulo": "Wetlands: Xyclucian",
+     "detalhe": "Mate Xyclucian, the Chimera: dá o Chimeral Inscribed Ultimatum (abre o Trial of Chaos). Daqui se entra no Jiquani's Machinarium.",
+     "tags": [
+      "obrigatorio",
+      "chefe",
+      "ascendencia"
+     ],
+     "recompensa": "Chimeral Inscribed Ultimatum",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a3-05a",
+       "zona": "The Temple of Chaos / The Trial of Chaos",
+       "areaId": "G3_10_Airlock / G3_10",
+       "titulo": "2ª ascendência: Trial of Chaos",
+       "detalhe": "Entrada pelo Chimeral Wetlands. Use o Ultimatum com o Trialmaster. Completar dá mais 2 pontos de ascendência.",
+       "tags": [
+        "ascendencia"
+       ],
+       "recompensa": "2 pontos de ascendência",
+       "confianca": "alta",
+       "fonte": "https://pathofexile.gg/campaign/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
     },
     {
-      "id": "ato6",
-      "nome": "Ato 6",
-      "niveis": "61-64",
-      "penalidadeRes": -50,
-      "penalidadeResAoSair": -60,
-      "chefeFinal": {
-        "nome": "The Beast",
-        "dano": [
-          "Physical",
-          "Fire",
-          "Cold",
-          "Lightning"
-        ],
-        "confianca": "alta",
-        "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/"
-      },
-      "passos": [
-        {
-          "id": "a6-01",
-          "zona": "All That Remains",
-          "areaId": "G6_town",
-          "titulo": "Cidade do Ato 6",
-          "detalhe": "Fale com o Hooded One.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": []
-        },
-        {
-          "id": "a6-02",
-          "zona": "Corrupted Expanse",
-          "areaId": "G6_1",
-          "titulo": "Corrupted Expanse: hub dos sonhos",
-          "detalhe": "Daqui você entra nos três sonhos, em qualquer ordem. Depois dos três, fale com o Hooded One para abrir o Oriana's Dream.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": [
-            {
-              "id": "a6-02a",
-              "zona": "Asala's Dream",
-              "areaId": "G6_2",
-              "titulo": "Sonho de Asala",
-              "detalhe": "Liberte, derrote Asala, the Divine Sekhema e abra o casulo.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": null,
-              "confianca": "alta",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
-              "sub": []
-            },
-            {
-              "id": "a6-02b",
-              "zona": "Doryani's Dream",
-              "areaId": "G6_3",
-              "titulo": "Sonho de Doryani",
-              "detalhe": "Derrote Doryani, the Prodigium e abra o casulo.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": null,
-              "confianca": "alta",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
-              "sub": []
-            },
-            {
-              "id": "a6-02c",
-              "zona": "Tavakai's Dream",
-              "areaId": "G6_4",
-              "titulo": "Sonho de Tavakai",
-              "detalhe": "Derrote Tavakai, the Ngakuramakoi e abra o casulo.",
-              "tags": [
-                "obrigatorio",
-                "chefe"
-              ],
-              "recompensa": null,
-              "confianca": "alta",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
-              "sub": []
-            },
-            {
-              "id": "a6-02d",
-              "zona": "Oriana's Dream",
-              "areaId": "G6_5",
-              "titulo": "Sonho de Oriana (+2 pontos)",
-              "detalhe": "Só abre depois dos três sonhos. Derrote Oriana, the Fractured.",
-              "tags": [
-                "obrigatorio",
-                "buff",
-                "chefe"
-              ],
-              "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
-              "confianca": "alta",
-              "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-              "sub": []
-            }
-          ]
-        },
-        {
-          "id": "a6-03",
-          "zona": "Domain of the Beast",
-          "areaId": "G6_6_1",
-          "titulo": "Domain of the Beast",
-          "detalhe": "Caminho até o chefe final. Os cristais dão essências.",
-          "tags": [
-            "obrigatorio"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
-          "sub": []
-        },
-        {
-          "id": "a6-04",
-          "zona": "Nexus of Nightmare",
-          "areaId": "G6_6_2",
-          "titulo": "Final da campanha: The Beast",
-          "detalhe": "Mate The Beast (3 formas). Depois o Doryani manda você para o Ziggurat Refuge (cidade do endgame).",
-          "tags": [
-            "obrigatorio",
-            "chefe"
-          ],
-          "recompensa": null,
-          "confianca": "alta",
-          "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
-          "sub": []
-        }
-      ]
+     "id": "a3-06",
+     "zona": "Jiquani's Machinarium",
+     "areaId": "G3_6_1",
+     "titulo": "Machinarium: Small Soul Cores",
+     "detalhe": "Use os Small Soul Cores para abrir as portas. Blackjaw é opcional e dá o Flame Core.",
+     "tags": [
+      "obrigatorio",
+      "buff"
+     ],
+     "recompensa": "+10% Fire Resistance (Flame Core, do Blackjaw)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a3-06a",
+       "zona": "Jiquani's Sanctum",
+       "areaId": "G3_6_2",
+       "titulo": "Sanctum: Zicoatl",
+       "detalhe": "Coloque 2 Medium Soul Cores nos geradores e mate Zicoatl. Ele dá o Large Soul Core.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": "Large Soul Core",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a3-07",
+     "zona": "Jungle Ruins (volta)",
+     "areaId": "G3_3",
+     "titulo": "Voltar às ruínas: abrir Matlan",
+     "detalhe": "Coloque o Large Soul Core no Stone Altar para abrir The Matlan Waterways.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a3-08",
+     "zona": "The Matlan Waterways",
+     "areaId": "G3_2_2",
+     "titulo": "Matlan: drenar a água",
+     "detalhe": "Pise nas placas de pressão para drenar, puxe a alavanca grande e fale com a Alva. Recompensa de escolha com o Servi.",
+     "tags": [
+      "obrigatorio",
+      "equipar"
+     ],
+     "recompensa": "Escolha de recompensa com o Servi",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a3-08a",
+       "zona": "The Azak Bog",
+       "areaId": "G3_7",
+       "titulo": "Azak Bog: Ignagduk (+30 Spirit)",
+       "detalhe": "Mate Ignagduk, the Bog Witch e pegue o Gemrot Skull (+30 Spirit). A lança dela se entrega ao SERVI, em ZIGGURAT ENCAMPMENT (a cidade do Ato 3), para escolher um charm.",
+       "tags": [
+        "buff",
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "+30 Spirit (Gemrot Skull) + Uncut Spirit Gem (nível 10); charm mágico à escolha",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a3-09",
+     "zona": "The Drowned City",
+     "areaId": "G3_8",
+     "titulo": "Drowned City",
+     "detalhe": "Atravesse até o Apex of Filth.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": [
+      {
+       "id": "a3-09a",
+       "zona": "The Molten Vault",
+       "areaId": "G3_9",
+       "titulo": "Molten Vault: Mektul (opcional)",
+       "detalhe": "Mate Mektul, the Forgemaster: dá gema, bancada e Artificer's Orb. Sem bônus permanente.",
+       "tags": [
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "Uncut Skill Gem (nível 10) + Artificer's Orb",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a3-10",
+     "zona": "Apex of Filth",
+     "areaId": "G3_11",
+     "titulo": "Apex: Queen of Filth",
+     "detalhe": "Mate a Queen of Filth (dá o ídolo da porta do templo).",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a3-11",
+     "zona": "Temple of Kopec",
+     "areaId": "G3_12",
+     "titulo": "Templo: Ketzuli",
+     "detalhe": "Mate Ketzuli, High Priest of the Sun. Abre o portal para o passado.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a3-12",
+     "zona": "Utzaal",
+     "areaId": "G3_14",
+     "titulo": "Utzaal (passado): Viper Napuatzi",
+     "detalhe": "Mate Viper Napuatzi.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a3-13",
+     "zona": "Aggorat",
+     "areaId": "G3_16",
+     "titulo": "Aggorat: sacrifício de sangue (+2 pontos)",
+     "detalhe": "Opcional: use o Sacrificial Heart no altar de sangue.",
+     "tags": [
+      "obrigatorio",
+      "buff"
+     ],
+     "recompensa": "+2 Weapon Set Passive Skill Points",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
+    },
+    {
+     "id": "a3-14",
+     "zona": "The Black Chambers",
+     "areaId": "G3_17",
+     "titulo": "Final do Ato 3: Doryani",
+     "detalhe": "Mate Doryani, Royal Thaumaturge. Leva para Kingsmarch.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+     "sub": []
     }
-  ]
+   ]
+  },
+  {
+   "id": "ato4",
+   "nome": "Ato 4",
+   "niveis": "46-53",
+   "penalidadeRes": -30,
+   "penalidadeResAoSair": -40,
+   "ordemLivre": true,
+   "notaOrdem": "Ilhas em qualquer ordem. O Hooded One pede peças de Diamora (Singing Caverns), Scourge of the Skies (Shrike Island) e The Prisoner (Solitary Confinement). Isle of Kin, Eye of Hinekora e Journey's End dão buffs. No Hardcore vale a pena fazer todos. O log mostra o ato terminado sem visitar o Plunder's Point.",
+   "chefeFinal": {
+    "nome": "Tavakai, the Chieftain",
+    "dano": [
+     "Physical",
+     "Fire",
+     "Cold",
+     "Lightning"
+    ],
+    "confianca": "media",
+    "fonte": "https://maxroll.gg/poe2/getting-started/act-4-boss-guide"
+   },
+   "passos": [
+    {
+     "id": "a4-01",
+     "zona": "Kingsmarch",
+     "areaId": "G4_town",
+     "titulo": "Cidade do Ato 4: barco e NPCs",
+     "detalhe": "Pegue a Boat Charter (missão The Search) e fale com o Makoru para navegar. Fale com o Farrow (missão The Runeseeker) e com a Ange (hideout e trocas). O Ato 4 não é linear: você escolhe a ordem das ilhas. Cada ilha terminada sobe em 1 o nível das ilhas que faltam.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": "Boat Charter",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html | https://poe2db.tw/us/Act_4",
+     "sub": []
+    },
+    {
+     "id": "a4-02",
+     "zona": "Whakapanu Island",
+     "areaId": "G4_3_1",
+     "titulo": "Whakapanu: ilha + Shark Fin",
+     "detalhe": "Ilha obrigatória. Pegue o pedaço de mapa no Petrified Pirate. No Shark Pit mate o Great White One (opcional) para a Shark Fin.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html",
+     "sub": [
+      {
+       "id": "a4-02a",
+       "zona": "Whakapanu Island (Shark Pit)",
+       "areaId": null,
+       "titulo": "Great White One → Shark Fin (Lesson)",
+       "detalhe": "Mate o Great White One e pegue a Shark Fin (missão Tribal Medicine). A entrega NÃO é aqui: guarde a Fin e entregue à Kaimana na vila Karui da ilha NGAKANU (ilha mais à frente na rota do barco, a mesma do fim do ato). Antes de matar Benedictus ela está na vila; depois, no Medicine Circle dentro de Ngakanu. Escolha uma 'Lesson' permanente.",
+       "tags": [
+        "buff",
+        "chefe"
+       ],
+       "recompensa": "Escolha: Kaom's Lesson 'Grants 30% increased Armour, Evasion and Energy Shield' OU Rakiata's Lesson 'Grants 15% of Armour also applies to Elemental Damage' (+ bônus de Deflection e recarga de Energy Shield)",
+       "confianca": "media",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://poe2db.tw/us/Act_4",
+       "sub": []
+      },
+      {
+       "id": "a4-02b",
+       "zona": "Crabshell Cavern",
+       "areaId": null,
+       "titulo": "Caranguejo raro (opcional)",
+       "detalhe": "O caranguejo raro dá gema de suporte. Pode pular.",
+       "tags": [
+        "pular",
+        "equipar"
+       ],
+       "recompensa": "Uncut Support Gem (nível 4)",
+       "confianca": "media",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
+       "sub": []
+      },
+      {
+       "id": "a4-02c",
+       "zona": "Singing Caverns",
+       "areaId": "G4_3_2",
+       "titulo": "Singing Caverns: Diamora",
+       "detalhe": "Mate Diamora, the Song of Death no fim. É uma das peças que o Hooded One pede. Opcional: Beckoning Clam dá a Humming Pearl — a entrega é com o ROG, em KINGSMARCH (a cidade do ato), que troca por amuleto raro (~8% a todas as resistências: ótimo no Hardcore). Cuidado: o canto dela petrifica.",
+       "tags": [
+        "obrigatorio",
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "Humming Pearl → Rare Pearlescent Amulet (Rog), se abrir o Beckoning Clam",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a4-03",
+     "zona": "Shrike Island",
+     "areaId": "G4_7",
+     "titulo": "Shrike Island: Scourge of the Skies",
+     "detalhe": "Ilha obrigatória. Mate o Scourge of the Skies. No Corpse Nest (perto do fim) fica um pedaço de mapa.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": "Ruby Ring + Uncut Skill Gem (nível 12) (recompensa da missão, poe2db)",
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://poe2db.tw/us/Act_4 | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": []
+    },
+    {
+     "id": "a4-04",
+     "zona": "Isle of Kin",
+     "areaId": "G4_1_1",
+     "titulo": "Isle of Kin: Blind Beast (+10% raio)",
+     "detalhe": "Pegue o pedaço de mapa do Flayed Sailor na costa. Mate a Blind Beast (opcional, Primal Arena) e beba a Sulphite Potion. A ilha leva às Volcanic Warrens, onde está o Matiki (necessário para o Eye of Hinekora).",
+     "tags": [
+      "buff",
+      "chefe"
+     ],
+     "recompensa": "+10% Lightning Resistance (Sulphite Potion da Blind Beast) — segundo pathofexile.gg; o Maxroll diz que ela dá um Blank Greater Rune",
+     "confianca": "media",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://poe2db.tw/us/Act_4",
+     "sub": [
+      {
+       "id": "a4-04a",
+       "zona": "Isle of Kin (Beast Pen)",
+       "areaId": null,
+       "titulo": "Mimok (opcional)",
+       "detalhe": "A besta rara no Beast Pen dá gema de suporte.",
+       "tags": [
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "Uncut Support Gem (nível 4)",
+       "confianca": "media",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html",
+       "sub": []
+      },
+      {
+       "id": "a4-04b",
+       "zona": "Volcanic Warrens",
+       "areaId": "G4_1_2",
+       "titulo": "Volcanic Warrens: Krutog e Matiki",
+       "detalhe": "Mate Krutog, Lord of Kin e abra a jaula do Matiki. Os Magma Twins (Volcanic Nest) são opcionais e dão anel.",
+       "tags": [
+        "chefe"
+       ],
+       "recompensa": null,
+       "confianca": "media",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a4-05",
+     "zona": "Eye of Hinekora",
+     "areaId": "G4_4_1",
+     "titulo": "Eye of Hinekora: +5% mana",
+     "detalhe": "Precisa do Matiki libertado. Fale com ele no poço, faça os 3 Tests of Mettle (Kaom, Maata, Rakiata) e preste respeito no Silent Hall.",
+     "tags": [
+      "buff"
+     ],
+     "recompensa": "+5% to Maximum Mana (Silent Hall)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": [
+      {
+       "id": "a4-05a",
+       "zona": "Halls of the Dead",
+       "areaId": "G4_4_2",
+       "titulo": "Halls of the Dead: 3 tatuagens + Yama",
+       "detalhe": "Faça os testes de Tawhoa, Tasalio e Ngamahu. Cada um dá uma Blank Tattoo: no Hardcore escolha a resistência. Depois mate Yama the White: ele dá a Silver Coin.",
+       "tags": [
+        "buff",
+        "chefe"
+       ],
+       "recompensa": "Tawhoa: +5 Dexterity OU +5% Lightning Resistance; Tasalio: +5 Intelligence OU +5% Cold Resistance; Ngamahu: +5 Strength OU +5% Fire Resistance",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
+       "sub": []
+      },
+      {
+       "id": "a4-05b",
+       "zona": "Trial of the Ancestors",
+       "areaId": "G4_4_3",
+       "titulo": "Trial of the Ancestors: +2 pontos",
+       "detalhe": "Use a Silver Coin do Yama e fale com a Navali: ela dá a Tattoo of Hinekora. (Maxroll conta o Yama e a Navali como duas recompensas de +2; o log do jogo mostra uma só.)",
+       "tags": [
+        "buff"
+       ],
+       "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' (Tattoo of Hinekora)",
+       "confianca": "alta",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a4-06",
+     "zona": "Abandoned Prison",
+     "areaId": "G4_5_1",
+     "titulo": "Prisão: Chapel (frasco)",
+     "detalhe": "Ilha obrigatória. Ache a Chapel Key e mate o Forael na Chapel; a Goddess of Justice oferece uma escolha (pode trocar depois). A Armoury é um segredo opcional.",
+     "tags": [
+      "obrigatorio",
+      "buff"
+     ],
+     "recompensa": "Escolha: 30% increased Life Recovery from Flasks OU 30% increased Mana Recovery from Flasks",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
+     "sub": [
+      {
+       "id": "a4-06a",
+       "zona": "Solitary Confinement",
+       "areaId": "G4_5_2",
+       "titulo": "Solitary Confinement: The Prisoner",
+       "detalhe": "Mate The Prisoner (dano físico e de gelo; aos 25% aplica sangue corrompido). No log, foi aqui que o Hooded One disse 'This is the final piece'.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": null,
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://maxroll.gg/poe2/getting-started/act-4-boss-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a4-07",
+     "zona": "Kedge Bay",
+     "areaId": "G4_2_1",
+     "titulo": "Kedge Bay: pedaço de mapa",
+     "detalhe": "Ilha de passagem para o Journey's End. Pegue o pedaço de mapa no Dead Man's Chest. O navio abandonado (Abandoned Ship) é opcional.",
+     "tags": [
+      "buff"
+     ],
+     "recompensa": null,
+     "confianca": "media",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
+     "sub": [
+      {
+       "id": "a4-07a",
+       "zona": "Journey's End",
+       "areaId": "G4_2_2",
+       "titulo": "Journey's End: Omniphobia (+2 pontos)",
+       "detalhe": "Chame o Tujen e mate o Captain Hartlin (dá Verisium). O Dannig, em Kingsmarch, transforma em Verisium Spikes. Volte, fale com a Freya, ative os totens e mate Omniphobia, Fear Manifest (a Freya é ele). Entregue ao Tujen. Exige duas idas.",
+       "tags": [
+        "buff",
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.' + Uncut Skill Gem (nível 13) do Tujen",
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a4-08",
+     "zona": "Arastas",
+     "areaId": "G4_8b",
+     "titulo": "Arastas: Torvian",
+     "detalhe": "Siga o Missionary Lorandis e mate Torvian, Hand of the Saviour (dano físico e fogo; feixe giratório de fogo). Os sinos são opcionais: Morning Bell e Evening Bell.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": "Sinos: 3 Regal Orbs (Morning Bell) / 3 Exalted Orbs (Evening Bell)",
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": []
+    },
+    {
+     "id": "a4-09",
+     "zona": "The Excavation",
+     "areaId": "G4_10",
+     "titulo": "Excavation: Benedictus",
+     "detalhe": "Mate Benedictus, First Herald of Utopia (físico, fogo e raio; para-raios explodem se chegar perto).",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": []
+    },
+    {
+     "id": "a4-10",
+     "zona": "Ngakanu",
+     "areaId": "G4_11_1b",
+     "titulo": "Ngakanu: luta na vila",
+     "detalhe": "Luta na vila contra a tribo Tukohama, depois entre no Heart of the Tribe. Abyssal Depths aqui é conteúdo opcional da liga (Abyss).",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": [
+      {
+       "id": "a4-10a",
+       "zona": "Abyssal Depths",
+       "areaId": null,
+       "titulo": "Abyssal Depths (opcional)",
+       "detalhe": "Conteúdo opcional (Abyss), não é necessário para a missão.",
+       "tags": [
+        "pular"
+       ],
+       "recompensa": null,
+       "confianca": "media",
+       "fonte": "log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      },
+      {
+       "id": "a4-10b",
+       "zona": "Heart of the Tribe",
+       "areaId": "G4_11_2",
+       "titulo": "Final do Ato 4: Tavakai",
+       "detalhe": "Mate Tavakai, the Chieftain. Meeting House (segredo) tem baús. Depois volte a Kingsmarch e siga para Oriath.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": null,
+       "confianca": "alta",
+       "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a4-11",
+     "zona": "Plunder's Point",
+     "areaId": null,
+     "titulo": "Plunder's Point (pular para fechar o ato)",
+     "detalhe": "Abre quando você entrega os 4 pedaços de mapa ao Makoru. Fecha a missão The Runeseeker e libera o Runeforging (Verisium Anvil). O pathofexile.gg diz que é obrigatório, mas o log mostra o Ato 4 terminado sem visitar essa área. Dá para pular e voltar depois.",
+     "tags": [
+      "pular"
+     ],
+     "recompensa": null,
+     "confianca": "media",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act4_guide.html | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": []
+    }
+   ]
+  },
+  {
+   "id": "ato5",
+   "nome": "Ato 5",
+   "niveis": "54-60",
+   "penalidadeRes": -40,
+   "penalidadeResAoSair": -50,
+   "chefeFinal": {
+    "nome": "Lumerius, the Saviour",
+    "dano": [
+     "Physical",
+     "Lightning",
+     "Fire"
+    ],
+    "confianca": "alta",
+    "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html"
+   },
+   "passos": [
+    {
+     "id": "a5-01",
+     "zona": "Oriath Harbour",
+     "areaId": "G5_1",
+     "titulo": "Porto: Odyg",
+     "detalhe": "Liberte o Cedrus e mate Odyg, the Watch Sergeant (fogo e físico). Admiral Korvan (Naval Boatshed) é opcional.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-02",
+     "zona": "The Hideaway",
+     "areaId": "G5_town",
+     "titulo": "Cidade do Ato 5",
+     "detalhe": "Fale com o Cedrus, o Hooded One e o Elwynian (missão Restoring the Supply). Termine as missões do Varric neste ato: não há missões dele no Ato 6.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-03",
+     "zona": "Slums of Theopolis",
+     "areaId": "G5_2",
+     "titulo": "Slums: passagem (sem waypoint)",
+     "detalhe": "Ache a entrada das Cisterns. Ursea (Orphanage) é opcional.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-04",
+     "zona": "The Cisterns",
+     "areaId": "G5_3_1",
+     "titulo": "Cisterns: Vermin Lord + ninhos (+5% vida)",
+     "detalhe": "Mate The Vermin Lord. Destrua os Roach Nests para o Elwynian e pegue o Mysterious Vial na Hideaway.",
+     "tags": [
+      "obrigatorio",
+      "buff",
+      "chefe"
+     ],
+     "recompensa": "+5% Maximum Life (Mysterious Vial)",
+     "confianca": "media",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-05",
+     "zona": "Plaza of Patrons",
+     "areaId": "G5_5",
+     "titulo": "Plaza: caminho para a arena",
+     "detalhe": "Atravesse e chame o Cedrus no portão da Grand Arena.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "media",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": [
+      {
+       "id": "a5-05a",
+       "zona": "The Grand Arena",
+       "areaId": "G5_6",
+       "titulo": "Grand Arena: Thrax (+2 pontos)",
+       "detalhe": "Mate Thrax, Cyclops of Trarthus e leve a Veronica à Hideaway (Book of Specialisation). Uma fonte diz que é obrigatório, outra diz que é opcional.",
+       "tags": [
+        "buff",
+        "chefe"
+       ],
+       "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
+       "confianca": "media",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a5-06",
+     "zona": "Eternal Pantheon",
+     "areaId": "G5_7",
+     "titulo": "Pantheon: Temple of Innocence",
+     "detalhe": "Fale com o Innocence no Temple of Innocence. Phanos é chefe opcional.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "media",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-07",
+     "zona": "The Hallowed Tombs",
+     "areaId": "G5_8_1",
+     "titulo": "Hallowed Tombs",
+     "detalhe": "Siga até os Gardens of Cecilia.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "media",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": [
+      {
+       "id": "a5-07a",
+       "zona": "Blighted Crypt",
+       "areaId": "G5_8_2",
+       "titulo": "Blighted Crypt: Gemcrust Skull (+40 Spirit)",
+       "detalhe": "Área lateral. Destrua o Heart of the Blight, quebre o Gemcrust Skull e fale com o Elwynian. Não pule.",
+       "tags": [
+        "buff",
+        "chefe",
+        "equipar"
+       ],
+       "recompensa": "+40 Spirit (Gemcrust Skull) + Uncut Skill Gem (nível 14)",
+       "confianca": "alta",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a5-08",
+     "zona": "Gardens of Cecilia",
+     "areaId": "G5_9",
+     "titulo": "Jardins: passagem",
+     "detalhe": "Siga até as Fallen Estates. Hedge Maze e Anatolia são opcionais.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/",
+     "sub": []
+    },
+    {
+     "id": "a5-09",
+     "zona": "Fallen Estates",
+     "areaId": "G5_10",
+     "titulo": "Fallen Estates",
+     "detalhe": "Chegue ao portão e chame o Cedrus e o Elwynian. O Valora's Diary libera o Den of Pleasure.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": [
+      {
+       "id": "a5-09a",
+       "zona": "Den of Pleasure",
+       "areaId": null,
+       "titulo": "Den of Pleasure: Armando (+2 pontos)",
+       "detalhe": "Mate Armando, the Showman (fogo) no Theater of Flesh.",
+       "tags": [
+        "buff",
+        "chefe"
+       ],
+       "recompensa": "+2 Weapon Set Passive Skill Points + 5 Rogue's Markers",
+       "confianca": "media",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a5-10",
+     "zona": "Estate of the High Templar",
+     "areaId": "G5_11",
+     "titulo": "Estate: 4 bustos + Siro",
+     "detalhe": "Ache 4 bustos, coloque nos pedestais da Dining Hall e mate Siro, the Tortured Beast.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-11",
+     "zona": "The Undercroft",
+     "areaId": "G5_12",
+     "titulo": "Undercroft: passagem",
+     "detalhe": "Ache a saída para o Cradle. O Rafe está na Makeshift Prison (opcional).",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/",
+     "sub": []
+    },
+    {
+     "id": "a5-12",
+     "zona": "Cradle of the Nine",
+     "areaId": "G5_13",
+     "titulo": "Cradle: Paulius",
+     "detalhe": "Veja a cerimônia, fale com a Essie e mate Paulius, Protector of the Nine.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-13",
+     "zona": "The Procession Hall",
+     "areaId": "G5_14",
+     "titulo": "Procession Hall: Nero",
+     "detalhe": "Mate Nero, Pontifex of Utopia.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-14",
+     "zona": "Noble Terraces",
+     "areaId": "G5_15",
+     "titulo": "Noble Terraces: Magnus",
+     "detalhe": "Mate Magnus, Gavel of the Saviour e abra o Sea Gate.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    },
+    {
+     "id": "a5-15",
+     "zona": "Square of the Saviour",
+     "areaId": "G5_16",
+     "titulo": "Final do Ato 5: Lumerius",
+     "detalhe": "Fale com o Hooded One e mate Lumerius, the Saviour. Na fase 2 o dano mais forte é de raio.",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
+     "sub": []
+    }
+   ]
+  },
+  {
+   "id": "ato6",
+   "nome": "Ato 6",
+   "niveis": "61-64",
+   "penalidadeRes": -50,
+   "penalidadeResAoSair": -60,
+   "chefeFinal": {
+    "nome": "The Beast",
+    "dano": [
+     "Physical",
+     "Fire",
+     "Cold",
+     "Lightning"
+    ],
+    "confianca": "alta",
+    "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/"
+   },
+   "passos": [
+    {
+     "id": "a6-01",
+     "zona": "All That Remains",
+     "areaId": "G6_town",
+     "titulo": "Cidade do Ato 6",
+     "detalhe": "Fale com o Hooded One.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": []
+    },
+    {
+     "id": "a6-02",
+     "zona": "Corrupted Expanse",
+     "areaId": "G6_1",
+     "titulo": "Corrupted Expanse: hub dos sonhos",
+     "detalhe": "Daqui você entra nos três sonhos, em qualquer ordem. Depois dos três, fale com o Hooded One para abrir o Oriana's Dream.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": [
+      {
+       "id": "a6-02a",
+       "zona": "Asala's Dream",
+       "areaId": "G6_2",
+       "titulo": "Sonho de Asala",
+       "detalhe": "Liberte, derrote Asala, the Divine Sekhema e abra o casulo.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": null,
+       "confianca": "alta",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
+       "sub": []
+      },
+      {
+       "id": "a6-02b",
+       "zona": "Doryani's Dream",
+       "areaId": "G6_3",
+       "titulo": "Sonho de Doryani",
+       "detalhe": "Derrote Doryani, the Prodigium e abra o casulo.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": null,
+       "confianca": "alta",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
+       "sub": []
+      },
+      {
+       "id": "a6-02c",
+       "zona": "Tavakai's Dream",
+       "areaId": "G6_4",
+       "titulo": "Sonho de Tavakai",
+       "detalhe": "Derrote Tavakai, the Ngakuramakoi e abra o casulo.",
+       "tags": [
+        "obrigatorio",
+        "chefe"
+       ],
+       "recompensa": null,
+       "confianca": "alta",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
+       "sub": []
+      },
+      {
+       "id": "a6-02d",
+       "zona": "Oriana's Dream",
+       "areaId": "G6_5",
+       "titulo": "Sonho de Oriana (+2 pontos)",
+       "detalhe": "Só abre depois dos três sonhos. Derrote Oriana, the Fractured.",
+       "tags": [
+        "obrigatorio",
+        "buff",
+        "chefe"
+       ],
+       "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
+       "confianca": "alta",
+       "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+       "sub": []
+      }
+     ]
+    },
+    {
+     "id": "a6-03",
+     "zona": "Domain of the Beast",
+     "areaId": "G6_6_1",
+     "titulo": "Domain of the Beast",
+     "detalhe": "Caminho até o chefe final. Os cristais dão essências.",
+     "tags": [
+      "obrigatorio"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
+     "sub": []
+    },
+    {
+     "id": "a6-04",
+     "zona": "Nexus of Nightmare",
+     "areaId": "G6_6_2",
+     "titulo": "Final da campanha: The Beast",
+     "detalhe": "Mate The Beast (3 formas). Depois o Doryani manda você para o Ziggurat Refuge (cidade do endgame).",
+     "tags": [
+      "obrigatorio",
+      "chefe"
+     ],
+     "recompensa": null,
+     "confianca": "alta",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "sub": []
+    }
+   ]
+  }
+ ]
 }

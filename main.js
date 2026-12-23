@@ -417,7 +417,7 @@ ipcMain.handle("diagnostico-ia", async (_e, texto, extras) => {
       "## O que é\n## O que faz\n" + (missao ? "## Missão: onde entregar e qual recompensa escolher\n" : "") +
       "## Na sua build\n## O que fazer com ele\n" +
       "Em 'Na sua build', diga se entra na build que ele segue (o guia), em qual espaço e por quê; use a simulação do PoB quando vier. " +
-      (missao ? "Em 'Missão', diga para qual NPC e em que cidade entregar e, se houver escolha de recompensa, qual escolher para ESTA build e por quê. Se pesquisar, cite a fonte. " : "") +
+      (missao ? "Em 'Missão', diga o NPC, a ZONA/MAPA EXATO onde ele está agora e como chegar (waypoint ou barco mais próximo); se o NPC muda de lugar conforme a história, diga cada caso (ex.: antes e depois de um chefe). Se houver escolha de recompensa, qual escolher para ESTA build e por quê. Se a fonte não disser o lugar, diga que não achou — nunca invente. Se pesquisar, cite a fonte. " : "") +
       "Em 'O que fazer', escolha uma: equipar, vender (diga o preço visto), guardar para depois, entregar na missão, usar como material, ou descartar.";
     const contexto = `${contextoJogador()}\n\nPassos da campanha perto de onde ele está:\n${contextoCampanha()}`;
     const pedido = `Texto do item (copiado do jogo):\n${texto}\n\n${extras ? "Já medido pelo Quimera:\n" + extras + "\n\n" : ""}Dados do jogador:\n${contexto}`;

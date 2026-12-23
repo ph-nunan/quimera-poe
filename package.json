@@ -1,6 +1,6 @@
 {
   "name": "quimera",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Overlay para Path of Exile 2: campanha, build (PoB) e mercado num lugar só",
   "main": "main.js",
   "private": true,
