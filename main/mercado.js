@@ -493,6 +493,20 @@ async function statsDeTextos(mods) {
   return out;
 }
 
+// quanta resistência elemental o item equipado nesse slot dá hoje (o que a troca precisa repor)
+function resistenciaDoSlot(sync, slot) {
+  const slots = slot === "Ring" ? ["Ring 1", "Ring 2"] : [slot];
+  const somas = slots.map((sl) => {
+    const it = (sync.itens || []).find((x) => x.slot === sl);
+    if (!it || !it.texto) return 0;
+    let soma = 0;
+    for (const m of it.texto.matchAll(/\+(\d+)% to (?:Fire|Cold|Lightning) Resistance/g)) soma += Number(m[1]);
+    return soma;
+  });
+  // para anel, a troca sai no anel mais fraco: é ele que precisa ser reposto
+  return Math.min(...somas);
+}
+
 // Rebuild: "Melhor opção" — busca, simula TODOS no PoB contra o seu item e devolve só o melhor.
 async function melhorItem({ slot, base, mods }, progresso = () => {}) {
   const sync = config.lerJson("sync-ultimo.json", null);
@@ -521,14 +535,28 @@ async function melhorItem({ slot, base, mods }, progresso = () => {}) {
       : [{ type: "and", filters: filtros.slice(0, 2) }];
   }
   progresso("Procurando no trade…");
-  let r = await buscarEPegar(q, 10);
+  let r = await buscarEPegar(q, 8);
+  // segunda busca: além dos mods pedidos, o candidato repõe a resistência que o item atual dá
+  // (sem isso, os mais baratos são sempre vetados no PoB por derrubar o cap)
+  const resRepor = resistenciaDoSlot(sync, slot);
+  if (resRepor >= 10) {
+    const q2 = JSON.parse(JSON.stringify(q));
+    q2.query.stats = [...(q2.query.stats || []),
+      { type: "and", filters: [{ id: "pseudo.pseudo_total_elemental_resistance", value: { min: Math.floor(resRepor * 0.8) } }] }];
+    try {
+      const r2 = await buscarEPegar(q2, 8);
+      const vistos = new Set(r.lista.map((x) => x.id));
+      r.lista = r.lista.concat(r2.lista.filter((x) => !vistos.has(x.id)));
+      r.total = Math.max(r.total, r2.total);
+    } catch (e) { /* a busca extra é bônus: se falhar, segue com a primeira */ }
+  }
   if (!r.lista.length && q.query.stats) {
     // nada com os mods do guia: afrouxa para só a categoria, o PoB decide
     delete q.query.stats;
     r = await buscarEPegar(q, 10);
   }
-  if (!r.lista.length) return { encontrado: false, motivo: "Ninguém está vendendo nada assim no seu nível agora." };
-  r.lista = r.lista.slice(0, 8);
+  if (!r.lista.length) return { encontrado: false, motivo: "Ninguém está vendendo nada assim no seu nível agora (dentro do seu orçamento)." };
+  r.lista = r.lista.slice(0, 12);
   progresso(`Simulando ${r.lista.length} itens no PoB…`);
   const arq = motor.temporario("melhor-lote.json", r.lista);
   const slotPob = slot === "Ring 1" || slot === "Ring 2" ? "Ring" : slot;
@@ -541,7 +569,12 @@ async function melhorItem({ slot, base, mods }, progresso = () => {}) {
   const bons = sim.resultados.filter((x) => !(x.bloqueio && x.bloqueio.length)).sort((a, b) => b.nota - a.nota);
   const melhor = bons[0];
   if (!melhor || melhor.nota <= 5) {
-    return { encontrado: false, motivo: `Simulei ${sim.resultados.length} à venda no PoB: nenhum melhora de verdade o que você já usa aí.` };
+    const vetados = sim.resultados.filter((x) => x.bloqueio && x.bloqueio.length).length;
+    const fracos = sim.resultados.length - vetados;
+    const partes = [];
+    if (vetados) partes.push(`${vetados} derrubavam resistência abaixo de 75% (o seu item atual segura o cap)`);
+    if (fracos) partes.push(`${fracos} não melhoram o que você já usa`);
+    return { encontrado: false, motivo: `Simulei ${sim.resultados.length} no PoB — ${partes.join("; ")}. O seu item nesse slot está bom: gaste em outro, ou aumente a sacolinha 💰 para abrir opção melhor.` };
   }
   const bruto = r.lista[melhor.indice];
   const { bruto: _x, ...listagem } = resumoListagem(bruto);
