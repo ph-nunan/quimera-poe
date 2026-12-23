@@ -38,13 +38,21 @@ function executar(args, timeoutMs) {
     }
     const relogio = setTimeout(() => {
       filho.kill();
-      resolve({ ok: false, codigo: "TEMPO", erro: "O motor demorou demais e foi parado." });
+      resolve(falha({ ok: false, codigo: "TEMPO", erro: `O motor demorou mais de ${Math.round(timeoutMs / 60000)} min e foi parado.` }));
     }, timeoutMs);
+    // toda falha fica registrada em dados/motor-erro.log (para descobrir o motivo de verdade)
+    const falha = (r) => {
+      try {
+        fs.appendFileSync(config.arq("motor-erro.log"),
+          `\n[${new Date().toLocaleString("pt-BR")}] ${args.join(" ")}\n${r.erro}\n${(erro || "").slice(-1500)}\n`);
+      } catch {}
+      return r;
+    };
     filho.stdout.on("data", (d) => (saida += d.toString("utf-8")));
     filho.stderr.on("data", (d) => (erro += d.toString("utf-8")));
     filho.on("error", (e) => {
       clearTimeout(relogio);
-      resolve({ ok: false, codigo: "PYTHON", erro: `Python não encontrado (${c.python}). Instale o Python 3.11+ e "pip install lupa", ou ajuste o caminho em Ajustes. (${e.message})` });
+      resolve(falha({ ok: false, codigo: "PYTHON", erro: `Python não encontrado (${c.python}). Instale o Python 3.11+ e "pip install lupa", ou ajuste o caminho em Ajustes. (${e.message})` }));
     });
     filho.on("close", () => {
       clearTimeout(relogio);
@@ -53,7 +61,8 @@ function executar(args, timeoutMs) {
         resolve(JSON.parse(linha));
       } catch {
         const dica = /No module named 'lupa'/.test(erro) ? ' Falta o pacote "lupa": rode  pip install lupa' : "";
-        resolve({ ok: false, codigo: "MOTOR", erro: "O motor não respondeu direito." + dica, detalhe: erro.slice(-800) });
+        const fim = (erro || saida || "").trim().split("\n").filter(Boolean).pop() || "sem saída nenhuma";
+        resolve(falha({ ok: false, codigo: "MOTOR", erro: `O motor não respondeu direito (${fim.slice(-220)}).` + dica, detalhe: erro.slice(-800) }));
       }
     });
   });

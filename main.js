@@ -331,7 +331,7 @@ const protegido = (fn) => async (_evento, ...a) => {
   try {
     return { ok: true, ...(await fn(...a)) };
   } catch (e) {
-    return { ok: false, erro: e.message };
+    return { ok: false, erro: e.message, detalhe: e.detalhe };
   }
 };
 

@@ -520,11 +520,16 @@ async function melhorItem({ slot, base, mods }, progresso = () => {}) {
     r = await buscarEPegar(q, 10);
   }
   if (!r.lista.length) return { encontrado: false, motivo: "Ninguém está vendendo nada assim no seu nível agora." };
+  r.lista = r.lista.slice(0, 8);
   progresso(`Simulando ${r.lista.length} itens no PoB…`);
   const arq = motor.temporario("melhor-lote.json", r.lista);
   const slotPob = slot === "Ring 1" || slot === "Ring 2" ? "Ring" : slot;
-  const sim = await motor.rodar(["simular-lote", "--nome", sync.personagem, "--slot", slotPob, "--json", arq]);
-  if (!sim.ok) throw new Error(sim.erro);
+  const sim = await motor.rodar(["simular-lote", "--nome", sync.personagem, "--slot", slotPob, "--json", arq], { timeoutMs: 600000 });
+  if (!sim.ok) {
+    const e = new Error(sim.erro);
+    e.detalhe = sim.detalhe;
+    throw e;
+  }
   const bons = sim.resultados.filter((x) => !(x.bloqueio && x.bloqueio.length)).sort((a, b) => b.nota - a.nota);
   const melhor = bons[0];
   if (!melhor || melhor.nota <= 5) {

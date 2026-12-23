@@ -199,11 +199,18 @@ const Rebuild = {
         btn.onclick = async () => {
           btn.disabled = true;
           resBox.innerHTML = "";
-          resBox.append(el("div", "apagado", "Procurando e simulando no PoB…"));
+          const etapa = el("div", "apagado", "Procurando no trade…");
+          resBox.append(etapa);
+          Rebuild.progresso[x.it.slot] = (t) => (etapa.textContent = t);
           const res = await window.quimera.melhorItem({ slot: x.it.slot, base: x.it.base, mods: x.it.mods || [] });
+          delete Rebuild.progresso[x.it.slot];
           btn.disabled = false;
           resBox.innerHTML = "";
-          if (!res.ok) return resBox.append(el("div", "aviso", res.erro));
+          if (!res.ok) {
+            resBox.append(el("div", "aviso", res.erro));
+            if (res.detalhe) resBox.append(el("div", "apagado", res.detalhe.slice(-300)));
+            return;
+          }
           if (!res.encontrado) return resBox.append(el("div", "aviso", res.motivo));
           resBox.append(Rebuild.cartaoMelhor(res));
         };
@@ -286,7 +293,13 @@ const Rebuild = {
     }
   },
 
+  progresso: {},
+
   iniciar() {
+    window.quimera.aoProgressoMelhor((p) => {
+      const fn = Rebuild.progresso[p.slot];
+      if (fn) fn(p.etapa);
+    });
     aoMudar((oque) => {
       if (oque === "sync" || oque === "referencia") Rebuild.desenhar();
       if (oque === "aba" && Q.abaAtual === "rebuild") Rebuild.desenhar();
