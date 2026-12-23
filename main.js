@@ -405,6 +405,7 @@ ipcMain.handle("buscar-referencia", protegido(async (pedido) => {
   return r;
 }));
 ipcMain.handle("ler-item", protegido((texto) => ({ item: mercado.lerItem(texto) })));
+ipcMain.handle("melhor-item", protegido((pedido) => mercado.melhorItem(pedido, (etapa) => enviar("melhor-progresso", { slot: pedido.slot, etapa }))));
 
 // Ctrl+D: a parte da IA do diagnóstico (o preço e a simulação no PoB a tela pede à parte)
 ipcMain.handle("diagnostico-ia", async (_e, texto, extras) => {

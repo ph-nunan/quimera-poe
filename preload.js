@@ -21,6 +21,7 @@ contextBridge.exposeInMainWorld("quimera", {
   uso: () => ipcRenderer.invoke("uso"),
   cotacoes: () => ipcRenderer.invoke("cotacoes"),
   buscarReferencia: (p) => ipcRenderer.invoke("buscar-referencia", p),
+  melhorItem: (p) => ipcRenderer.invoke("melhor-item", p),
   lerItem: (t) => ipcRenderer.invoke("ler-item", t),
   diagnosticoIA: (t, extras) => ipcRenderer.invoke("diagnostico-ia", t, extras),
   pesquisaBuild: (foco) => ipcRenderer.invoke("pesquisa-build", foco),
@@ -36,4 +37,5 @@ contextBridge.exposeInMainWorld("quimera", {
   aoSync: ouvir("sync-estado"),
   aoItemMercado: ouvir("mercado-item"),
   aoProgressoCompra: ouvir("compra-progresso"),
+  aoProgressoMelhor: ouvir("melhor-progresso"),
 });

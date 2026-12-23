@@ -46,14 +46,19 @@ async function esperarVaga(tipo, aoEsperar) {
 
 function lerLimites(tipo, r) {
   const L = limites[tipo];
-  const regras = r.headers.get("x-rate-limit-ip");
-  const estado = r.headers.get("x-rate-limit-ip-state");
+  // logado, o site usa o limite da CONTA (maior); anônimo, o do IP
+  const regras = r.headers.get("x-rate-limit-account") || r.headers.get("x-rate-limit-ip");
+  const estado = r.headers.get("x-rate-limit-account-state") || r.headers.get("x-rate-limit-ip-state");
   if (regras) L.regras = regras.split(",").map((x) => x.split(":").map(Number)).map(([m, p]) => [m, p]);
   if (estado) {
-    // se o site contou mais consultas do que nós (outra aba do trade aberta), completa o histórico
     for (const [n, periodo] of estado.split(",").map((x) => x.split(":").map(Number))) {
-      const nossas = L.vezes.filter((t) => Date.now() - t < periodo * 1000).length;
-      for (let i = nossas; i < n; i++) L.vezes.push(Date.now());
+      const agora = Date.now();
+      const nossas = L.vezes.filter((t) => agora - t < periodo * 1000).length;
+      // consultas que o site contou e nós não (ex.: o trade aberto no navegador). A idade delas é
+      // desconhecida: espalha pela janela em vez de marcar como "agora" (marcar como agora fazia
+      // o Quimera esperar a janela INTEIRA — era o preço do Ctrl+D que nunca chegava).
+      const faltam = n - nossas;
+      for (let i = 1; i <= faltam; i++) L.vezes.push(agora - (periodo * 1000 * i) / (faltam + 1));
     }
   }
   L.vezes = L.vezes.filter((t) => Date.now() - t < 3600 * 1000).sort((x, y) => x - y);
@@ -488,6 +493,48 @@ async function statsDeTextos(mods) {
   return out;
 }
 
+// Rebuild: "Melhor opção" — busca, simula TODOS no PoB contra o seu item e devolve só o melhor.
+async function melhorItem({ slot, base, mods }, progresso = () => {}) {
+  const sync = config.lerJson("sync-ultimo.json", null);
+  if (!sync) throw new Error("Faça um Sync na aba Build primeiro.");
+  const conta = await logado();
+  const stats = await statsDeTextos(mods || []);
+  const q = { query: { status: { option: "securable" }, filters: {
+    req_filters: { filters: { lvl: { max: sync.nivel } } },
+    type_filters: { filters: { rarity: { option: "nonunique" } } },
+  } }, sort: { price: "asc" } };
+  const cat = CATEGORIA_DO_SLOT[slot];
+  if (cat) q.query.filters.type_filters.filters.category = { option: cat };
+  if (stats.length) {
+    const filtros = stats.map((x) => ({ id: x.id, value: x.valor != null ? { min: Math.floor(x.valor * 0.7) } : {} }));
+    // logado aguenta consulta mais rica (count = "pelo menos N desses mods"); anônimo fica no básico
+    q.query.stats = conta
+      ? [{ type: "count", value: { min: Math.max(1, Math.ceil(filtros.length * 0.6)) }, filters: filtros }]
+      : [{ type: "and", filters: filtros.slice(0, 2) }];
+  }
+  progresso("Procurando no trade…");
+  let r = await buscarEPegar(q, 10);
+  if (!r.lista.length && q.query.stats) {
+    // nada com os mods do guia: afrouxa para só a categoria, o PoB decide
+    delete q.query.stats;
+    r = await buscarEPegar(q, 10);
+  }
+  if (!r.lista.length) return { encontrado: false, motivo: "Ninguém está vendendo nada assim no seu nível agora." };
+  progresso(`Simulando ${r.lista.length} itens no PoB…`);
+  const arq = motor.temporario("melhor-lote.json", r.lista);
+  const slotPob = slot === "Ring 1" || slot === "Ring 2" ? "Ring" : slot;
+  const sim = await motor.rodar(["simular-lote", "--nome", sync.personagem, "--slot", slotPob, "--json", arq]);
+  if (!sim.ok) throw new Error(sim.erro);
+  const bons = sim.resultados.filter((x) => !(x.bloqueio && x.bloqueio.length)).sort((a, b) => b.nota - a.nota);
+  const melhor = bons[0];
+  if (!melhor || melhor.nota <= 5) {
+    return { encontrado: false, motivo: `Simulei ${sim.resultados.length} à venda no PoB: nenhum melhora de verdade o que você já usa aí.` };
+  }
+  const bruto = r.lista[melhor.indice];
+  const { bruto: _x, ...listagem } = resumoListagem(bruto);
+  return { encontrado: true, simulados: sim.resultados.length, total: r.total, item: { ...melhor, ...listagem }, linkLista: linkDaConsulta(q) };
+}
+
 // link de trade para o navegador (lá a pessoa está logada, então pode usar filtro "count")
 async function linkReferencia({ slot, base, mods }) {
   const sync = config.lerJson("sync-ultimo.json", null);
@@ -511,4 +558,4 @@ async function logado() {
   return c.length > 0;
 }
 
-module.exports = { logado, lerItem, precificar, avaliar, comprar, liga, cotacoes, linkReferencia, statsDeTextos, linkDaConsulta, emExaltados };
+module.exports = { logado, melhorItem, lerItem, precificar, avaliar, comprar, liga, cotacoes, linkReferencia, statsDeTextos, linkDaConsulta, emExaltados };

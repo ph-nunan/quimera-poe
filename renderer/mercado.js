@@ -136,7 +136,30 @@ const Mercado = {
         })
       : Promise.resolve();
     const pPreco = vende
-      ? window.quimera.precificar(texto).then((r) => {
+      ? (() => {
+          // o trade pode segurar a consulta (limite por minuto): avisa em vez de girar para sempre
+          let fim = false;
+          const avisos = [
+            [20000, "O trade está segurando as consultas (limite por minuto). Ainda tentando…"],
+            [75000, "O trade continua no limite. Vou seguir tentando por mais 1 min — o resto do diagnóstico já vale."],
+          ].map(([ms, txt]) => setTimeout(() => {
+            if (!fim) {
+              sPreco.innerHTML = "";
+              sPreco.append(el("div", "apagado", txt));
+            }
+          }, ms));
+          const desiste = setTimeout(() => {
+            if (!fim) {
+              fim = true;
+              sPreco.innerHTML = "";
+              sPreco.append(el("div", "aviso", "O trade não respondeu a tempo (limite de consultas). Tente de novo em 1 minuto. Entrar na conta da GGG em ⚙ Ajustes aumenta o limite."));
+            }
+          }, 150000);
+          return window.quimera.precificar(texto).then((r) => {
+          if (fim) return;
+          fim = true;
+          avisos.forEach(clearTimeout);
+          clearTimeout(desiste);
           sPreco.innerHTML = "";
           if (!r.ok) return sPreco.append(el("div", "aviso", r.erro));
           if (!r.listagens.length) {
@@ -151,7 +174,8 @@ const Mercado = {
             extras.push(`Trade: ${r.total} parecidos à venda, mais barato ${m ? Mercado.fmt(m.preco, m.moeda) : "?"}${precos[2] ? ", 3º mais barato " + Mercado.fmt(precos[2].preco, precos[2].moeda) : ""}.`);
           }
           if (r.linkBusca) sPreco.append(botaoLink("Ver a busca no trade", r.linkBusca, "botao secundario"));
-        })
+          });
+        })()
       : Promise.resolve();
 
     // a IA espera o preço e a simulação (até 25 s) para usar os números medidos

@@ -146,98 +146,114 @@ const Rebuild = {
     if (estadoF !== "atual") return Rebuild.fechada(f, estadoF);
     const box = el("div", "cartao fase atual");
     const r = Rebuild.avaliarFase(f);
-    // pendente = habilidade/suporte faltando, item vazio ou notável faltando (item "quase lá" não conta)
     const pend = r.skills.filter((x) => x.estado === "ruim" || (x.estado === "parcial" && x.suportes.some((sp) => !sp.tem))).length +
       r.itens.filter((x) => x.estado === "ruim").length + r.arvore.notaveis.length;
     const atrasado = s.nivel >= (f.nivelMin || 1) + 2 && pend > 0;
 
     const cab = el("div", "fase-cab");
-    cab.append(el("span", "fase-titulo", `Nível ${f.nivelMin || "?"}${f.nivelMax && f.nivelMax < 100 ? "–" + f.nivelMax : "+"}: o que fazer agora`));
+    cab.append(el("span", "fase-titulo", `Nível ${f.nivelMin || "?"}${f.nivelMax && f.nivelMax < 100 ? "–" + f.nivelMax : "+"}`));
     cab.append(el("span", "fase-estado atual", "VOCÊ ESTÁ AQUI"));
     cab.append(el("span", pend ? "pend" : "bom", pend ? ` ${pend} pendente(s)` : " tudo feito"));
     box.append(cab);
-    if (atrasado) box.append(el("div", "alerta", `⚠ Você já está no nível ${s.nivel} e ainda faltam ${pend} ponto(s) desta fase.`));
-    box.append(el("div", "apagado", `Passe o mouse num item para ver o que você usa hoje. "Por quê" explica o motivo de cada coisa.`));
+    if (atrasado) box.append(el("div", "alerta", `⚠ Nível ${s.nivel} e ainda faltam ${pend} ponto(s) desta fase.`));
+    box.append(el("div", "apagado", "Resumido de propósito: passe o mouse em qualquer coisa para ver o detalhe e o porquê."));
 
-    // habilidades
-    box.append(el("h4", null, "Habilidades e suportes"));
-    const ordem = [...r.skills].sort((a, b) => (a.sk.desdeNivel || 0) - (b.sk.desdeNivel || 0));
+    // ---- habilidades: uma linha cada; detalhe no mouse
+    const pendS = r.skills.filter((x) => x.estado !== "bom");
+    const okS = r.skills.filter((x) => x.estado === "bom");
+    box.append(el("h4", null, `Habilidades · ${okS.length} de ${r.skills.length} ok`));
+    const ordem = [...pendS, ...okS].sort((a, b) => (a.estado === "bom") - (b.estado === "bom"));
     for (const x of ordem) {
       const tit = el("span");
       tit.append(el("b", null, x.sk.nome));
-      if (x.sk.desdeNivel) tit.append(el("span", "nv", `nv ${x.sk.desdeNivel}`));
-      if (!x.gema) tit.append(el("span", "falta", x.futuro ? " a partir do nível " + x.sk.desdeNivel : " você não tem"));
-      else if (x.baixa) tit.append(el("span", "falta", ` gema nível ${x.gema.nivel} → suba para ${s.gemaNivelMax}`));
-      const { l, corpo } = Rebuild.linha(x.estado, tit);
-      if (x.sk.descricao) corpo.append(Rebuild.porque(`O que faz: ${x.sk.descricao}`));
-      if (x.baixa) corpo.append(Rebuild.porque(`Por quê: gema de nível mais alto dá mais dano. Use um Uncut Skill Gem nível ${s.gemaNivelMax} ou troque pela gema nova.`));
+      if (!x.gema) tit.append(el("span", "falta", x.futuro ? ` nv ${x.sk.desdeNivel}` : " você não tem"));
+      else if (x.baixa) tit.append(el("span", "falta", ` nível ${x.gema.nivel} → ${s.gemaNivelMax}`));
+      const dica = [x.sk.descricao, x.baixa ? `Suba a gema com um Uncut Skill Gem nível ${s.gemaNivelMax}.` : null].filter(Boolean).join("\n");
+      const { l, corpo } = Rebuild.linha(x.estado, tit, dica);
       const chips = el("div", "chips");
       for (const sp of x.suportes) {
         const c = el("span", "chip " + (sp.tem ? "tem" : sp.temSolto ? "solto" : "falta"), sp.nome);
         const d = (x.sk.descSuportes || {})[sp.nome];
-        c.title = (sp.tem ? "Já está no grupo certo" : sp.temSolto ? "Você tem, mas em outro grupo: mova para cá" : "Falta este suporte") + (d ? `\n\n${d}` : "");
+        c.title = (sp.tem ? "Já está no grupo certo." : sp.temSolto ? "Você tem, mas em OUTRO grupo: mova para cá." : "Falta este suporte.") + (d ? `\n\n${d}` : "");
         chips.append(c);
       }
       corpo.append(chips);
-      const faltam = x.suportes.filter((sp) => !sp.tem);
-      for (const sp of faltam) {
-        const d = (x.sk.descSuportes || {})[sp.nome];
-        corpo.append(Rebuild.porque(`Por que ${sp.nome}: ${d || "o guia usa este suporte aqui"}${sp.temSolto ? " (você já tem, só mova de grupo)" : ""}`));
-      }
       box.append(l);
     }
 
-    // itens
-    box.append(el("h4", null, "Equipamento"));
-    for (const x of r.itens) {
+    // ---- equipamento: uma linha + botão "melhor opção" (busca e simula, mostra UM item)
+    const pendI = r.itens.filter((x) => x.estado !== "bom");
+    box.append(el("h4", null, `Equipamento · ${r.itens.length - pendI.length} de ${r.itens.length} ok`));
+    for (const x of [...pendI, ...r.itens.filter((i) => i.estado === "bom")]) {
       const tit = el("span");
       tit.append(el("b", null, NOME_SLOT[x.it.slot] || x.it.slot), ` · ${x.it.base}`);
-      if (x.it.desdeNivel > 1) tit.append(el("span", "nv", `nv ${x.it.desdeNivel}`));
-      tit.append(el("span", x.estado === "bom" ? "ok" : "falta", ` ${x.texto}`));
-      const dica = x.meu ? `Seu item agora:\n${x.meu.texto || x.meu.nome}` : "Nada equipado neste espaço.";
+      tit.append(el("span", x.estado === "bom" ? "ok" : "falta", x.estado === "bom" ? " ✔ o seu já é igual ou melhor" : ` ${x.texto}`));
+      const dicaMods = (x.it.mods || []).map((m) => `${x.falta && x.falta.includes(m) ? "✗" : "✔"} ${m} — ${Rebuild.motivoMod(m)}`).join("\n");
+      const dica = `O guia pede:\n${dicaMods}\n\nSeu item agora:\n${x.meu ? x.meu.texto || x.meu.nome : "nada equipado"}`;
       const { l, corpo } = Rebuild.linha(x.estado, tit, dica);
-      const mods = el("ul", "mods");
-      for (const m of x.it.mods || []) {
-        const li = el("li", x.falta && x.falta.includes(m) ? "falta" : "tem", m);
-        if (x.falta && x.falta.includes(m)) li.append(el("span", "rb-motivo", ` ← ${Rebuild.motivoMod(m)}`));
-        mods.append(li);
-      }
-      corpo.append(mods);
       if (x.estado !== "bom") {
         const acoes = el("div", "linha-form");
-        const b = el("button", "botao pequeno", "🔎 Procurar no mercado");
-        b.title = "Abre no navegador o trade com os mods principais deste item, no seu nível. Quem compra é você.";
-        b.onclick = async () => {
-          b.disabled = true;
-          const res = await window.quimera.buscarReferencia({ slot: x.it.slot, base: x.it.base, mods: x.it.mods || [], faltam: x.falta || [] });
-          b.disabled = false;
-          if (!res.ok) toast(res.erro, "erro");
-          else toast(`Abri a busca no navegador (${res.usados} mods no filtro).`);
+        const btn = el("button", "botao pequeno", "🎯 Melhor opção no mercado");
+        btn.title = "Busco no trade, simulo cada um no PoB contra o que você usa e mostro SÓ o melhor. Quem compra é você.";
+        const resBox = el("div");
+        btn.onclick = async () => {
+          btn.disabled = true;
+          resBox.innerHTML = "";
+          resBox.append(el("div", "apagado", "Procurando e simulando no PoB…"));
+          const res = await window.quimera.melhorItem({ slot: x.it.slot, base: x.it.base, mods: x.it.mods || [] });
+          btn.disabled = false;
+          resBox.innerHTML = "";
+          if (!res.ok) return resBox.append(el("div", "aviso", res.erro));
+          if (!res.encontrado) return resBox.append(el("div", "aviso", res.motivo));
+          resBox.append(Rebuild.cartaoMelhor(res));
         };
-        acoes.append(b);
-        corpo.append(acoes);
+        acoes.append(btn);
+        corpo.append(acoes, resBox);
       }
       box.append(l);
     }
 
-    // árvore
+    // ---- árvore: chips com o efeito no mouse
     const a = r.arvore;
-    box.append(el("h4", null, `Árvore: ${a.tem} de ${a.total} pontos da referência`));
-    const nos = (lista, estado, rotulo) => {
+    box.append(el("h4", null, `Árvore · ${a.tem} de ${a.total} pontos`));
+    const grupoNos = (lista, estado, rotulo) => {
       const { l, corpo } = Rebuild.linha(estado, el("span", null, rotulo));
+      const chips = el("div", "chips");
       for (const n of lista) {
-        const d = el("div", "rb-no");
-        d.append(el("span", "chip falta", n.nome));
-        if (n.stats && n.stats.length) d.append(el("span", "rb-motivo", ` ${n.stats.join(" · ")}`));
-        corpo.append(d);
+        const c = el("span", "chip falta", n.nome);
+        if (n.stats && n.stats.length) c.title = n.stats.join("\n");
+        chips.append(c);
       }
+      corpo.append(chips);
       box.append(l);
     };
-    if (a.notaveis.length) nos(a.notaveis, "ruim", "Notáveis que faltam (o que cada um dá):");
-    if (a.ascendencia.length) nos(a.ascendencia, "parcial", "Ascendência que falta:");
-    if (a.comuns) box.append(el("div", "apagado", `+ ${a.comuns} ponto(s) pequeno(s) no caminho até eles.`));
-    if (!a.notaveis.length && !a.ascendencia.length && !a.comuns) box.append(Rebuild.linha("bom", el("span", null, "Árvore igual à da referência nesta fase.")).l);
+    if (a.notaveis.length) grupoNos(a.notaveis, "ruim", "Notáveis que faltam:");
+    if (a.ascendencia.length) grupoNos(a.ascendencia, "parcial", "Ascendência que falta:");
+    if (a.comuns) box.append(el("div", "apagado", `+ ${a.comuns} ponto(s) pequeno(s) no caminho.`));
+    if (!a.notaveis.length && !a.ascendencia.length && !a.comuns) box.append(Rebuild.linha("bom", el("span", null, "Árvore igual à da referência.")).l);
     return { box, atrasado, pend, estadoF };
+  },
+
+  // o único item que vale: comparação com o seu + Comprar/Comprei
+  cartaoMelhor(res) {
+    const x = res.item;
+    const c = el("div", "cartao compra");
+    c.append(el("div", "slot-compra", `O melhor dos ${res.simulados} que simulei (de ${res.total} à venda)`));
+    c.append(Mercado.cartaoListagem(x));
+    c.append(Mercado.deltas(x));
+    const acoes = el("div", "linha-form");
+    const comprar = botaoLink("Comprar", x.link, "botao");
+    comprar.title = "Abre no navegador a busca SÓ deste item.";
+    const comprei = el("button", "botao secundario", "Comprei");
+    comprei.onclick = () => {
+      comprei.textContent = "✔ Comprei";
+      comprei.classList.add("feito");
+      toast("Boa! Equipe o item; vou fazer um Sync para atualizar tudo.");
+      setTimeout(() => window.quimera.syncAgora(), 1500);
+    };
+    acoes.append(comprar, comprei);
+    c.append(acoes);
+    return c;
   },
 
   desenhar() {
