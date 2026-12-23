@@ -190,11 +190,7 @@ const Build = {
       det.append(el("summary", null, "Ver a análise completa (evidências e fontes)"));
       det.append(textoIA(p.texto));
       res.append(det);
-      if (p.compras && p.compras.length) {
-        res.append(el("h4", null, "O que comprar primeiro"));
-        res.append(el("div", "apagado", "A lista é a ideia da IA. O 🎯 valida de verdade: busca no trade e simula no PoB contra o que você usa, resistências incluídas."));
-        for (const x of p.compras) res.append(Build.cartaoCompraPesquisa(x));
-      }
+      // compras saíram daqui a pedido do usuário (23/12): comprar é papel da aba Wiki
     };
     // o Sync automático redesenha a aba: o estado da pesquisa fica em Build, não no botão
     b.onclick = async () => {
@@ -220,50 +216,6 @@ const Build = {
       if (Build.erroPesquisa) res.append(el("div", "aviso", `IA: ${Build.erroPesquisa}`));
       mostrar(Build.pesquisa);
     }
-    return c;
-  },
-
-  cartaoCompraPesquisa(x) {
-    const c = el("div", "cartao compra");
-    c.append(el("div", "slot-compra", `${x.prioridade ? x.prioridade + ". " : ""}${NOME_SLOT[x.slot] || x.slot} · ${x.nome || ""}`));
-    if (x.porque) c.append(el("div", "rb-porque", x.porque));
-    const ul = el("ul", "mods");
-    for (const m of x.mods || []) ul.append(el("li", null, m));
-    c.append(ul);
-    const acoes = el("div", "linha-form");
-    const comprar = el("button", "botao pequeno", "🎯 Melhor opção no mercado");
-    comprar.title = "Busco no trade, simulo cada um no PoB contra o que você usa (resistências e tudo) e mostro SÓ o melhor. Quem compra é você.";
-    const resBox = el("div");
-    comprar.onclick = async () => {
-      comprar.disabled = true;
-      resBox.innerHTML = "";
-      const etapa = el("div", "apagado", "Procurando no trade…");
-      resBox.append(etapa);
-      Rebuild.progresso[x.slot] = (t) => (etapa.textContent = t);
-      const r = await window.quimera.melhorItem({ slot: x.slot, base: "", mods: x.mods || [] });
-      delete Rebuild.progresso[x.slot];
-      comprar.disabled = false;
-      resBox.innerHTML = "";
-      if (!r.ok) {
-        resBox.append(el("div", "aviso", r.erro));
-        if (r.detalhe) resBox.append(el("div", "apagado", r.detalhe.slice(-300)));
-        return;
-      }
-      if (!r.encontrado) return resBox.append(el("div", "aviso", r.motivo));
-      resBox.append(Rebuild.cartaoMelhor(r));
-    };
-    const chave = `${x.slot}|${x.nome}`;
-    const feito = Mercado.comprados.has(chave);
-    const comprei = el("button", "botao secundario" + (feito ? " feito" : ""), feito ? "✔ Comprei" : "Comprei");
-    comprei.onclick = () => {
-      Mercado.comprados.add(chave);
-      comprei.textContent = "✔ Comprei";
-      comprei.classList.add("feito");
-      toast("Boa! Equipe o item; vou fazer um Sync para atualizar a sua build.");
-      setTimeout(() => window.quimera.syncAgora(), 1500);
-    };
-    acoes.append(comprar, comprei);
-    c.append(acoes, resBox);
     return c;
   },
 

@@ -313,6 +313,8 @@ async function avaliar(texto) {
 
 // ---------- Compra por orçamento ----------
 const SLOTS_COMPRA = [
+  { slot: "Weapon 1", categoria: "weapon.bow", nome: "Arco", guia: true },
+  { slot: "Weapon 2", categoria: "armour.quiver", nome: "Aljava", guia: true },
   { slot: "Helmet", categoria: "armour.helmet", nome: "Elmo" },
   { slot: "Body Armour", categoria: "armour.chest", nome: "Peitoral" },
   { slot: "Gloves", categoria: "armour.gloves", nome: "Luvas" },
@@ -327,7 +329,7 @@ const PS = {
   vida: "pseudo.pseudo_total_life",
   res: "pseudo.pseudo_total_elemental_resistance",
 };
-function buscasDoEspaco(s, sync, exaltados, comConta) {
+async function buscasDoEspaco(s, sync, exaltados, comConta) {
   const filtros = {
     type_filters: { filters: { category: { option: s.categoria } } },
     req_filters: { filters: { lvl: { max: sync.nivel } } },
@@ -335,14 +337,28 @@ function buscasDoEspaco(s, sync, exaltados, comConta) {
     trade_filters: { filters: { price: { max: Math.floor(exaltados) } } },
   };
   const extra = s.extra ? [{ id: s.extra.id, value: { min: s.extra.min } }] : [];
+  // arma (arco/aljava): não carrega resistência — os mods do guia decidem, do mais barato
+  // para o mais caro, e o PoB escolhe. É onde o dinheiro mais rende quando o cap está justo.
+  if (s.guia) {
+    const stats = await statsDeTextos(s.mods || []);
+    const fs = stats.map((x) => ({ id: x.id, value: x.valor != null ? { min: Math.floor(x.valor * 0.7) } : {} }));
+    if (!fs.length) return [];
+    const grupo = comConta && fs.length > 2
+      ? [{ type: "count", value: { min: Math.max(1, Math.ceil(fs.length * 0.6)) }, filters: fs }]
+      : [{ type: "and", filters: fs.slice(0, 2) }];
+    return [{ query: { status: { option: "securable" }, stats: grupo, filters: filtros }, sort: { price: "asc" } }];
+  }
   const q = (stats, ordem) => ({
     query: { status: { option: "securable" }, stats: [{ type: "and", filters: [...stats, ...extra] }], filters: filtros },
     sort: { [`stat.${ordem}`]: "desc" },
   });
-  // uma busca só por espaço (o trade anônimo tem cota baixa): itens com resistência, os de mais vida primeiro
-  const base = [q([{ id: PS.vida, value: { min: 20 } }, { id: PS.res, value: { min: 20 } }], PS.vida)];
+  // o que o item atual dá de resistência, POR TIPO: o candidato precisa repor (senão o PoB veta tudo)
+  const repor = resistenciasDoSlot(sync, s.slot);
+  const filtrosRes = Object.entries(repor).filter(([, v]) => v >= 10)
+    .map(([t, v]) => ({ id: `pseudo.pseudo_total_${t}_resistance`, value: { min: Math.floor(v * 0.8) } }));
+  const base = [q([{ id: PS.vida, value: { min: 20 } }, ...(filtrosRes.length ? filtrosRes : [{ id: PS.res, value: { min: 20 } }])], PS.vida)];
   // logado no site, a cota é maior: uma segunda busca com os de mais resistência primeiro
-  if (comConta) base.push(q([{ id: PS.res, value: { min: 30 } }], PS.res));
+  if (comConta) base.push(q(filtrosRes.length ? filtrosRes : [{ id: PS.res, value: { min: 30 } }], PS.res));
   return base;
 }
 
@@ -352,6 +368,13 @@ async function comprar({ carteira, gold }, progresso) {
   const cot = await cotacoes();
   const exaltados = (carteira || []).reduce((t, m) => t + (emExaltados(cot, Number(m.qtd) || 0, m.id) || 0), 0);
   if (!(exaltados >= 1)) throw new Error("Sua carteira vale menos de 1 exaltado. Coloque as moedas que quer gastar.");
+  const ref = config.lerJson("referencia.json", null);
+  const fase = ref && (ref.fases || []).find((f) => (f.nivelMin || 0) <= sync.nivel && sync.nivel <= (f.nivelMax || 100));
+  for (const s of SLOTS_COMPRA) {
+    if (!s.guia) continue;
+    const it = fase && (fase.itens || []).find((x) => x.slot === s.slot);
+    s.mods = it ? it.mods || [] : [];
+  }
   const candidatos = [];
   const diag = { achados: 0, caroTaxa: 0, simulados: 0, piores: 0, soCombinando: 0, moedaDesconhecida: 0, erros: [] };
   let i = 0;
@@ -362,7 +385,7 @@ async function comprar({ carteira, gold }, progresso) {
     progresso({ etapa: `Procurando ${s.nome} (${i}/${SLOTS_COMPRA.length}) até ${Math.floor(exaltados)} ex`, pct: Math.round((100 * (i - 1)) / (SLOTS_COMPRA.length + 1)) });
     let achados = [];
     let parou = false;
-    for (const q of buscasDoEspaco(s, sync, exaltados, comConta)) {
+    for (const q of await buscasDoEspaco(s, sync, exaltados, comConta)) {
       try {
         const r = await buscarEPegar(q, 10);
         achados = achados.concat(r.lista);
@@ -493,18 +516,22 @@ async function statsDeTextos(mods) {
   return out;
 }
 
-// quanta resistência elemental o item equipado nesse slot dá hoje (o que a troca precisa repor)
-function resistenciaDoSlot(sync, slot) {
+// quais resistências o item equipado nesse slot dá hoje, POR TIPO (a troca precisa repor cada uma)
+function resistenciasDoSlot(sync, slot) {
   const slots = slot === "Ring" ? ["Ring 1", "Ring 2"] : [slot];
-  const somas = slots.map((sl) => {
+  const mapas = slots.map((sl) => {
     const it = (sync.itens || []).find((x) => x.slot === sl);
-    if (!it || !it.texto) return 0;
-    let soma = 0;
-    for (const m of it.texto.matchAll(/\+(\d+)% to (?:Fire|Cold|Lightning) Resistance/g)) soma += Number(m[1]);
-    return soma;
+    const m = { fire: 0, cold: 0, lightning: 0 };
+    if (!it || !it.texto) return m;
+    for (const x of it.texto.matchAll(/\+(\d+)% to (Fire|Cold|Lightning) Resistance/g)) m[x[2].toLowerCase()] += Number(x[1]);
+    for (const x of it.texto.matchAll(/\+(\d+)% to all Elemental Resistances/g)) {
+      m.fire += Number(x[1]); m.cold += Number(x[1]); m.lightning += Number(x[1]);
+    }
+    return m;
   });
   // para anel, a troca sai no anel mais fraco: é ele que precisa ser reposto
-  return Math.min(...somas);
+  mapas.sort((a, b) => (a.fire + a.cold + a.lightning) - (b.fire + b.cold + b.lightning));
+  return mapas[0];
 }
 
 // Rebuild: "Melhor opção" — busca, simula TODOS no PoB contra o seu item e devolve só o melhor.
@@ -538,11 +565,12 @@ async function melhorItem({ slot, base, mods }, progresso = () => {}) {
   let r = await buscarEPegar(q, 8);
   // segunda busca: além dos mods pedidos, o candidato repõe a resistência que o item atual dá
   // (sem isso, os mais baratos são sempre vetados no PoB por derrubar o cap)
-  const resRepor = resistenciaDoSlot(sync, slot);
-  if (resRepor >= 10) {
+  const resRepor = resistenciasDoSlot(sync, slot);
+  const filtrosRes = Object.entries(resRepor).filter(([, v]) => v >= 10)
+    .map(([t, v]) => ({ id: `pseudo.pseudo_total_${t}_resistance`, value: { min: Math.floor(v * 0.8) } }));
+  if (filtrosRes.length) {
     const q2 = JSON.parse(JSON.stringify(q));
-    q2.query.stats = [...(q2.query.stats || []),
-      { type: "and", filters: [{ id: "pseudo.pseudo_total_elemental_resistance", value: { min: Math.floor(resRepor * 0.8) } }] }];
+    q2.query.stats = [...(q2.query.stats || []), { type: "and", filters: filtrosRes }];
     try {
       const r2 = await buscarEPegar(q2, 8);
       const vistos = new Set(r.lista.map((x) => x.id));

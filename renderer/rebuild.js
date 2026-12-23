@@ -155,7 +155,7 @@ const Rebuild = {
     const box = el("div", "cartao fase atual");
     const r = Rebuild.avaliarFase(f);
     const pend = r.skills.filter((x) => x.estado === "ruim" || (x.estado === "parcial" && x.suportes.some((sp) => !sp.tem))).length +
-      r.itens.filter((x) => x.estado === "ruim").length + r.arvore.notaveis.length;
+      r.arvore.notaveis.length;
     const atrasado = s.nivel >= (f.nivelMin || 1) + 2 && pend > 0;
 
     const cab = el("div", "fase-cab");
@@ -188,46 +188,6 @@ const Rebuild = {
       }
       corpo.append(chips);
       secS.append(l);
-    }
-
-    // ---- equipamento: uma linha + botão "melhor opção" (busca e simula, mostra UM item)
-    const pendI = r.itens.filter((x) => x.estado !== "bom");
-    const secI = Rebuild.secao(`Equipamento · ${r.itens.length - pendI.length} de ${r.itens.length} ok`, pendI.length > 0);
-    box.append(secI);
-    for (const x of [...pendI, ...r.itens.filter((i) => i.estado === "bom")]) {
-      const tit = el("span");
-      tit.append(el("b", null, NOME_SLOT[x.it.slot] || x.it.slot), ` · ${x.it.base}`);
-      tit.append(el("span", x.estado === "bom" ? "ok" : "falta", x.estado === "bom" ? " ✔ o seu já é igual ou melhor" : ` ${x.texto}`));
-      const dicaMods = (x.it.mods || []).map((m) => `${x.falta && x.falta.includes(m) ? "✗" : "✔"} ${m} — ${Rebuild.motivoMod(m)}`).join("\n");
-      const dica = `O guia pede:\n${dicaMods}\n\nSeu item agora:\n${x.meu ? x.meu.texto || x.meu.nome : "nada equipado"}`;
-      const { l, corpo } = Rebuild.linha(x.estado, tit, dica);
-      if (x.estado !== "bom") {
-        const acoes = el("div", "linha-form");
-        const btn = el("button", "botao pequeno", "🎯 Melhor opção no mercado");
-        btn.title = "Busco no trade, simulo cada um no PoB contra o que você usa e mostro SÓ o melhor. Quem compra é você.";
-        const resBox = el("div");
-        btn.onclick = async () => {
-          btn.disabled = true;
-          resBox.innerHTML = "";
-          const etapa = el("div", "apagado", "Procurando no trade…");
-          resBox.append(etapa);
-          Rebuild.progresso[x.it.slot] = (t) => (etapa.textContent = t);
-          const res = await window.quimera.melhorItem({ slot: x.it.slot, base: x.it.base, mods: x.it.mods || [] });
-          delete Rebuild.progresso[x.it.slot];
-          btn.disabled = false;
-          resBox.innerHTML = "";
-          if (!res.ok) {
-            resBox.append(el("div", "aviso", res.erro));
-            if (res.detalhe) resBox.append(el("div", "apagado", res.detalhe.slice(-300)));
-            return;
-          }
-          if (!res.encontrado) return resBox.append(el("div", "aviso", res.motivo));
-          resBox.append(Rebuild.cartaoMelhor(res));
-        };
-        acoes.append(btn);
-        corpo.append(acoes, resBox);
-      }
-      secI.append(l);
     }
 
     // ---- árvore: chips com o efeito no mouse
@@ -305,10 +265,6 @@ const Rebuild = {
       if (d.atrasado) alertas.push(`Nível ${f.nivelMin}: ${d.pend} ponto(s) da fase atual ainda não feitos`);
     });
     definirAlertas("rebuild", alertas);
-    if (Q.abaAtual === "rebuild") {
-      const atual = box.querySelector(".fase.atual");
-      if (atual) requestAnimationFrame(() => atual.scrollIntoView({ block: "start" }));
-    }
   },
 
   progresso: {},
@@ -320,7 +276,6 @@ const Rebuild = {
     });
     aoMudar((oque) => {
       if (oque === "sync" || oque === "referencia") Rebuild.desenhar();
-      if (oque === "aba" && Q.abaAtual === "rebuild") Rebuild.desenhar();
     });
   },
 };
