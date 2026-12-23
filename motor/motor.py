@@ -43,6 +43,7 @@ SLOT_DO_PLANEJADOR = {"Weapon1": "Weapon 1", "Offhand1": "Weapon 2", "Weapon2": 
                       "Helm1": "Helmet", "BodyArmour1": "Body Armour", "Gloves1": "Gloves", "Boots1": "Boots",
                       "Belt1": "Belt", "Amulet1": "Amulet", "Ring1": "Ring 1", "Ring2": "Ring 2",
                       "Flask1": "Flask 1", "Flask2": "Flask 2", "Charm1": "Charm 1", "Charm2": "Charm 2", "Charm3": "Charm 3"}
+SPIRIT_EXTRA = int(os.environ.get("QUIMERA_SPIRIT_EXTRA") or 0)
 PENALIDADE = {1: 0, 2: -10, 3: -20, 4: -30, 5: -40, 6: -50, 7: -60}
 STATS = ["TotalDPS", "CombinedDPS", "Life", "EnergyShield", "Mana", "Evasion", "Armour", "Spirit",
          "SpiritUnreserved", "FireResist", "ColdResist", "LightningResist", "ChaosResist",
@@ -261,7 +262,7 @@ def _carregar_atual(p, nome):
     return xml
 
 
-CH_SIM = ["TotalDPS", "Life", "EnergyShield", "Evasion", "Spirit", "FireResist", "ColdResist", "LightningResist",
+CH_SIM = ["TotalDPS", "Life", "EnergyShield", "Evasion", "Spirit", "SpiritUnreserved", "FireResist", "ColdResist", "LightningResist",
           "ChaosResist", "Str", "Dex", "Int", "ReqStr", "ReqDex", "ReqInt"]
 
 
@@ -276,8 +277,20 @@ def _comparar(base, s):
     # Hardcore: perder resistência abaixo de 75% pesa o dobro de ganhar
     nota = (2 * dres if dres >= 0 else 4 * dres) + delta["Life"] + 0.5 * delta["EnergyShield"] + 2 * dps_pct + 0.3 * min(delta["ChaosResist"], 30) \
         - (40 if falta else 0)
+    # Regras duras do Hardcore: nada que derrube resistência abaixo de 75% ou desligue aura
+    bloqueio = []
+    nomes = {"FireResist": "fogo", "ColdResist": "gelo", "LightningResist": "raio"}
+    for k, n in nomes.items():
+        if cap(s.get(k)) < cap(base.get(k)):
+            bloqueio.append(f"resistência a {n} cai para {round(s.get(k) or 0)}%")
+    livre_antes = (base.get("SpiritUnreserved") or 0) + SPIRIT_EXTRA  # o PoB não conta o Spirit de missões
+    livre_depois = (s.get("SpiritUnreserved") or 0) + SPIRIT_EXTRA
+    if livre_depois < 0 <= livre_antes:
+        bloqueio.append(f"Spirit fica negativo ({round(livre_depois)}): uma aura desliga")
+    if bloqueio:
+        nota -= 1000
     return {"delta": delta, "dpsPct": dps_pct, "resGanhaAte75": round(dres, 1), "faltaAtributo": falta,
-            "nota": round(nota, 1), "depois": {k: s.get(k) for k in CH_SIM}}
+            "bloqueio": bloqueio, "nota": round(nota, 1), "depois": {k: s.get(k) for k in CH_SIM}}
 
 
 def _slots_para(slot):

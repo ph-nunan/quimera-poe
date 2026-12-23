@@ -27,7 +27,8 @@ async function esperarVaga(tipo, aoEsperar) {
     let espera = 0;
     for (const [max, periodo] of L.regras) {
       const janela = L.vezes.filter((t) => agora - t < periodo * 1000);
-      if (janela.length >= Math.max(1, max - 1)) espera = Math.max(espera, janela[0] + periodo * 1000 - agora + 300);
+      // margem de segurança: para em 2/3 do limite (o site conta também o trade aberto no navegador)
+      if (janela.length >= Math.max(1, Math.floor((max * 2) / 3))) espera = Math.max(espera, janela[0] + periodo * 1000 - agora + 300);
     }
     if (espera <= 0) return;
     if (aoEsperar) aoEsperar(Math.ceil(espera / 1000));
@@ -292,10 +293,8 @@ function buscasDoEspaco(s, sync, exaltados) {
     query: { status: { option: "securable" }, stats: [{ type: "and", filters: [...stats, ...extra] }], filters: filtros },
     sort: { [`stat.${ordem}`]: "desc" },
   });
-  return [
-    q([{ id: PS.res, value: { min: 20 } }], PS.res),
-    q([{ id: PS.vida, value: { min: 20 } }, { id: PS.res, value: { min: 20 } }], PS.vida),
-  ];
+  // uma busca só por espaço (o trade anônimo tem cota baixa): itens com resistência, os de mais vida primeiro
+  return [q([{ id: PS.vida, value: { min: 20 } }, { id: PS.res, value: { min: 20 } }], PS.vida)];
 }
 
 async function comprar({ exaltados, gold }, progresso) {

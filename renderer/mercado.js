@@ -38,6 +38,7 @@ const Mercado = {
   },
 
   veredito(r) {
+    if (r.bloqueio && r.bloqueio.length) return ["ruim", `Não troque: ${r.bloqueio.join("; ")}`];
     if (r.faltaAtributo && r.faltaAtributo.length) return ["ruim", "Não use ainda: falta atributo"];
     if (r.nota > 15) return ["bom", "Vale muito para a sua build"];
     if (r.nota > 5) return ["bom", "Vale para a sua build"];

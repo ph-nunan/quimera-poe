@@ -23,6 +23,7 @@ function executar(args, timeoutMs) {
     const env = {
       ...process.env,
       QUIMERA_POB: c.pob,
+      QUIMERA_SPIRIT_EXTRA: String(c.spiritMissoes || 0),
       QUIMERA_DADOS: config.PASTA,
       PYTHONIOENCODING: "utf-8",
     };
