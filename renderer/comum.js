@@ -156,3 +156,50 @@ function desenharSyncMini() {
   s.textContent = Q.syncStatus === "carregando" ? "⟳ Sync…" : `Sync ${quando}`;
   s.title = Q.syncStatus === "erro" ? `Último Sync falhou: ${Q.syncErro}` : "Sync com o PoB (automático a cada 10 min)";
 }
+
+// Texto da IA (títulos "## ", tópicos "- ", **negrito**, links) → HTML seguro, sem innerHTML
+function textoIA(t) {
+  const box = el("div", "ia-texto");
+  let lista = null;
+  const linha = (alvo, txt) => {
+    const partes = String(txt).split(/(\*\*[^*]+\*\*|https?:\/\/[^\s)\]]+)/g);
+    for (const p of partes) {
+      if (!p) continue;
+      if (/^\*\*[^*]+\*\*$/.test(p)) alvo.append(el("b", null, p.slice(2, -2)));
+      else if (/^https?:\/\//.test(p)) {
+        const a = el("a", null, p.replace(/^https?:\/\/(www\.)?/, "").slice(0, 60));
+        a.href = "#";
+        a.title = p;
+        a.onclick = (e) => {
+          e.preventDefault();
+          window.quimera.abrirLink(p).then((ok) => !ok && toast("Por segurança só abro sites conhecidos. Copie o link: " + p, "erro"));
+        };
+        alvo.append(a);
+      } else alvo.append(document.createTextNode(p));
+    }
+  };
+  for (const bruto of String(t || "").split("\n")) {
+    const l = bruto.trim();
+    if (!l) {
+      lista = null;
+      continue;
+    }
+    const h = /^#{1,4}\s+(.*)$/.exec(l);
+    const li = /^([-*•]|\d+\.)\s+(.*)$/.exec(l);
+    if (h) {
+      lista = null;
+      box.append(el("h4", null, h[1].replace(/\*\*/g, "")));
+    } else if (li) {
+      if (!lista) box.append((lista = el("ul")));
+      const item = el("li");
+      linha(item, li[2]);
+      lista.append(item);
+    } else {
+      lista = null;
+      const p = el("p");
+      linha(p, l);
+      box.append(p);
+    }
+  }
+  return box;
+}

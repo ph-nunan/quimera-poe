@@ -24,6 +24,33 @@ const Ajustes = {
     box.innerHTML = "";
     if (!c) return;
 
+    // ---- site de trade (opcional, igual ao Exiled Exchange)
+    const tr = el("div", "cartao");
+    tr.append(el("h3", null, "Site de trade da GGG"));
+    tr.append(el("div", "apagado", "Opcional. Entrando na sua conta, o trade libera mais consultas por minuto e buscas mais completas (o Exiled Exchange faz igual). A senha você digita no site oficial; o Quimera só guarda o cookie de sessão."));
+    const estado = el("div", "apagado", "verificando…");
+    const bEntrar = el("button", "botao", "Entrar no site da GGG");
+    const bSair = el("button", "botao secundario", "Sair");
+    const pintar = (logado) => {
+      estado.textContent = logado ? "✔ Conectado: o trade usa a sua sessão." : "Não conectado: o trade funciona, mas com menos consultas por minuto.";
+      bSair.classList.toggle("oculto", !logado);
+    };
+    window.quimera.tradeLogado().then((r) => pintar(r.logado));
+    bEntrar.onclick = async () => {
+      bEntrar.disabled = true;
+      const r = await window.quimera.tradeEntrar();
+      bEntrar.disabled = false;
+      if (r.ok) {
+        pintar(r.logado);
+        toast(r.logado ? "Conectado ao site da GGG" : "Login não concluído", r.logado ? "ok" : "erro");
+      } else toast(r.erro, "erro");
+    };
+    bSair.onclick = async () => pintar((await window.quimera.tradeSair()).logado);
+    const lt = el("div", "linha-form");
+    lt.append(bEntrar, bSair);
+    tr.append(estado, lt);
+    box.append(tr);
+
     // ---- Path of Building / conta do PoE
     const pob = el("div", "cartao");
     pob.append(el("h3", null, "Path of Building e conta do PoE"));

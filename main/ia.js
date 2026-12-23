@@ -71,7 +71,7 @@ function resumoUso() {
 }
 
 // ---------- provedores ----------
-async function viaAnthropic(modelo, sistema, texto, imagemB64) {
+async function viaAnthropic(modelo, sistema, texto, imagemB64, web) {
   const chave = config.lerChave("anthropic");
   if (!chave) throw new Error("Coloque sua chave da Anthropic em Ajustes.");
   const client = new Anthropic({ apiKey: chave });
@@ -85,16 +85,31 @@ async function viaAnthropic(modelo, sistema, texto, imagemB64) {
     output_config: { effort: modelo === "claude-haiku-5-5" ? "low" : "medium" },
     messages: [{ role: "user", content }],
   };
+  // pesquisa na internet (busca do próprio servidor da Anthropic)
+  if (web) pedido.tools = [{ type: "web_search_20260318", name: "web_search", max_uses: 5 }];
   // Opus/Sonnet/Fable: se o modelo recusar por engano, a própria API tenta outro modelo
   const comFallback = /opus|sonnet|fable/.test(modelo);
-  const resp = comFallback
-    ? await client.beta.messages.create({ ...pedido, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" })
-    : await client.messages.create(pedido);
+  const chamar = (p) => (comFallback
+    ? client.beta.messages.stream({ ...p, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }).finalMessage()
+    : client.messages.stream(p).finalMessage());
+  let resp = await chamar(pedido);
+  let entrada = 0;
+  let saidaTok = 0;
+  const somar = (r) => {
+    const u = r.usage || {};
+    entrada += (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+    saidaTok += u.output_tokens || 0;
+  };
+  somar(resp);
+  // a busca longa pode pausar o turno: continua de onde parou (até 3 vezes)
+  for (let i = 0; i < 3 && resp.stop_reason === "pause_turn"; i++) {
+    pedido.messages = [...pedido.messages, { role: "assistant", content: resp.content }];
+    resp = await chamar(pedido);
+    somar(resp);
+  }
   if (resp.stop_reason === "refusal") throw new Error("A IA recusou este pedido.");
-  const saida = resp.content.filter((b) => b.type === "text").map((b) => b.text).join("\n");
-  const u = resp.usage || {};
-  const entrada = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
-  return { texto: saida, entrada, saida: u.output_tokens || 0, usd: custo(resp.model || modelo, entrada, u.output_tokens || 0) };
+  const saida = resp.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+  return { texto: saida, entrada, saida: saidaTok, usd: custo(resp.model || modelo, entrada, saidaTok) };
 }
 
 async function viaOpenAI(modelo, sistema, texto, imagemB64) {
@@ -114,18 +129,18 @@ async function viaOpenAI(modelo, sistema, texto, imagemB64) {
   return { texto: d.choices[0].message.content, entrada: u.prompt_tokens || 0, saida: u.completion_tokens || 0, usd: null };
 }
 
-function viaClaudeCode(modelo, sistema, texto, arquivoImagem) {
+function viaClaudeCode(modelo, sistema, texto, arquivoImagem, web, limiteMs = 240000) {
   return new Promise((resolve, reject) => {
     const prompt = `${sistema}\n\n${texto}` + (arquivoImagem ? `\n\nO print da tela do jogador está em: ${arquivoImagem} (leia a imagem).` : "");
     // o pedido vai pela entrada padrão: no Windows, texto longo como argumento quebra no shell
-    const args = ["-p", "--model", modelo, "--output-format", "json", "--allowedTools", "Read"];
+    const args = ["-p", "--model", modelo, "--output-format", "json", "--allowedTools", web ? "Read,WebSearch,WebFetch" : "Read"];
     let out = "";
     let err = "";
     const filho = spawn("claude", args, { shell: true, windowsHide: true });
     const relogio = setTimeout(() => {
       filho.kill();
       reject(new Error("O Claude Code demorou demais."));
-    }, 240000);
+    }, limiteMs);
     filho.stdin.write(prompt);
     filho.stdin.end();
     filho.stdout.on("data", (d) => (out += d));
@@ -147,14 +162,14 @@ function viaClaudeCode(modelo, sistema, texto, arquivoImagem) {
   });
 }
 
-async function perguntar({ sistema, texto, imagemB64, arquivoImagem }) {
+async function perguntar({ sistema, texto, imagemB64, arquivoImagem, web = false, limiteMs }) {
   const c = config.ler();
   const { provedor, modelo } = c.ia;
   const inicio = Date.now();
   let r;
-  if (provedor === "anthropic") r = await viaAnthropic(modelo, sistema, texto, imagemB64);
+  if (provedor === "anthropic") r = await viaAnthropic(modelo, sistema, texto, imagemB64, web);
   else if (provedor === "openai") r = await viaOpenAI(c.ia.modeloOpenAI || modelo, sistema, texto, imagemB64);
-  else r = await viaClaudeCode(modelo, sistema, texto, arquivoImagem);
+  else r = await viaClaudeCode(modelo, sistema, texto, arquivoImagem, web, limiteMs);
   registrarUso({ provedor, modelo: provedor === "openai" ? c.ia.modeloOpenAI : modelo, entrada: r.entrada, saida: r.saida, usd: r.usd, ms: Date.now() - inicio });
   return r;
 }

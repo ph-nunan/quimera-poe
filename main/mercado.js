@@ -1,10 +1,18 @@
 // Mercado: lê o item copiado do jogo, consulta o trade oficial e monta a compra por orçamento.
 // Usa só a API pública do site de trade (a mesma do navegador). Respeita o limite de consultas.
+const { net, app } = require("electron");
 const config = require("./config");
 const motor = require("./motor");
 
 const SITE = "https://www.pathofexile.com";
-const UA = "Mozilla/5.0 (Quimera overlay)";
+// Igual ao Exiled Exchange: os pedidos saem pela rede do Chromium (net.fetch), com a identificação
+// padrão do navegador e os cookies da sessão. O fetch do Node é barrado pelo Cloudflare do site, e
+// com a sua conta logada (Ajustes → Entrar no site da GGG) o trade libera mais consultas e buscas maiores.
+const UA = () => app.userAgentFallback;
+
+function rede(url, opcoes = {}) {
+  return net.fetch(url, { ...opcoes, credentials: "include", headers: { "User-Agent": UA(), ...(opcoes.headers || {}) } });
+}
 const ESPERA_MS = 2500; // espaço mínimo entre consultas ao trade
 
 let ultimaConsulta = 0;
@@ -64,9 +72,9 @@ async function pedir(url, corpo) {
   if (falta > 0) await new Promise((r) => setTimeout(r, falta));
   ultimaConsulta = Date.now();
   limites[tipo].vezes.push(ultimaConsulta);
-  const r = await fetch(url, {
+  const r = await rede(url, {
     method: corpo ? "POST" : "GET",
-    headers: { "User-Agent": UA, "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
     body: corpo ? JSON.stringify(corpo) : undefined,
   });
   lerLimites(tipo, r);
@@ -75,6 +83,7 @@ async function pedir(url, corpo) {
     bloqueadoAte = Date.now() + seg * 1000;
     throw new Error(`Muitas consultas ao trade: o site pediu ${seg} s de pausa.`);
   }
+  if (r.status === 403) throw new Error("O site de trade recusou (403). Abra ⚙ Ajustes → Entrar no site da GGG uma vez, e tente de novo.");
   if (!r.ok) {
     let msg = "";
     try {
@@ -94,6 +103,37 @@ function liga() {
 
 function urlLiga() {
   return encodeURIComponent(liga());
+}
+
+// ---------- cotações (poe.ninja): quanto cada moeda vale em exaltados ----------
+async function cotacoes() {
+  const lg = liga();
+  let c = config.lerJson("cotacoes.json", null);
+  if (c && c.liga === lg && Date.now() - c.quando < 3600 * 1000) return c;
+  try {
+    const r = await rede(`https://poe.ninja/poe2/api/economy/exchange/current/overview?league=${encodeURIComponent(lg)}&type=Currency`);
+    if (!r.ok) throw new Error(`poe.ninja respondeu ${r.status}`);
+    const d = await r.json();
+    const nomes = Object.fromEntries((d.items || []).map((i) => [i.id, i.name]));
+    const ex = (d.lines.find((l) => l.id === "exalted") || {}).primaryValue;
+    if (!ex) throw new Error("poe.ninja sem cotação do exaltado");
+    const lista = d.lines
+      .filter((l) => l.primaryValue > 0 && nomes[l.id])
+      .map((l) => ({ id: l.id, nome: nomes[l.id], ex: l.primaryValue / ex }))
+      .sort((a, b) => b.ex - a.ex);
+    c = { liga: lg, quando: Date.now(), lista };
+    config.gravarJson("cotacoes.json", c);
+    return c;
+  } catch (e) {
+    if (c) return { ...c, velho: true };
+    // sem internet no poe.ninja: só o básico, para não travar
+    return { liga: lg, quando: 0, velho: true, lista: [{ id: "divine", nome: "Divine Orb", ex: 100 }, { id: "exalted", nome: "Exalted Orb", ex: 1 }, { id: "chaos", nome: "Chaos Orb", ex: 6 }] };
+  }
+}
+
+function emExaltados(cot, qtd, moeda) {
+  const m = cot.lista.find((x) => x.id === moeda);
+  return m ? qtd * m.ex : null;
 }
 
 // ---------- tabela de stats do trade (texto → id) ----------
@@ -282,11 +322,12 @@ const PS = {
   vida: "pseudo.pseudo_total_life",
   res: "pseudo.pseudo_total_elemental_resistance",
 };
-function buscasDoEspaco(s, sync, exaltados) {
+function buscasDoEspaco(s, sync, exaltados, comConta) {
   const filtros = {
     type_filters: { filters: { category: { option: s.categoria } } },
     req_filters: { filters: { lvl: { max: sync.nivel } } },
-    trade_filters: { filters: { price: { max: exaltados, option: "exalted" } } },
+    // sem "option" = "Exalted Orb Equivalent": o site converte qualquer moeda para exaltado
+    trade_filters: { filters: { price: { max: Math.floor(exaltados) } } },
   };
   const extra = s.extra ? [{ id: s.extra.id, value: { min: s.extra.min } }] : [];
   const q = (stats, ordem) => ({
@@ -294,25 +335,34 @@ function buscasDoEspaco(s, sync, exaltados) {
     sort: { [`stat.${ordem}`]: "desc" },
   });
   // uma busca só por espaço (o trade anônimo tem cota baixa): itens com resistência, os de mais vida primeiro
-  return [q([{ id: PS.vida, value: { min: 20 } }, { id: PS.res, value: { min: 20 } }], PS.vida)];
+  const base = [q([{ id: PS.vida, value: { min: 20 } }, { id: PS.res, value: { min: 20 } }], PS.vida)];
+  // logado no site, a cota é maior: uma segunda busca com os de mais resistência primeiro
+  if (comConta) base.push(q([{ id: PS.res, value: { min: 30 } }], PS.res));
+  return base;
 }
 
-async function comprar({ exaltados, gold }, progresso) {
+async function comprar({ carteira, gold }, progresso) {
   const sync = config.lerJson("sync-ultimo.json", null);
   if (!sync) throw new Error("Faça um Sync na aba Build primeiro.");
+  const cot = await cotacoes();
+  const exaltados = (carteira || []).reduce((t, m) => t + (emExaltados(cot, Number(m.qtd) || 0, m.id) || 0), 0);
+  if (!(exaltados >= 1)) throw new Error("Sua carteira vale menos de 1 exaltado. Coloque as moedas que quer gastar.");
   const candidatos = [];
+  const diag = { achados: 0, caroTaxa: 0, simulados: 0, piores: 0, soCombinando: 0, moedaDesconhecida: 0, erros: [] };
   let i = 0;
+  const comConta = await logado();
   avisoEspera = (seg) => progresso({ etapa: `Esperando o limite de consultas do trade (${seg} s)…` });
   for (const s of SLOTS_COMPRA) {
     i++;
-    progresso({ etapa: `Procurando ${s.nome} (${i}/${SLOTS_COMPRA.length})`, pct: Math.round((100 * (i - 1)) / (SLOTS_COMPRA.length + 1)) });
+    progresso({ etapa: `Procurando ${s.nome} (${i}/${SLOTS_COMPRA.length}) até ${Math.floor(exaltados)} ex`, pct: Math.round((100 * (i - 1)) / (SLOTS_COMPRA.length + 1)) });
     let achados = [];
     let parou = false;
-    for (const q of buscasDoEspaco(s, sync, exaltados)) {
+    for (const q of buscasDoEspaco(s, sync, exaltados, comConta)) {
       try {
         const r = await buscarEPegar(q, 10);
         achados = achados.concat(r.lista);
       } catch (e) {
+        diag.erros.push(`${s.nome}: ${e.message}`);
         progresso({ etapa: `${s.nome}: ${e.message}` });
         if (/pausa/.test(e.message)) parou = true;
         break;
@@ -320,48 +370,145 @@ async function comprar({ exaltados, gold }, progresso) {
     }
     if (parou) break;
     const vistos = new Set();
-    const r = { lista: achados.filter((x) => !vistos.has(x.id) && vistos.add(x.id)) };
-    const lista = r.lista.filter((x) => (x.listing.fee || 0) <= gold);
+    achados = achados.filter((x) => !vistos.has(x.id) && vistos.add(x.id));
+    diag.achados += achados.length;
+    const lista = achados.filter((x) => (x.listing.fee || 0) <= gold);
+    diag.caroTaxa += achados.length - lista.length;
     if (!lista.length) continue;
     const arq = motor.temporario("compra-lote.json", lista);
     const sim = await motor.rodar(["simular-lote", "--nome", sync.personagem, "--slot", s.slot, "--json", arq]);
     if (!sim.ok) throw new Error(sim.erro);
     for (const res of sim.resultados) {
-      if (res.nota <= 5) continue;
+      diag.simulados++;
+      if (res.notaLivre <= 5) {
+        diag.piores++;
+        continue;
+      }
+      if (res.bloqueio && res.bloqueio.length) diag.soCombinando++;
       const bruto = lista[res.indice];
       const preco = bruto.listing.price || {};
-      if (preco.currency !== "exalted") continue;
-      candidatos.push({ grupo: s.slot === "Ring" ? res.slot : s.slot, nomeSlot: s.nome, ...res, ...resumoListagem(bruto), precoEx: preco.amount });
+      const precoEx = emExaltados(cot, preco.amount, preco.currency);
+      if (precoEx == null) {
+        diag.moedaDesconhecida++;
+        continue;
+      }
+      candidatos.push({ grupo: s.slot === "Ring" ? res.slot : s.slot, nomeSlot: s.nome, ...res, ...resumoListagem(bruto), precoEx });
     }
   }
   avisoEspera = null;
   progresso({ etapa: "Escolhendo a melhor combinação para o seu dinheiro", pct: 90 });
-  // guloso: melhor ganho por exaltado, um item por espaço, dentro do dinheiro e da taxa
-  candidatos.sort((a, b) => b.nota / Math.max(1, b.precoEx) - a.nota / Math.max(1, a.precoEx));
-  const escolhidos = [];
-  let gastoEx = 0;
-  let gastoGold = 0;
-  const usados = new Set();
-  for (const c of candidatos) {
-    if (usados.has(c.grupo)) continue;
-    if (gastoEx + c.precoEx > exaltados || gastoGold + c.taxa > gold) continue;
-    escolhidos.push(c);
-    usados.add(c.grupo);
-    gastoEx += c.precoEx;
-    gastoGold += c.taxa;
+
+  // Hardcore: quem precisa manter 75% é a compra inteira. Um item pode tirar resistência
+  // se outro item da mesma compra repuser (a sobra acima de 75% também conta).
+  const sobra = (candidatos[0] && candidatos[0].sobra) || {};
+  const ELEM = ["FireResist", "ColdResist", "LightningResist"];
+  const cabe = (soma) => ELEM.every((k) => (soma[k] || 0) >= -(sobra[k] || 0));
+  function montar(excluidos) {
+    const ordem = candidatos.filter((c) => !excluidos.has(c)).sort((a, b) => b.notaLivre / Math.max(1, b.precoEx) - a.notaLivre / Math.max(1, a.precoEx));
+    const escolhidos = [];
+    const soma = {};
+    let gastoEx = 0;
+    let gastoGold = 0;
+    const usados = new Set();
+    let mudou = true;
+    while (mudou) {
+      mudou = false;
+      for (const c of ordem) {
+        if (escolhidos.includes(c) || usados.has(c.grupo)) continue;
+        if (gastoEx + c.precoEx > exaltados || gastoGold + c.taxa > gold) continue;
+        const nova = Object.fromEntries(ELEM.map((k) => [k, (soma[k] || 0) + ((c.resBruta || {})[k] || 0)]));
+        if (!cabe(nova)) continue; // tiraria resistência sem ninguém repor (ainda)
+        escolhidos.push(c);
+        usados.add(c.grupo);
+        Object.assign(soma, nova);
+        gastoEx += c.precoEx;
+        gastoGold += c.taxa;
+        mudou = true;
+      }
+    }
+    return { escolhidos, gastoEx, gastoGold };
   }
+  const excluidos = new Set();
+  let m = montar(excluidos);
   let combo = null;
-  if (escolhidos.length > 1) {
-    const arq = motor.temporario("compra-combo.json", escolhidos.map((c) => ({ slot: c.grupo, item: c.bruto.item })));
+  for (let tent = 0; tent < 4 && m.escolhidos.length; tent++) {
+    if (m.escolhidos.length < 2) break;
+    const arq = motor.temporario("compra-combo.json", m.escolhidos.map((c) => ({ slot: c.grupo, item: c.bruto.item })));
     const r = await motor.rodar(["combo", "--nome", sync.personagem, "--json", arq]);
-    if (r.ok) combo = r;
+    if (!r.ok) break;
+    combo = r;
+    if (!r.bloqueio || !r.bloqueio.length) break;
+    // o PoB disse que o conjunto ainda derruba algo: tira o item que mais tira resistência e refaz
+    const pior = [...m.escolhidos].sort((a, b) => ELEM.reduce((t, k) => t + ((a.resBruta || {})[k] || 0), 0) - ELEM.reduce((t, k) => t + ((b.resBruta || {})[k] || 0), 0))[0];
+    excluidos.add(pior);
+    m = montar(excluidos);
+    combo = null;
   }
+  // um item sozinho que tira resistência não entra
+  if (m.escolhidos.length === 1 && m.escolhidos[0].bloqueio && m.escolhidos[0].bloqueio.length) m = { escolhidos: [], gastoEx: 0, gastoGold: 0 };
   progresso({ etapa: "Pronto", pct: 100 });
+
+  const motivos = [];
+  if (!m.escolhidos.length) {
+    if (diag.erros.length) motivos.push(...diag.erros);
+    if (!diag.achados) motivos.push(`O trade não devolveu nenhum item com vida e resistência até ${Math.floor(exaltados)} ex no seu nível (${sync.nivel}).`);
+    else {
+      motivos.push(`Achei ${diag.achados} itens à venda até ${Math.floor(exaltados)} ex.`);
+      if (diag.caroTaxa) motivos.push(`${diag.caroTaxa} pediam mais gold de taxa do que você tem.`);
+      if (diag.piores) motivos.push(`${diag.piores} ficaram piores ou iguais ao que você já usa (simulado no PoB).`);
+      if (diag.soCombinando) motivos.push(`${diag.soCombinando} eram melhores mas tiravam resistência, e nenhum outro item da compra repunha.`);
+    }
+  }
   return {
-    gastoEx, gastoGold, combo,
-    itens: escolhidos.map(({ bruto, ...c }) => c),
-    alternativas: candidatos.filter((c) => !escolhidos.includes(c)).slice(0, 6).map(({ bruto, ...c }) => c),
+    exaltados, cotacaoVelha: !!cot.velho,
+    gastoEx: m.gastoEx, gastoGold: m.gastoGold, combo, motivos,
+    itens: m.escolhidos.map(({ bruto, ...c }) => c),
+    alternativas: candidatos.filter((c) => !m.escolhidos.includes(c) && !(c.bloqueio && c.bloqueio.length)).sort((a, b) => b.notaLivre - a.notaLivre).slice(0, 6).map(({ bruto, ...c }) => c),
   };
 }
 
-module.exports = { lerItem, precificar, avaliar, comprar, liga };
+// ---------- Rebuild: "procurar no mercado" com os mods do guia ----------
+const CATEGORIA_DO_SLOT = {
+  Helmet: "armour.helmet", "Body Armour": "armour.chest", Gloves: "armour.gloves", Boots: "armour.boots", Belt: "accessory.belt",
+  Amulet: "accessory.amulet", "Ring 1": "accessory.ring", "Ring 2": "accessory.ring", Ring: "accessory.ring",
+  "Weapon 1": "weapon.bow", "Weapon 2": "armour.quiver", "Weapon 1 Swap": "weapon", "Weapon 2 Swap": "armour.quiver",
+  "Flask 1": "flask.life", "Flask 2": "flask.mana",
+};
+
+async function statsDeTextos(mods) {
+  const ms = await carregarStats();
+  const out = [];
+  for (const linha of mods) {
+    const l = linha.replace(/\s*\((implicit|rune|enchant|crafted)\)$/, "").trim();
+    const m = ms.find((x) => x.tipo === "explicit" && x.re.test(l));
+    if (!m) continue;
+    const nums = l.match(m.re).slice(1).map(Number);
+    out.push({ id: m.id, valor: nums.length ? nums.reduce((a, b) => a + b, 0) / nums.length : null, texto: l });
+  }
+  return out;
+}
+
+// link de trade para o navegador (lá a pessoa está logada, então pode usar filtro "count")
+async function linkReferencia({ slot, base, mods }) {
+  const sync = config.lerJson("sync-ultimo.json", null);
+  const stats = await statsDeTextos(mods || []);
+  const q = { query: { status: { option: "securable" }, filters: {} }, sort: { price: "asc" } };
+  const cat = CATEGORIA_DO_SLOT[slot];
+  if (cat) q.query.filters.type_filters = { filters: { category: { option: cat } } };
+  if (sync) q.query.filters.req_filters = { filters: { lvl: { max: sync.nivel } } };
+  if (stats.length) {
+    const filtros = stats.map((x) => ({ id: x.id, value: x.valor != null ? { min: Math.floor(x.valor * 0.8) } : {} }));
+    q.query.stats = [{ type: "count", value: { min: Math.max(1, Math.ceil(filtros.length * 0.6)) }, filters: filtros }];
+  } else if (base) {
+    q.query.type = base;
+  }
+  return { link: linkDaConsulta(q), usados: stats.length };
+}
+
+async function logado() {
+  const { session } = require("electron");
+  const c = await session.defaultSession.cookies.get({ domain: "pathofexile.com", name: "POESESSID" });
+  return c.length > 0;
+}
+
+module.exports = { logado, lerItem, precificar, avaliar, comprar, liga, cotacoes, linkReferencia, statsDeTextos, linkDaConsulta, emExaltados };

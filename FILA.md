@@ -1,23 +1,24 @@
 # Fila do Quimera
 
-## Feito na 0.2.0 (falta testar no jogo, um por um)
+## Feito na 0.3.0 (falta testar no jogo)
 | # | O quê | Como testar |
 |---|---|---|
-| 1 | **Abas com ícone:** Campanha (padrão), Build, Rebuild, Mercado, Ao vivo + engrenagem de Ajustes | Abrir o painel e passar por todas |
-| 2 | **Sync automático a cada 10 min** + botão Sync, com variação desde o último | Trocar um item e esperar / apertar Sync |
-| 3 | **Importar referência**: link do pobb.in, código do PoB ou os arquivos `.build` do jogo | Build → Importar → ver a confirmação |
-| 4 | **Rebuild**: marcos por nível, ✔ no que você já tem igual ou melhor, passar o mouse mostra o seu item, alerta se passou do nível e não fez | Aba Rebuild |
-| 5 | **Preparo para chefe** dentro de cada passo de chefe: resistência na penalidade do ato, vida (meta HC estimada), tipo de defesa, gemas no máximo, frascos | Campanha → passo com etiqueta CHEFE |
-| 6 | **Ctrl+D** (preço) e **Ctrl+F** (vale para mim?) só quando o jogo está em foco | Mouse num item no jogo |
-| 7 | **Compra por orçamento** com imagem, ganha/perde/igual, Comprar (só aquele item) e Comprei (fica verde e faz Sync) | Mercado → Pesquisar |
-| 8 | **Ao vivo**: print da tela lido pela IA escolhida | Ao vivo → Ler minha tela |
-| 9 | **Ajustes**: PoB, personagem, Spirit de missões, IA (plano Claude, chave Anthropic ou OpenAI), modelo, limite | Engrenagem |
-| 10 | **Anel de uso de IA** no canto, com o gasto só do Quimera | Passar o mouse |
+| 1 | **Correção grave da 0.2.0:** Ctrl+D, Ctrl+F e Compra recebiam o dado errado e falhavam | Ctrl+D / Ctrl+F num item |
+| 2 | **Trade igual ao Exiled Exchange:** rede do navegador embutido (o site barrava o pedido antigo) + login opcional na GGG | Ajustes → Entrar no site da GGG |
+| 3 | **Carteira com várias moedas** (＋ moeda), convertidas pelo poe.ninja; busca em "equivalente em exaltado" | Mercado → carteira → Pesquisar |
+| 4 | **Compra:** a resistência em 75% vale para a compra inteira (um item pode tirar se outro repõe); quando não acha, diz por quê | Mercado → Pesquisar |
+| 5 | **Rebuild:** só a fase atual abre e gera alerta; passadas = concluídas, futuras = trancadas; "O que faz" e "Por que" em cada coisa | Aba Rebuild |
+| 6 | **Procurar no mercado** em cada item do Rebuild (abre o trade com os mods do guia, no seu nível) | Rebuild → item → 🔎 |
+| 7 | **Arrastar** garra e painel; a posição fica salva | Arrastar e reabrir |
+| 8 | **Ctrl+D = diagnóstico completo:** o que é, o que faz, missão (onde entregar, qual recompensa), sua build (PoB), preço e o que fazer | Ctrl+D em qualquer item |
+| 9 | **Pesquisa "melhor opção para mim"** com evidências da internet × o guia, e Comprar/Comprei | Build → Pesquisar |
+| 10 | **Métricas:** DPS, DPS com ailments, dano por golpe, ataques/s, crítico, acerto, eHP, maior golpe físico/elemental/caos, regeneração, evasão, sobra de resistência | Build |
 
 ## Ainda na fila
 - Desligar o **Exiled Exchange** depois de confirmar que o Ctrl+D do Quimera funciona (os dois usam Ctrl+D).
 - Tipos de dano confirmados para os chefes perigosos que ainda não têm (hoje: chefes finais de cada ato + Viper).
 - Compra: buscar também por Spirit e dano quando faltar (hoje busca resistência e vida).
+- Sync sem a API da GGG (quando ela cai, medir o último arquivo do PoB).
 
 ## Regras que valem para tudo
 - Só lê tela, log do jogo e texto copiado do item. **Não automatiza ações** nem lê a memória do

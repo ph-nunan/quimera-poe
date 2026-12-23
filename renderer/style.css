@@ -282,3 +282,39 @@ li.info { color: #bfb3a1; }
 .uso-linha span:first-child { color: var(--apagado); }
 .rodape-texto { overflow: hidden; text-overflow: ellipsis; }
 .rodape { overflow: visible; }
+
+/* ---------- 0.3: Rebuild com fase única, porquê e busca ---------- */
+.fase-cab { display: flex; align-items: center; gap: 8px; }
+.fase.travada { padding: 6px 10px; opacity: 0.6; cursor: default; }
+.fase.travada.passado .fase-estado { color: var(--verde); border-color: #2f5a33; }
+.rb-porque { font-size: 11.5px; color: #b9ad97; margin: 2px 0 2px 2px; line-height: 1.35; }
+.rb-motivo { font-size: 11px; color: #a89f8c; }
+.rb-no { margin: 3px 0; }
+.botao.pequeno { padding: 3px 8px; font-size: 11px; }
+
+/* ---------- 0.3: arrastar ---------- */
+.topo { cursor: move; }
+.topo button, .topo .sync-mini { cursor: pointer; }
+.garra.arrastando, .topo.arrastando { cursor: grabbing; }
+
+/* ---------- 0.3: carteira de moedas ---------- */
+.carteira { display: flex; flex-direction: column; gap: 4px; margin: 4px 0; }
+.carteira .moeda-linha { display: flex; gap: 4px; align-items: center; }
+.carteira select { flex: 1; min-width: 0; }
+.carteira input { width: 70px; }
+.carteira .tirar { width: 24px; padding: 0; }
+.total-carteira { font-size: 11.5px; color: var(--ouro-claro); }
+
+/* ---------- 0.3: diagnóstico e métricas ---------- */
+.diag h4 { margin: 8px 0 3px; }
+.ia-texto { font-size: 12.5px; line-height: 1.45; user-select: text; }
+.ia-texto h4 { color: var(--ouro-claro); margin: 9px 0 3px; font-size: 13px; }
+.ia-texto ul { margin: 2px 0 4px 16px; padding: 0; }
+.ia-texto p { margin: 3px 0; }
+.ia-texto a { color: #9fb7d6; }
+.diag-secao { margin-top: 6px; }
+.metricas { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font-size: 12px; }
+.metricas .m { display: flex; justify-content: space-between; border-bottom: 1px dotted #21170f; }
+.metricas .m span:first-child { color: var(--apagado); }
+.metricas .m[title] { cursor: help; }
+.fontes a, .fontes li { font-size: 11px; color: #9fb7d6; }

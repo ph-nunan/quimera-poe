@@ -119,13 +119,18 @@
 
     <!-- 💰 MERCADO -->
     <section id="aba-mercado" class="conteudo oculto">
-      <div class="dica">No jogo, com o mouse em cima do item: <b>Ctrl+D</b> mostra o preço, <b>Ctrl+F</b> diz se vale para a sua build.</div>
+      <div class="dica">No jogo, com o mouse em cima de qualquer item: <b>Ctrl+D</b> faz o diagnóstico completo (o que é, missão, sua build e preço). <b>Ctrl+F</b> só simula rápido no PoB.</div>
       <div id="mercado-item"></div>
       <div class="cartao">
         <h3>Compra por orçamento</h3>
         <p class="apagado">Procura os melhores upgrades para o seu dinheiro, simula cada um no PoB e monta a melhor combinação.</p>
+        <div class="apagado">Sua carteira (as moedas que você quer gastar):</div>
+        <div id="carteira" class="carteira"></div>
         <div class="linha-form">
-          <label>Exaltados <input id="c-ex" type="number" min="1" value="10" /></label>
+          <button id="btn-moeda-mais" class="botao secundario pequeno" title="Adicionar outra moeda">＋ moeda</button>
+          <span id="total-carteira" class="total-carteira"></span>
+        </div>
+        <div class="linha-form">
           <label>Gold para taxas <input id="c-gold" type="number" min="0" value="20000" step="1000" /></label>
           <button id="btn-pesquisar" class="botao">Pesquisar</button>
         </div>
@@ -136,7 +141,7 @@
         <summary>Colar um item manualmente</summary>
         <textarea id="m-texto" rows="6" placeholder="Cole aqui o texto do item (Ctrl+C no jogo)"></textarea>
         <div class="linha-form">
-          <button id="btn-m-preco" class="botao secundario">Preço</button>
+          <button id="btn-m-preco" class="botao secundario">Diagnóstico (Ctrl+D)</button>
           <button id="btn-m-avaliar" class="botao secundario">Vale para mim?</button>
         </div>
       </details>

@@ -9,12 +9,41 @@ function setExpandido(v) {
   if (v && Q.abaAtual === "campanha") Campanha.desenhar(true);
 }
 
+function arrastavel(alvo, aoClicar) {
+  let inicio = null;
+  alvo.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    if (alvo.classList.contains("topo") && e.target.closest("button, .sync-mini, input, select")) return;
+    inicio = { x: e.screenX, y: e.screenY, moveu: false };
+    alvo.setPointerCapture(e.pointerId);
+    alvo.classList.add("arrastando");
+    window.quimera.arrastar("inicio");
+    e.preventDefault();
+  });
+  alvo.addEventListener("pointermove", (e) => {
+    if (inicio && Math.abs(e.screenX - inicio.x) + Math.abs(e.screenY - inicio.y) > 4) inicio.moveu = true;
+  });
+  const fim = (e) => {
+    if (!inicio) return;
+    const foiClique = !inicio.moveu && e.type === "pointerup";
+    inicio = null;
+    alvo.classList.remove("arrastando");
+    window.quimera.arrastar("fim");
+    if (foiClique && aoClicar) aoClicar();
+  };
+  alvo.addEventListener("pointerup", fim);
+  alvo.addEventListener("lostpointercapture", fim);
+  if (aoClicar) alvo.addEventListener("click", (e) => e.preventDefault());
+}
+
 async function iniciar() {
   // a mesma garra do botão grande vira o ícone pequeno do topo
   const mini = $("#garra svg").cloneNode(true);
   $("#recolher").append(mini);
 
-  $("#garra").onclick = () => setExpandido(true);
+  // arrastar: a garra e o topo do painel. Clique sem mexer = clique normal.
+  arrastavel($("#garra"), () => setExpandido(true));
+  arrastavel($(".topo"), null);
   $("#recolher").onclick = () => setExpandido(false);
   $("#fechar").onclick = () => window.quimera.esconder();
   $("#btn-ajustes").onclick = () => trocarAba(Q.abaAtual === "ajustes" ? "campanha" : "ajustes");

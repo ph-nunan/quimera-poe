@@ -47,7 +47,12 @@ SPIRIT_EXTRA = int(os.environ.get("QUIMERA_SPIRIT_EXTRA") or 0)
 PENALIDADE = {1: 0, 2: -10, 3: -20, 4: -30, 5: -40, 6: -50, 7: -60}
 STATS = ["TotalDPS", "CombinedDPS", "Life", "EnergyShield", "Mana", "Evasion", "Armour", "Spirit",
          "SpiritUnreserved", "FireResist", "ColdResist", "LightningResist", "ChaosResist",
-         "Str", "Dex", "Int", "ReqStr", "ReqDex", "ReqInt", "EffectiveMovementSpeedMod"]
+         "Str", "Dex", "Int", "ReqStr", "ReqDex", "ReqInt", "EffectiveMovementSpeedMod",
+         # métricas que jogador experiente olha: dano por golpe, velocidade, crítico, acerto e quanto aguenta
+         "Speed", "CritChance", "CritMultiplier", "HitChance", "TotalEHP", "PhysicalMaximumHitTaken",
+         "FireMaximumHitTaken", "ColdMaximumHitTaken", "LightningMaximumHitTaken", "ChaosMaximumHitTaken",
+         "LifeRegenRecovery", "ManaRegenRecovery", "EvadeChance", "BlockChance", "ProjectileSpeedMod",
+         "FireResistOverCap", "ColdResistOverCap", "LightningResistOverCap", "AilmentThreshold", "FreezeBuildupAvg"]
 
 
 class Erro(Exception):
@@ -263,7 +268,14 @@ def _carregar_atual(p, nome):
 
 
 CH_SIM = ["TotalDPS", "Life", "EnergyShield", "Evasion", "Spirit", "SpiritUnreserved", "FireResist", "ColdResist", "LightningResist",
-          "ChaosResist", "Str", "Dex", "Int", "ReqStr", "ReqDex", "ReqInt"]
+          "ChaosResist", "Str", "Dex", "Int", "ReqStr", "ReqDex", "ReqInt",
+          "FireResistOverCap", "ColdResistOverCap", "LightningResistOverCap", "TotalEHP", "EffectiveMovementSpeedMod"]
+ELEM = {"FireResist": "fogo", "ColdResist": "gelo", "LightningResist": "raio"}
+
+
+def _bruta(st, k):
+    """Resistência sem o teto de 75%: o que sobra acima do teto conta para trocar item sem perder o cap."""
+    return (st.get(k) or 0) + (st.get(k + "OverCap") or 0)
 
 
 def _comparar(base, s):
@@ -279,18 +291,24 @@ def _comparar(base, s):
         - (40 if falta else 0)
     # Regras duras do Hardcore: nada que derrube resistência abaixo de 75% ou desligue aura
     bloqueio = []
-    nomes = {"FireResist": "fogo", "ColdResist": "gelo", "LightningResist": "raio"}
-    for k, n in nomes.items():
+    for k, n in ELEM.items():
         if cap(s.get(k)) < cap(base.get(k)):
             bloqueio.append(f"resistência a {n} cai para {round(s.get(k) or 0)}%")
+    # quanto cada resistência muda sem o teto (a compra soma isso para ver se o conjunto mantém 75%)
+    dres_bruta = {k: round(_bruta(s, k) - _bruta(base, k), 1) for k in ELEM}
     livre_antes = (base.get("SpiritUnreserved") or 0) + SPIRIT_EXTRA  # o PoB não conta o Spirit de missões
     livre_depois = (s.get("SpiritUnreserved") or 0) + SPIRIT_EXTRA
     if livre_depois < 0 <= livre_antes:
         bloqueio.append(f"Spirit fica negativo ({round(livre_depois)}): uma aura desliga")
+    spirit_cai = any(b.startswith("Spirit") for b in bloqueio)
     if bloqueio:
         nota -= 1000
+    # nota sem a punição de resistência: a compra usa quando outro item do conjunto repõe o que este tira
+    nota_livre = 2 * max(dres, 0) + delta["Life"] + 0.5 * delta["EnergyShield"] + 2 * dps_pct + 0.3 * min(delta["ChaosResist"], 30) \
+        - (40 if falta else 0) - (1000 if spirit_cai else 0)
     return {"delta": delta, "dpsPct": dps_pct, "resGanhaAte75": round(dres, 1), "faltaAtributo": falta,
-            "bloqueio": bloqueio, "nota": round(nota, 1), "depois": {k: s.get(k) for k in CH_SIM}}
+            "bloqueio": bloqueio, "nota": round(nota, 1), "notaLivre": round(nota_livre, 1), "resBruta": dres_bruta,
+            "sobra": {k: base.get(k + "OverCap") or 0 for k in ELEM}, "depois": {k: s.get(k) for k in CH_SIM}}
 
 
 def _slots_para(slot):
@@ -392,6 +410,16 @@ def _gemas_por_id():
     return mapa
 
 
+def _descricoes_gemas():
+    """Nome da gema → descrição oficial (vem dos dados do PoB, em inglês como no jogo)."""
+    out = {}
+    for arq in glob.glob(os.path.join(POB, "Data", "Skills", "*.lua")):
+        txt = open(arq, encoding="utf-8").read()
+        for m in re.finditer(r'\n\tname = "([^"]+)",\n(?:\t[^\n]*\n){0,4}?\tdescription = "((?:[^"\\]|\\.)*)"', txt):
+            out.setdefault(m.group(1).lower(), m.group(2).replace('\\n', ' '))
+    return out
+
+
 def _nos_da_arvore():
     arq = os.path.join(POB, "TreeData", "1_0", "tree.lua")
     nos, cur = {}, None
@@ -408,6 +436,15 @@ def _nos_da_arvore():
             cur[m.group(1)] = m.group(2)
         elif re.match(r'^\t\t\t(isNotable|isKeystone)=true', ln):
             cur["notavel"] = True
+        elif re.match(r'^\t\t\tstats=\{', ln):
+            cur["_stats"] = True
+            cur["stats"] = []
+        elif cur.get("_stats"):
+            m2 = re.match(r'^\t\t\t\t(?:\[\d+\]=)?"(.*)",?$', ln.rstrip("\n"))
+            if m2:
+                cur["stats"].append(m2.group(1).replace("\\n", " "))
+            else:
+                cur["_stats"] = False
     return nos
 
 
@@ -537,6 +574,15 @@ def cmd_importar(args):
         origem = "Path of Building"
     if not fases:
         raise Erro("IMPORTAR", "Não achei nenhuma fase nessa build.")
+    # o porquê de cada coisa: descrição oficial da gema e o que a passiva dá
+    desc = _descricoes_gemas()
+    for f in fases:
+        for sk in f["skills"]:
+            sk["descricao"] = desc.get((sk["nome"] or "").lower())
+            sk["descSuportes"] = {n: desc.get((n or "").lower()) for n in sk["suportes"]}
+        for ps in f["passivas"]:
+            if ps.get("notavel") or ps.get("ascendencia"):
+                ps["stats"] = (nos.get(ps["id"]) or {}).get("stats") or []
     # fases sem nível no título ficam na ordem em que vieram
     fases.sort(key=lambda f: (f["nivelMin"] is None, f["nivelMin"] or 0))
     ref = {"nome": nome, "autor": autor, "link": link, "origem": origem, "importadoEm": int(time.time()), "fases": fases}

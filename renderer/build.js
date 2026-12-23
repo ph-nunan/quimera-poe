@@ -58,6 +58,11 @@ const Build = {
     }
     box.append(sk);
 
+    // métricas que jogador experiente olha (passe o mouse para a explicação)
+    Build.metricas(box, s.stats || {}, (a && a.stats) || {});
+    // pesquisa: o que é mais eficiente para você agora (IA + internet) x o que o guia pede
+    box.append(Build.cartaoPesquisa());
+
     // defesas e recursos
     const st = s.stats || {};
     const sa = (a && a.stats) || {};
@@ -119,6 +124,131 @@ const Build = {
     definirAlertas("build", avisos);
   },
 
+  metricas(box, st, sa) {
+    const c = el("div", "cartao");
+    c.append(el("h3", null, "Métricas de quem joga sério"));
+    if (st.Speed == null) {
+      c.append(el("div", "apagado", "Faça um Sync para medir (as métricas novas chegam no próximo Sync)."));
+      return box.append(c);
+    }
+    const g = el("div", "metricas");
+    const m = (rot, v, fmt, dica, antes, menorMelhor) => {
+      const d = el("div", "m");
+      d.title = dica;
+      d.append(el("span", null, rot));
+      const val = el("span", null, v == null ? "–" : fmt(v));
+      if (antes != null && v != null && Math.abs(v - antes) > Math.abs(antes) * 0.01) {
+        const bom = menorMelhor ? v < antes : v > antes;
+        val.append(el("span", "delta " + (bom ? "sobe" : "cai"), ` ${v > antes ? "▲" : "▼"}`));
+      }
+      d.append(val);
+      g.append(d);
+    };
+    const n0 = (v) => num(v);
+    const p1 = (v) => `${num(v, 1)}%`;
+    const golpe = st.Speed ? st.TotalDPS / st.Speed : null;
+    const golpeAntes = sa.Speed ? sa.TotalDPS / sa.Speed : null;
+    m("DPS (dano/segundo)", st.TotalDPS, n0, "Dano por segundo da habilidade principal contra um alvo. É o número que todo mundo compara.", sa.TotalDPS);
+    m("DPS com ailments", st.CombinedDPS, n0, "DPS somando dano contínuo (queimadura, sangramento, veneno).", sa.CombinedDPS);
+    m("Dano por golpe", golpe, n0, "Média de dano de cada tiro (DPS ÷ ataques por segundo). Importa para congelar e quebrar chefes.", golpeAntes);
+    m("Ataques por segundo", st.Speed, (v) => num(v, 2), "Quantos tiros por segundo. Mais rápido = mais dano e mais limpeza de mapa.", sa.Speed);
+    m("Chance de crítico", st.CritChance, p1, "Chance de cada golpe ser crítico.", sa.CritChance);
+    m("Multiplicador crítico", st.CritMultiplier, (v) => `${num(v * 100)}%`, "Quanto o golpe crítico dá a mais.", sa.CritMultiplier);
+    m("Chance de acertar", st.HitChance, p1, "Precisão: abaixo de ~90% você perde muito dano. Suba Accuracy.", sa.HitChance);
+    m("Velocidade de movimento", st.EffectiveMovementSpeedMod, (v) => `${num((v - 1) * 100, 0)}%`, "Quanto anda mais rápido que o normal. No Hardcore, fugir rápido salva vida.", sa.EffectiveMovementSpeedMod);
+    m("eHP (vida efetiva)", st.TotalEHP, n0, "Quanto dano você aguenta somando vida, ES, evasão e reduções. A métrica de defesa mais usada.", sa.TotalEHP);
+    m("Maior golpe físico", st.PhysicalMaximumHitTaken, n0, "O maior golpe físico que você aguenta sem morrer. No Hardcore, compare com os golpes dos chefes.", sa.PhysicalMaximumHitTaken);
+    m("Maior golpe elemental", Math.min(st.FireMaximumHitTaken || 0, st.ColdMaximumHitTaken || 0, st.LightningMaximumHitTaken || 0) || null, n0, "O menor entre fogo, gelo e raio: o maior golpe elemental que você aguenta.", Math.min(sa.FireMaximumHitTaken || 0, sa.ColdMaximumHitTaken || 0, sa.LightningMaximumHitTaken || 0) || null);
+    m("Maior golpe de caos", st.ChaosMaximumHitTaken, n0, "Caos passa por cima do Energy Shield e não tem cap fácil: atenção do Ato 3 em diante.", sa.ChaosMaximumHitTaken);
+    m("Regeneração de vida", st.LifeRegenRecovery, (v) => `${num(v, 1)}/s`, "Vida que volta sozinha por segundo.", sa.LifeRegenRecovery);
+    m("Chance de evadir", st.EvadeChance, p1, "Chance de desviar de um ataque.", sa.EvadeChance);
+    m("Sobra de resistência", Math.min(st.FireResistOverCap || 0, st.ColdResistOverCap || 0, st.LightningResistOverCap || 0), (v) => `${num(v)}%`, "Quanto passa de 75% (a menor das três). Sobra deixa trocar item sem perder o cap e aguenta maldição de mapa.", null);
+    c.append(g);
+    box.append(c);
+  },
+
+  pesquisa: null,
+
+  cartaoPesquisa() {
+    const c = el("div", "cartao");
+    c.append(el("h3", null, "🔭 Qual a melhor opção para mim agora?"));
+    c.append(el("div", "apagado", "A IA pesquisa na internet o que funciona melhor para a sua classe, nível e ponto do jogo, compara com o que o guia pede e mostra as evidências. Usa a IA de ⚙ Ajustes (pode levar alguns minutos)."));
+    const linha = el("div", "linha-form");
+    const foco = el("input");
+    foco.type = "text";
+    foco.placeholder = "Foco opcional (ex.: mais defesa, mais dano, chefe do ato)";
+    const b = el("button", "botao", "Pesquisar");
+    linha.append(foco, b);
+    c.append(linha);
+    const res = el("div");
+    c.append(res);
+    const mostrar = (p) => {
+      res.innerHTML = "";
+      if (!p) return;
+      res.append(el("div", "apagado", `Pesquisa de ${new Date(p.quando).toLocaleString("pt-BR")} (você no nível ${p.nivel || "?"})${p.foco ? " · foco: " + p.foco : ""}`));
+      res.append(textoIA(p.texto));
+      if (p.compras && p.compras.length) {
+        res.append(el("h4", null, "Comprar"));
+        for (const x of p.compras) res.append(Build.cartaoCompraPesquisa(x));
+      }
+    };
+    // o Sync automático redesenha a aba: o estado da pesquisa fica em Build, não no botão
+    b.onclick = async () => {
+      Build.pesquisando = true;
+      Build.erroPesquisa = null;
+      Build.desenhar();
+      const r = await window.quimera.pesquisaBuild(foco.value.trim());
+      Build.pesquisando = false;
+      if (r.uso) {
+        Q.uso = r.uso;
+        desenharUso();
+      }
+      if (!r.ok) Build.erroPesquisa = r.erro;
+      else Build.pesquisa = r;
+      Build.desenhar();
+      toast(r.ok ? "Pesquisa pronta (aba Build)" : "A pesquisa falhou", r.ok ? "ok" : "erro");
+    };
+    if (Build.pesquisando) {
+      b.disabled = true;
+      b.textContent = "Pesquisando…";
+      res.append(el("div", "apagado", "Pesquisando guias, poe.ninja e comunidade e comparando com o seu personagem… (pode fechar o painel, eu aviso)"));
+    } else {
+      if (Build.erroPesquisa) res.append(el("div", "aviso", `IA: ${Build.erroPesquisa}`));
+      mostrar(Build.pesquisa);
+    }
+    return c;
+  },
+
+  cartaoCompraPesquisa(x) {
+    const c = el("div", "cartao compra");
+    c.append(el("div", "slot-compra", `${x.prioridade ? x.prioridade + ". " : ""}${NOME_SLOT[x.slot] || x.slot} · ${x.nome || ""}`));
+    if (x.porque) c.append(el("div", "rb-porque", x.porque));
+    const ul = el("ul", "mods");
+    for (const m of x.mods || []) ul.append(el("li", null, m));
+    c.append(ul);
+    const acoes = el("div", "linha-form");
+    const comprar = el("button", "botao", "Comprar");
+    comprar.title = "Abre no navegador o trade com esses mods, no seu nível, do mais barato para o mais caro. Quem compra é você.";
+    comprar.onclick = async () => {
+      const r = await window.quimera.buscarReferencia({ slot: x.slot, base: x.nome, mods: x.mods || [] });
+      if (!r.ok) toast(r.erro, "erro");
+      else toast(r.usados ? `Abri a busca no navegador (${r.usados} mods no filtro).` : "Não reconheci os mods: abri a busca só pelo tipo.");
+    };
+    const chave = `${x.slot}|${x.nome}`;
+    const feito = Mercado.comprados.has(chave);
+    const comprei = el("button", "botao secundario" + (feito ? " feito" : ""), feito ? "✔ Comprei" : "Comprei");
+    comprei.onclick = () => {
+      Mercado.comprados.add(chave);
+      comprei.textContent = "✔ Comprei";
+      comprei.classList.add("feito");
+      toast("Boa! Equipe o item; vou fazer um Sync para atualizar a sua build.");
+      setTimeout(() => window.quimera.syncAgora(), 1500);
+    };
+    acoes.append(comprar, comprei);
+    c.append(acoes);
+    return c;
+  },
+
   desenharInfo() {
     const i = $("#sync-info");
     $("#btn-sync").disabled = Q.syncStatus === "carregando";
@@ -161,6 +291,12 @@ const Build = {
   },
 
   iniciar() {
+    window.quimera.pesquisaUltima().then((p) => {
+      if (p) {
+        Build.pesquisa = p;
+        if (Q.sync) Build.desenhar();
+      }
+    });
     $("#btn-sync").onclick = () => window.quimera.syncAgora();
     $("#btn-importar").onclick = () => {
       const v = $("#ref-link").value.trim();
