@@ -34,3 +34,9 @@
 - Sempre mostra a **taxa em gold** junto do preço.
 - Respeita o limite de consultas do site de trade (lê o limite que o próprio site informa).
 - Arte própria, sem assets da GGG.
+
+## Do feedback de 23/12 (ainda na fila)
+- [ ] Juntar Build e Rebuild numa aba só, mais inteligente e objetiva
+- [ ] "Como me reforçar agora": conselho por chefes do ato atual (forge, dano, defesa)
+- [ ] Ctrl+D mais rápido (meta: sensação do Exiled Exchange)
+- [ ] Reconfirmação antes de indicar gasto (ciclo de validação de dados)
