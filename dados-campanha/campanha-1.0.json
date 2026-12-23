@@ -994,7 +994,7 @@
    "penalidadeRes": -30,
    "penalidadeResAoSair": -40,
    "ordemLivre": true,
-   "notaOrdem": "Ilhas em qualquer ordem. O Hooded One pede peças de Diamora (Singing Caverns), Scourge of the Skies (Shrike Island) e The Prisoner (Solitary Confinement). Isle of Kin, Eye of Hinekora e Journey's End dão buffs. No Hardcore vale a pena fazer todos. O log mostra o ato terminado sem visitar o Plunder's Point.",
+   "notaOrdem": "Ilhas em qualquer ordem. O Hooded One pede peças de Diamora (Singing Caverns), Scourge of the Skies (Shrike Island) e The Prisoner (Solitary Confinement). Eye of Hinekora e Journey's End dão buffs; Isle of Kin dá uma Blank Greater Rune (troca com o Dannig em Kingsmarch). No Hardcore vale a pena fazer todos. O log mostra o ato terminado sem visitar o Plunder's Point.",
    "chefeFinal": {
     "nome": "Tavakai, the Chieftain",
     "dano": [
@@ -1101,15 +1101,14 @@
      "id": "a4-04",
      "zona": "Isle of Kin",
      "areaId": "G4_1_1",
-     "titulo": "Isle of Kin: Blind Beast (+10% raio)",
-     "detalhe": "Pegue o pedaço de mapa do Flayed Sailor na costa. Mate a Blind Beast (opcional, Primal Arena) e beba a Sulphite Potion. A ilha leva às Volcanic Warrens, onde está o Matiki (necessário para o Eye of Hinekora).",
+     "titulo": "Isle of Kin: Blind Beast (Blank Greater Rune)",
+     "detalhe": "Pegue o pedaço de mapa do Flayed Sailor na costa. Mate a Blind Beast (opcional, Primal Arena): ela dropa uma Blank Greater Rune. LEVE A RUNA AO DANNIG, EM KINGSMARCH: ele troca por uma Greater Rune à sua escolha. Para a sua build (Ice Shot), a Greater Glacial Rune no arco é a escolha de dano; se preferir defesa, pegue a de vida ou resistência para a armadura. A ilha leva às Volcanic Warrens, onde está o Matiki (necessário para o Eye of Hinekora).",
      "tags": [
-      "buff",
       "chefe"
      ],
-     "recompensa": "+10% Lightning Resistance (Sulphite Potion da Blind Beast) — segundo pathofexile.gg; o Maxroll diz que ela dá um Blank Greater Rune",
-     "confianca": "media",
-     "fonte": "https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/ | https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://poe2db.tw/us/Act_4",
+     "recompensa": "Blank Greater Rune → troque com o Dannig em KINGSMARCH pela Greater Rune que você escolher. Não há buff permanente aqui (o +10% raio da Sulphite Potion era dado antigo e está errado na 1.0 — confirmado no jogo em 23/12).",
+     "confianca": "alta",
+     "fonte": "confirmado no jogo (23/12) + patch notes 1.0: a Blind Beast dropa Blank Greater Rune; troca com o Dannig em Kingsmarch",
      "sub": [
       {
        "id": "a4-04a",
