@@ -597,7 +597,7 @@
       "obrigatorio",
       "buff"
      ],
-     "recompensa": "+1 Charm Slot e escolha: 30% Charm Charges OU 30% Charm Effect Duration",
+     "recompensa": "+1 Charm Slot e escolha: 30% Charm Charges OU 30% Charm Effect Duration — dá para TROCAR a escolha depois, no mesmo altar (Ancient Vows)",
      "confianca": "alta",
      "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide",
      "sub": [
@@ -628,7 +628,7 @@
       "obrigatorio",
       "buff"
      ],
-     "recompensa": "Mensagem do jogo: 'You have received 2 Passive Skill Points.' + 'You have received 2 Weapon Set Passive Skill Points.'",
+     "recompensa": "+2 Passive e +2 Weapon Set Passive Skill Points — a Final Letter (missão Tradition's Toll) se entrega à SHAMBRIN, NA CARAVANA, não ao Zarka",
      "confianca": "alta",
      "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
      "sub": [
@@ -1195,7 +1195,7 @@
       "obrigatorio",
       "buff"
      ],
-     "recompensa": "Escolha: 30% increased Life Recovery from Flasks OU 30% increased Mana Recovery from Flasks",
+     "recompensa": "Escolha: 30% increased Life Recovery from Flasks OU 30% increased Mana Recovery from Flasks — dá para TROCAR depois, na mesma estátua (Goddess of Justice)",
      "confianca": "alta",
      "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
      "sub": [
@@ -1222,9 +1222,7 @@
      "areaId": "G4_2_1",
      "titulo": "Kedge Bay: pedaço de mapa",
      "detalhe": "Ilha de passagem para o Journey's End. Pegue o pedaço de mapa no Dead Man's Chest. O navio abandonado (Abandoned Ship) é opcional.",
-     "tags": [
-      "buff"
-     ],
+     "tags": [],
      "recompensa": null,
      "confianca": "media",
      "fonte": "https://maxroll.gg/poe2/getting-started/path-of-exile-2-campaign-guide | https://pathofexile.gg/path-of-exile-2-act-4-walkthrough/",
@@ -1408,8 +1406,8 @@
       "buff",
       "chefe"
      ],
-     "recompensa": "+5% Maximum Life (Mysterious Vial)",
-     "confianca": "media",
+     "recompensa": "+5% increased Maximum Life — beba a Mysterious Vial (missão Restoring the Supply, ninhos de barata)",
+     "confianca": "alta",
      "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
      "sub": []
     },
@@ -1526,7 +1524,7 @@
         "chefe"
        ],
        "recompensa": "+2 Weapon Set Passive Skill Points + 5 Rogue's Markers",
-       "confianca": "media",
+       "confianca": "alta",
        "fonte": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/ | https://domistae.github.io/poe2-leveling/poe2_act5_guide.html",
        "sub": []
       }
@@ -1752,12 +1750,13 @@
      "titulo": "Final da campanha: The Beast",
      "detalhe": "Mate The Beast (3 formas). Depois o Doryani manda você para o Ziggurat Refuge (cidade do endgame).",
      "tags": [
-      "obrigatorio",
-      "chefe"
+      "buff",
+      "chefe",
+      "obrigatorio"
      ],
-     "recompensa": null,
+     "recompensa": "Depois de matar The Beast, FALE COM O DORYANI no Ziggurat Refuge: Book of Specialisation (+2 Weapon Set Passive Skill Points). É entrega na cidade, não drop na arena",
      "confianca": "alta",
-     "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026)",
+     "fonte": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/ | log local: Path of Exile 2/logs/Client.txt (personagem que fechou os 6 atos na 1.0, 18-19/12/2026) | poe2atlas.wiki (1.0, 19/12)",
      "sub": []
     }
    ]

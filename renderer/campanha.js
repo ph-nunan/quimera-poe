@@ -3,12 +3,12 @@
 "use strict";
 
 const TAGS = {
-  obrigatorio: ["OBRIGATÓRIO", "t-obrigatorio"],
-  buff: ["BUFF PERMANENTE", "t-buff"],
-  equipar: ["EQUIPAR", "t-equipar"],
-  chefe: ["CHEFE", "t-chefe"],
-  ascendencia: ["ASCENDÊNCIA", "t-ascendencia"],
-  pular: ["PODE PULAR", "t-pular"],
+  obrigatorio: ["OBRIGATÓRIO", "t-obrigatorio", "Sem isso a campanha não anda."],
+  buff: ["BUFF PERMANENTE", "t-buff", "Dá um bônus que fica para sempre no personagem (ponto de passiva, Spirit, resistência, vida…). No Hardcore, vale sempre pegar."],
+  equipar: ["EQUIPAR", "t-equipar", "A recompensa é um item/gema para usar na hora."],
+  chefe: ["CHEFE", "t-chefe", "Tem chefe aqui: abra o Preparo antes de entrar."],
+  ascendencia: ["ASCENDÊNCIA", "t-ascendencia", "Dá pontos de ascendência (os mais importantes do jogo)."],
+  pular: ["PODE PULAR", "t-pular", "Opcional de verdade: só vá se sobrar tempo."],
 };
 
 // Em que ato e passo a área atual cai?
@@ -126,9 +126,14 @@ const Campanha = {
     if (numero) cab.append(el("span", "num", numero));
     cab.append(el("span", "zona", p.zona));
     if (ehAqui) cab.append(el("span", "marcador-aqui", "VOCÊ ESTÁ AQUI"));
-    for (const t of tags) if (TAGS[t]) cab.append(el("span", "tag " + TAGS[t][1], TAGS[t][0]));
+    for (const t of tags) if (TAGS[t]) {
+      const chip = el("span", "tag " + TAGS[t][1], TAGS[t][0]);
+      chip.title = TAGS[t][2] || "";
+      cab.append(chip);
+    }
     if (p.confianca === "baixa" || p.confianca === "media") {
-      const t = el("span", "tag t-baixa", p.confianca === "baixa" ? "⚠ CONFIRMAR" : "? CONFERIR");
+      const t = el("span", "tag t-baixa", p.confianca === "baixa" ? "⚠ NÃO CONFIRMADO" : "? FONTE INCERTA");
+      t.title = "As fontes discordam ou o dado pode ser de antes da 1.0. Se no jogo for diferente, me conte que eu corrijo o guia.";
       t.title = p.confianca === "baixa" ? "Não consegui confirmar este passo para o 1.0" : "As fontes divergem ou só uma confirma este passo";
       cab.append(t);
     }
