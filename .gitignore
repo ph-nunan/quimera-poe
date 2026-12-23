@@ -1,3 +1,5 @@
 node_modules/
 dados/
 out/
+motor/__pycache__/
+motor/sandbox/

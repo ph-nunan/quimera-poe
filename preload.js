@@ -1,12 +1,29 @@
 // Ponte segura entre a tela (renderer) e o processo principal.
 const { contextBridge, ipcRenderer } = require("electron");
 
+const ouvir = (canal) => (fn) => ipcRenderer.on(canal, (_e, d) => fn(d));
+
 contextBridge.exposeInMainWorld("quimera", {
   estadoInicial: () => ipcRenderer.invoke("estado-inicial"),
-  salvarProgresso: (dados) => ipcRenderer.invoke("salvar-progresso", dados),
+  salvarProgresso: (d) => ipcRenderer.invoke("salvar-progresso", d),
   recarregarCampanha: () => ipcRenderer.invoke("recarregar-campanha"),
-  expandir: (valor) => ipcRenderer.send("expandir", valor),
+  gravarConfig: (c) => ipcRenderer.invoke("config-gravar", c),
+  gravarChave: (p, k) => ipcRenderer.invoke("chave-gravar", p, k),
+  listarPersonagens: () => ipcRenderer.invoke("listar-personagens"),
+  syncAgora: () => ipcRenderer.invoke("sync-agora"),
+  escolherArquivosBuild: () => ipcRenderer.invoke("escolher-arquivos-build"),
+  importar: (alvos) => ipcRenderer.invoke("importar", alvos),
+  precificar: (t) => ipcRenderer.invoke("mercado-preco", t),
+  avaliar: (t) => ipcRenderer.invoke("mercado-avaliar", t),
+  comprar: (p) => ipcRenderer.invoke("compra", p),
+  abrirLink: (u) => ipcRenderer.invoke("abrir-link", u),
+  aoVivo: (pergunta, contexto) => ipcRenderer.invoke("aovivo", pergunta, contexto),
+  uso: () => ipcRenderer.invoke("uso"),
+  expandir: (v) => ipcRenderer.send("expandir", v),
   esconder: () => ipcRenderer.send("esconder"),
-  aoMudarArea: (fn) => ipcRenderer.on("area", (_e, a) => fn(a)),
-  aoMostrar: (fn) => ipcRenderer.on("mostrou", (_e, s) => fn(s)),
+  aoMudarArea: ouvir("area"),
+  aoMostrar: ouvir("mostrou"),
+  aoSync: ouvir("sync-estado"),
+  aoItemMercado: ouvir("mercado-item"),
+  aoProgressoCompra: ouvir("compra-progresso"),
 });

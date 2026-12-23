@@ -1,35 +1,41 @@
 # Quimera
 
-Overlay para Path of Exile 2: campanha, build (PoB) e mercado num lugar só.
+Overlay para Path of Exile 2: campanha, build (PoB), rebuild por nível, mercado e IA num lugar só.
 
 ## Como usar
-1. Dois cliques em **Abrir Quimera.vbs** (ou `npm start`).
+1. Abra o `Quimera-x.y.z.exe` (ou `npm start` / **Abrir Quimera.vbs** no código).
 2. No jogo, **Shift+Espaço** mostra ou esconde a garra. Clique na garra para abrir o painel.
-3. **Esc** esconde.
+3. **Esc** esconde. A engrenagem no topo abre os **Ajustes**.
 
 O jogo precisa estar em **tela cheia em janela** (Windowed Fullscreen) para o overlay aparecer por cima.
 
-## Onde ficam as coisas
-| O quê | Onde |
-|---|---|
-| Seu progresso (checklist) | `dados/progresso.json` |
-| Dados da campanha | `dados-campanha/campanha-1.0.json` |
-| Área atual | lida do `Client.txt` do jogo (mesmo caminho do Exiled Exchange) |
+## Abas
+| Aba | Para quê | De onde vem |
+|---|---|---|
+| ⚔ **Campanha** (abre nela) | Para onde ir em cada ato, o que é obrigatório, buff permanente, e o **preparo para cada chefe** | Log do jogo + Sync |
+| 📜 **Build** | Como você está agora: dano por habilidade, vida, resistências, Spirit, com a variação desde o último Sync | Sync com o PoB (automático a cada 10 min) |
+| 🔨 **Rebuild** | "Nível 22: o que fazer": habilidades, suportes, gemas, itens e árvore de cada marco da build que você segue | Referência importada × Sync |
+| 💰 **Mercado** | **Ctrl+D** preço · **Ctrl+F** vale para mim? · **Compra por orçamento** | Trade oficial + PoB |
+| 👁 **Ao vivo** | Um print da tela lido pela IA que você escolher | IA dos Ajustes |
 
-## Fases
-1. ✅ Campanha: checklist por ato, etiquetas, "você está aqui", progresso salvo
-2. Build: botão Sync com o PoB (dano por habilidade, resistências, variação)
-3. Mercado: Ctrl+D (preço) e Ctrl+F (vale para minha build?)
-4. Ao vivo: print da tela lido pela IA (modelo barato, só quando apertar)
+Bolinha vermelha numa aba = tem alerta lá (marco atrasado, resistência baixa, chefe sem preparo).
+O anel no canto de baixo mostra quanto o Quimera gastou de IA na semana.
+
+## O que precisa no PC
+| Item | Por quê |
+|---|---|
+| **Path of Building (PoE 2)** instalado e **logado na sua conta uma vez** | O Sync usa o login dele para ler o seu personagem |
+| **Python 3.11+** com `pip install lupa` | O motor roda o PoB sem abrir a janela dele |
+| Para a aba Ao vivo: **Claude Code** logado, **ou** uma chave da Anthropic/OpenAI | Você escolhe em Ajustes. As chaves ficam cifradas pelo Windows |
 
 ## Baixar
 Pegue o `Quimera-x.y.z.exe` na página de **Releases** do GitHub. Não precisa instalar: é só abrir.
 
-## Na fila
-- **Importar build por link** (pobb.in, poe.ninja, Maxroll): colar o link, clicar em Importar, ver a confirmação. A build importada vira a referência de tudo (Sync, Ctrl+F)
-- **Configurações para quem baixar:** conectar a própria conta do PoE (para o Sync do PoB) e escolher a IA (Claude ou GPT), sempre no modelo mais barato que resolve
-- Fase 2 (Build), Fase 3 (Mercado) e Fase 4 (Ao vivo)
-
 ## Regras
-Só lê tela, log e texto copiado do item. Não automatiza ações nem lê a memória do jogo.
-Arte própria, sem assets da GGG.
+- Só lê tela, log do jogo e o texto do item copiado. **Uma tecla = uma ação.** Não automatiza nada no jogo nem lê a memória dele.
+- O Quimera **nunca compra**: o botão Comprar abre no navegador a busca só daquele item.
+- Todo item sugerido passa pela simulação no PoB antes de aparecer.
+- Arte própria, sem assets da GGG.
+
+## Créditos
+O motor usa arquivos do [Path of Building Community (PoE 2)](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2) (licença MIT): `motor/HeadlessWrapper.lua` e `motor/_SimpleGraphic.def.lua`.

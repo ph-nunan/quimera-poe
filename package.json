@@ -1,6 +1,6 @@
 {
   "name": "quimera",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Overlay para Path of Exile 2: campanha, build (PoB) e mercado num lugar só",
   "main": "main.js",
   "private": true,
@@ -20,6 +20,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "main/**",
       "renderer/**",
       "dados-campanha/**",
       "package.json"
@@ -30,6 +31,20 @@
     "win": {
       "target": "portable",
       "artifactName": "Quimera-${version}.exe"
-    }
+    },
+    "extraResources": [
+      {
+        "from": "motor",
+        "to": "motor",
+        "filter": [
+          "**/*",
+          "!__pycache__/**",
+          "!sandbox/**"
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
   }
 }

@@ -1,66 +1,28 @@
 # Fila do Quimera
 
-O que já foi pedido e ainda não foi feito, na ordem combinada. Cada item tem o que precisa
-existir para estar pronto.
+## Feito na 0.2.0 (falta testar no jogo, um por um)
+| # | O quê | Como testar |
+|---|---|---|
+| 1 | **Abas com ícone:** Campanha (padrão), Build, Rebuild, Mercado, Ao vivo + engrenagem de Ajustes | Abrir o painel e passar por todas |
+| 2 | **Sync automático a cada 10 min** + botão Sync, com variação desde o último | Trocar um item e esperar / apertar Sync |
+| 3 | **Importar referência**: link do pobb.in, código do PoB ou os arquivos `.build` do jogo | Build → Importar → ver a confirmação |
+| 4 | **Rebuild**: marcos por nível, ✔ no que você já tem igual ou melhor, passar o mouse mostra o seu item, alerta se passou do nível e não fez | Aba Rebuild |
+| 5 | **Preparo para chefe** dentro de cada passo de chefe: resistência na penalidade do ato, vida (meta HC estimada), tipo de defesa, gemas no máximo, frascos | Campanha → passo com etiqueta CHEFE |
+| 6 | **Ctrl+D** (preço) e **Ctrl+F** (vale para mim?) só quando o jogo está em foco | Mouse num item no jogo |
+| 7 | **Compra por orçamento** com imagem, ganha/perde/igual, Comprar (só aquele item) e Comprei (fica verde e faz Sync) | Mercado → Pesquisar |
+| 8 | **Ao vivo**: print da tela lido pela IA escolhida | Ao vivo → Ler minha tela |
+| 9 | **Ajustes**: PoB, personagem, Spirit de missões, IA (plano Claude, chave Anthropic ou OpenAI), modelo, limite | Engrenagem |
+| 10 | **Anel de uso de IA** no canto, com o gasto só do Quimera | Passar o mouse |
 
----
-
-## 1. Aba Build: Sync com o PoB (Fase 2)
-- Botão **Sync**: puxa o personagem para o PoB (sem abrir o PoB) e mostra os poucos stats que
-  mais importam: dano de cada habilidade principal (ex.: Ice Shot, Snipe), vida, resistências,
-  Spirit e atributos.
-- Seta de **quanto subiu ou caiu** desde o último sync.
-- Avisos claros quando algo falha: login caiu, falta atributo, resistência abaixo de 75.
-
-## 2. Importar build por link
-- Campo **Link** + botão **Importar** (pobb.in, poe.ninja, Maxroll, código do PoB).
-- Ao importar: mensagem clara de que deu certo, e o Sync roda sozinho na primeira vez.
-- A build importada vira a **referência**: o Sync, o Ctrl+F e a aba Compra medem contra ela.
-- Cada amigo importa a build que segue (não fica preso à do Fubgun).
-
-## 3. Configurações para quem baixar
-- Conectar a **própria conta do PoE** (para o Sync do PoB funcionar no PC dele).
-- Conectar a **IA**: Claude (Anthropic) ou GPT (OpenAI).
-- **Escolher o modelo** entre todos os disponíveis de cada um (ex.: Opus para o melhor
-  resultado, Haiku ou o menor do GPT para gastar pouco). O padrão sugerido é o de melhor
-  custo-benefício para cada tarefa.
-
-## 4. Medidor de uso da IA (canto inferior esquerdo)
-- Uma **bolinha com anel de progresso** no canto inferior esquerdo do painel aberto.
-- Passando o mouse: quanto foi usado **na semana**, e quanto disso foi **só pelo Quimera**.
-
-## 5. Mercado: Ctrl+D e Ctrl+F (Fase 3)
-- **Ctrl+D** em cima do item: abre a aba Mercado com preços de itens parecidos.
-- **Ctrl+F**: simula o item no PoB contra a build importada e dá o veredito
-  **vale / não vale**, com o porquê.
-- Quando ficar pronto, o Quimera substitui o Exiled Exchange (Ctrl+D passa a ser do Quimera).
-
-## 6. Aba Compra: "o máximo que meu dinheiro melhora"
-- Campos: **gold para taxa** e **quanto quero gastar** (exalted, chaos). Botão **Pesquisar**.
-- O motor lê a build, vê o que falta (resistência, Spirit, vida, dano) e procura no mercado
-  o conjunto de melhorias que **cabe no bolso**, incluindo o gold das taxas.
-- **Inteligência de preço por espaço:** cada stat é mais barato em certos espaços (ex.: Spirit
-  em amuleto e peitoral, resistência pura em anel e cinto). O motor reorganiza onde buscar cada
-  stat para gastar menos, mesmo que isso troque mais de uma peça.
-- Útil antes de chefe difícil: a pessoa trava e quer investir para garantir.
-- **Resultado:** lista de itens com **imagem**, preço, taxa, e **o que ganha, o que perde e o
-  que não muda** (dano, vida, cada resistência, atributos), tudo simulado no PoB.
-- Botão **Comprar**: abre o navegador numa busca que mostra **só aquele item** (filtro exato),
-  nunca uma lista com vários (evita comprar o errado).
-- Botão **Comprei**: fica verde, e a aba Build começa um Sync sozinha (mostra que está
-  carregando, sem atrapalhar); ao terminar, mostra os stats novos com as setas de variação.
-
-## 7. Ao vivo (Fase 4)
-- Um botão tira **print da tela** e a IA conectada entende o que está ali: árvore de passivas,
-  inventário, baú, ícones e itens.
-- Diz se você está upando certo pela build importada e o que fazer agora.
-- Só roda quando você aperta. Usa o modelo escolhido nas configurações.
-
----
+## Ainda na fila
+- Desligar o **Exiled Exchange** depois de confirmar que o Ctrl+D do Quimera funciona (os dois usam Ctrl+D).
+- Tipos de dano confirmados para os chefes perigosos que ainda não têm (hoje: chefes finais de cada ato + Viper).
+- Compra: buscar também por Spirit e dano quando faltar (hoje busca resistência e vida).
 
 ## Regras que valem para tudo
 - Só lê tela, log do jogo e texto copiado do item. **Não automatiza ações** nem lê a memória do
-  jogo (regra da GGG).
+  jogo (regra da GGG). Uma tecla = uma ação.
 - Todo item sugerido passa pela **simulação no PoB** antes de aparecer.
 - Sempre mostra a **taxa em gold** junto do preço.
+- Respeita o limite de consultas do site de trade (lê o limite que o próprio site informa).
 - Arte própria, sem assets da GGG.

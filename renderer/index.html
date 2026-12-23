@@ -2,39 +2,38 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data: https://web.poecdn.com" />
   <title>Quimera</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <!-- cores da garra: ficam fora do botão para valer também no ícone pequeno -->
   <svg class="defs" width="0" height="0" aria-hidden="true">
-      <defs>
-        <radialGradient id="fundo" cx="50%" cy="45%" r="60%">
-          <stop offset="0%" stop-color="#2a1a12" />
-          <stop offset="100%" stop-color="#0b0807" />
-        </radialGradient>
-        <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f3d58a" />
-          <stop offset="55%" stop-color="#c3923f" />
-          <stop offset="100%" stop-color="#6e4a1c" />
-        </linearGradient>
-      </defs>
+    <defs>
+      <radialGradient id="fundo" cx="50%" cy="45%" r="60%">
+        <stop offset="0%" stop-color="#2a1a12" />
+        <stop offset="100%" stop-color="#0b0807" />
+      </radialGradient>
+      <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f3d58a" />
+        <stop offset="55%" stop-color="#c3923f" />
+        <stop offset="100%" stop-color="#6e4a1c" />
+      </linearGradient>
+    </defs>
   </svg>
+
   <!-- Recolhido: só a garra. Clique abre o painel. -->
   <button id="garra" class="garra" title="Abrir o Quimera (Shift+Espaço esconde)">
     <svg viewBox="0 0 100 100" aria-hidden="true">
-
       <circle cx="50" cy="50" r="46" fill="url(#fundo)" stroke="url(#ouro)" stroke-width="3" />
       <circle cx="50" cy="50" r="40" fill="none" stroke="#5a3b17" stroke-width="1" stroke-dasharray="2 4" />
-      <!-- três garras curvas -->
       <path d="M30 24 C 22 44, 28 62, 40 76 C 34 58, 34 42, 38 28 Z" fill="url(#ouro)" />
       <path d="M50 18 C 42 40, 46 60, 54 80 C 52 60, 54 40, 58 22 Z" fill="url(#ouro)" />
       <path d="M70 24 C 64 42, 66 60, 70 74 C 74 58, 78 42, 76 28 Z" fill="url(#ouro)" />
-      <!-- olho -->
       <circle cx="50" cy="50" r="4" fill="#d1342b" />
       <circle cx="50" cy="50" r="1.6" fill="#ffd0a0" />
     </svg>
+    <span id="garra-alerta" class="ponto oculto"></span>
   </button>
 
   <main id="painel" class="painel oculto">
@@ -44,16 +43,37 @@
         <span class="nome">QUIMERA</span>
         <span class="sub">companheiro de Wraeclast</span>
       </div>
+      <span id="sync-mini" class="sync-mini" title="Estado do Sync com o PoB"></span>
+      <button id="btn-ajustes" class="icone-topo" title="Ajustes">
+        <svg viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm8.6 4.9-1.9-.4a6.9 6.9 0 0 1-.6 1.5l1.1 1.6-1.8 1.8-1.6-1.1c-.5.3-1 .5-1.5.6l-.4 1.9h-2.6l-.4-1.9a6.9 6.9 0 0 1-1.5-.6l-1.6 1.1-1.8-1.8 1.1-1.6a6.9 6.9 0 0 1-.6-1.5l-1.9-.4v-2.6l1.9-.4c.1-.5.3-1 .6-1.5L5.6 6.6l1.8-1.8 1.6 1.1c.5-.3 1-.5 1.5-.6l.4-1.9h2.6l.4 1.9c.5.1 1 .3 1.5.6l1.6-1.1 1.8 1.8-1.1 1.6c.3.5.5 1 .6 1.5l1.9.4Z"/></svg>
+      </button>
       <button id="fechar" class="fechar" title="Esconder (Shift+Espaço)">✕</button>
     </header>
 
     <nav class="abas">
-      <button class="aba ativa" data-aba="campanha">⚔ Campanha</button>
-      <button class="aba" data-aba="build">📊 Build</button>
-      <button class="aba" data-aba="mercado">💰 Mercado</button>
-      <button class="aba" data-aba="aovivo">👁 Ao vivo</button>
+      <button class="aba ativa" data-aba="campanha" title="Campanha: para onde ir e o que preparar para cada chefe">
+        <svg viewBox="0 0 24 24"><path d="M14.5 3 21 3l0 6.5-9.2 9.2 1.4 1.4-1.4 1.4-2.8-2.8-3.1 3.1-1.4-1.4 3.1-3.1-2.8-2.8 1.4-1.4 1.4 1.4L14.5 3Zm1 2-8 8 1.4 1.4 8-8V5h-1.4Z"/></svg>
+        <span>Campanha</span><i class="ponto oculto"></i>
+      </button>
+      <button class="aba" data-aba="build" title="Build: como você está agora (Sync com o PoB)">
+        <svg viewBox="0 0 24 24"><path d="M12 2 20 7v10l-8 5-8-5V7l8-5Zm0 2.3L6 8v8l6 3.7 6-3.7V8l-6-3.7Zm0 2.2 4 2.5v5l-4 2.5-4-2.5V9l4-2.5Z"/></svg>
+        <span>Build</span><i class="ponto oculto"></i>
+      </button>
+      <button class="aba" data-aba="rebuild" title="Rebuild: o que mudar em cada nível, pela build de referência">
+        <svg viewBox="0 0 24 24"><path d="M3 18h12v3H3v-3Zm10.2-14.8 6.6 6.6-2.1 2.1-1.4-1.4-6 6-2.8-2.8 6-6-1.4-1.4 1.1-3.1Z"/></svg>
+        <span>Rebuild</span><i class="ponto oculto"></i>
+      </button>
+      <button class="aba" data-aba="mercado" title="Mercado: Ctrl+D preço, Ctrl+F vale para mim?, compra por orçamento">
+        <svg viewBox="0 0 24 24"><path d="M12 3c4.4 0 8 1.6 8 3.5S16.4 10 12 10 4 8.4 4 6.5 7.6 3 12 3Zm-8 6.2C5.6 10.9 8.6 12 12 12s6.4-1.1 8-2.8V12c0 1.9-3.6 3.5-8 3.5S4 13.9 4 12V9.2Zm0 5.5C5.6 16.4 8.6 17.5 12 17.5s6.4-1.1 8-2.8v2.8c0 1.9-3.6 3.5-8 3.5s-8-1.6-8-3.5v-2.8Z"/></svg>
+        <span>Mercado</span><i class="ponto oculto"></i>
+      </button>
+      <button class="aba" data-aba="aovivo" title="Ao vivo: a IA lê a sua tela">
+        <svg viewBox="0 0 24 24"><path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7Zm0 2.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm0 2.3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4Z"/></svg>
+        <span>Ao vivo</span><i class="ponto oculto"></i>
+      </button>
     </nav>
 
+    <!-- ⚔ CAMPANHA -->
     <section id="aba-campanha" class="conteudo">
       <div id="aqui" class="aqui"></div>
       <div id="atos" class="atos"></div>
@@ -73,30 +93,89 @@
       <ol id="passos" class="passos"></ol>
     </section>
 
+    <!-- 📜 BUILD -->
     <section id="aba-build" class="conteudo oculto">
-      <div class="embreve">
-        <h2>Build · em breve (Fase 2)</h2>
-        <p>Botão <b>Sync</b> puxa o personagem para o PoB e mostra o dano de cada habilidade, vida,
-          resistências e Spirit, com a seta de quanto subiu ou caiu desde o último sync.</p>
+      <div class="barra-acao">
+        <button id="btn-sync" class="botao">⟳ Sync agora</button>
+        <span id="sync-info" class="apagado"></span>
       </div>
-    </section>
-    <section id="aba-mercado" class="conteudo oculto">
-      <div class="embreve">
-        <h2>Mercado · em breve (Fase 3)</h2>
-        <p><b>Ctrl+D</b> em cima do item: preço no mercado. <b>Ctrl+F</b>: simula no PoB e diz se vale
-          para a sua build e o guia do Fubgun.</p>
-      </div>
-    </section>
-    <section id="aba-aovivo" class="conteudo oculto">
-      <div class="embreve">
-        <h2>Ao vivo · em breve (Fase 4)</h2>
-        <p>Um botão tira print da tela e a IA lê árvore, inventário e baú e diz o que fazer.</p>
+      <div id="build-corpo"></div>
+      <div class="cartao">
+        <h3>Build de referência</h3>
+        <div id="ref-info" class="apagado"></div>
+        <div class="linha-form">
+          <input id="ref-link" type="text" placeholder="Link do pobb.in ou código do PoB" />
+          <button id="btn-importar" class="botao">Importar</button>
+        </div>
+        <button id="btn-importar-arquivos" class="botao secundario">Escolher arquivos .build do jogo…</button>
+        <div id="ref-resultado"></div>
       </div>
     </section>
 
-    <footer class="rodape" id="rodape"></footer>
+    <!-- 🔨 REBUILD -->
+    <section id="aba-rebuild" class="conteudo oculto">
+      <div id="rebuild-corpo"></div>
+    </section>
+
+    <!-- 💰 MERCADO -->
+    <section id="aba-mercado" class="conteudo oculto">
+      <div class="dica">No jogo, com o mouse em cima do item: <b>Ctrl+D</b> mostra o preço, <b>Ctrl+F</b> diz se vale para a sua build.</div>
+      <div id="mercado-item"></div>
+      <div class="cartao">
+        <h3>Compra por orçamento</h3>
+        <p class="apagado">Procura os melhores upgrades para o seu dinheiro, simula cada um no PoB e monta a melhor combinação.</p>
+        <div class="linha-form">
+          <label>Exaltados <input id="c-ex" type="number" min="1" value="10" /></label>
+          <label>Gold para taxas <input id="c-gold" type="number" min="0" value="20000" step="1000" /></label>
+          <button id="btn-pesquisar" class="botao">Pesquisar</button>
+        </div>
+        <div id="compra-progresso" class="progresso oculto"><div class="barra-prog"><span></span></div><div class="etapa"></div></div>
+        <div id="compra-resultado"></div>
+      </div>
+      <details class="cartao">
+        <summary>Colar um item manualmente</summary>
+        <textarea id="m-texto" rows="6" placeholder="Cole aqui o texto do item (Ctrl+C no jogo)"></textarea>
+        <div class="linha-form">
+          <button id="btn-m-preco" class="botao secundario">Preço</button>
+          <button id="btn-m-avaliar" class="botao secundario">Vale para mim?</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- 👁 AO VIVO -->
+    <section id="aba-aovivo" class="conteudo oculto">
+      <div class="cartao">
+        <h3>A IA lê a sua tela</h3>
+        <p class="apagado">Abra no jogo o que quer mostrar (árvore, inventário, baú, recompensa) e clique. O Quimera some, tira o print e volta.</p>
+        <textarea id="av-pergunta" rows="2" placeholder="Pergunta (opcional). Ex.: qual destas recompensas eu pego?"></textarea>
+        <button id="btn-aovivo" class="botao">👁 Ler minha tela</button>
+        <div id="av-resposta" class="resposta"></div>
+      </div>
+    </section>
+
+    <!-- ⚙ AJUSTES -->
+    <section id="aba-ajustes" class="conteudo oculto">
+      <div id="ajustes-corpo"></div>
+    </section>
+
+    <footer class="rodape">
+      <div id="uso" class="uso" tabindex="0">
+        <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="uso-fundo" /><circle cx="18" cy="18" r="15" class="uso-arco" id="uso-arco" /></svg>
+        <div id="uso-dica" class="uso-dica"></div>
+      </div>
+      <span id="rodape" class="rodape-texto"></span>
+    </footer>
+    <div id="toast" class="toast oculto"></div>
   </main>
 
+  <script src="comum.js"></script>
+  <script src="campanha.js"></script>
+  <script src="chefes.js"></script>
+  <script src="build.js"></script>
+  <script src="rebuild.js"></script>
+  <script src="mercado.js"></script>
+  <script src="aovivo.js"></script>
+  <script src="ajustes.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
